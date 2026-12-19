@@ -1,40 +1,42 @@
 "use client"
 
+import { captures, useAppearance } from "./dashboard-appearance"
 import Image from "next/image"
-import Link from "next/link"
+import { DashboardLink } from "@/components/dashboard-link"
 import { Button } from "@/components/ui/button"
 import { BarChart3, PieChart, TrendingUp, Calendar, Package, Shield, AlertTriangle, CheckCircle, Sparkles } from "lucide-react"
 
 export default function AnalyticsFeature() {
+  const {theme}=useAppearance()
   const metrics = [
-    { 
-      icon: Package, 
-      title: "Guias generadas", 
-      desc: "Total de envios creados por periodo",
+    {
+      icon: Package,
+      title: "Guías generadas",
+      desc: "Total de envíos creados por periodo",
       color: "bg-[#0F7A7E]"
     },
-    { 
-      icon: Shield, 
-      title: "Seguros emitidos", 
-      desc: "Guias con proteccion adicional",
+    {
+      icon: Shield,
+      title: "Seguros emitidos",
+      desc: "Guías con protección adicional",
       color: "bg-[#F7A23B]"
     },
-    { 
-      icon: PieChart, 
-      title: "Estados de envio", 
-      desc: "Distribucion: entregado, en transito, excepcion",
+    {
+      icon: PieChart,
+      title: "Estados de envío",
+      desc: "Entregados, en tránsito y con excepción",
       color: "bg-[#59C5B3]"
     },
-    { 
-      icon: AlertTriangle, 
-      title: "Incidencias", 
+    {
+      icon: AlertTriangle,
+      title: "Incidencias",
       desc: "Seguimiento de problemas activos y resueltos",
       color: "bg-red-500"
     },
   ]
 
   const features = [
-    "Filtra por 7, 30 o 90 dias",
+    "Filtra por 7, 30 o 90 días",
     "Selecciona rangos personalizados",
     "Resolucion diaria, semanal o mensual",
     "Exporta reportes en PDF",
@@ -52,11 +54,11 @@ export default function AnalyticsFeature() {
             Nueva funcion
           </div>
           <h2 className="text-3xl md:text-4xl lg:text-5xl font-bold tracking-tight text-[#0B0A16] mb-4">
-            Metricas avanzadas
+            Métricas avanzadas
             <span className="block text-[#0F7A7E]">para tu negocio</span>
           </h2>
           <p className="text-lg text-[#0B0A16]/60 max-w-2xl mx-auto">
-            Monitorea guias, seguros, ganancias, estados de envio e incidencias por periodo. 
+            Monitorea guías, seguros, ganancias, estados de envío e incidencias por periodo.
             Toma decisiones informadas con datos en tiempo real.
           </p>
         </div>
@@ -67,20 +69,11 @@ export default function AnalyticsFeature() {
           <div className="relative">
             <div className="relative rounded-2xl overflow-hidden shadow-2xl shadow-[#0F7A7E]/20 border border-[#0F7A7E]/10">
               <Image
-                src="https://hebbkx1anhila5yf.public.blob.vercel-storage.com/Captura%20de%20pantalla%202026-04-14%20a%20la%28s%29%209.10.04-HwpXrNWNZOFCnf7DBxuOv6pHTM8Usl.png"
-                alt="Panel de metricas - Guias generadas y seguros emitidos"
+                src={captures.metricas[theme]}
+                alt="Panel de métricas - Guías generadas y seguros emitidos"
                 width={600}
                 height={400}
-                className="w-full"
-              />
-            </div>
-            <div className="absolute -bottom-6 -right-6 w-64 rounded-xl overflow-hidden shadow-xl border border-[#0F7A7E]/20 bg-white">
-              <Image
-                src="https://hebbkx1anhila5yf.public.blob.vercel-storage.com/Captura%20de%20pantalla%202026-04-14%20a%20la%28s%29%209.10.44-SERTWcfk1v2UrZ2iQvVpuIxMajUasw.png"
-                alt="Grafica de estados de envio"
-                width={256}
-                height={200}
-                className="w-full"
+                className="w-full h-auto"
               />
             </div>
             {/* Decorative element */}
@@ -90,9 +83,9 @@ export default function AnalyticsFeature() {
           {/* Right: Features */}
           <div>
             <h3 className="text-2xl font-bold text-[#0B0A16] mb-6">
-              Todo lo que necesitas saber de tus envios
+              Todo lo que necesitas saber de tus envíos
             </h3>
-            
+
             {/* Metrics cards */}
             <div className="grid sm:grid-cols-2 gap-4 mb-8">
               {metrics.map((metric) => (
@@ -133,12 +126,12 @@ export default function AnalyticsFeature() {
 
         {/* CTA */}
         <div className="text-center">
-          <Link href="https://dashboard.guiasdigitales.mx/metrics" target="_blank">
+          <DashboardLink href="https://dashboard.guiasdigitales.mx/metrics" target="_blank">
             <Button size="lg" className="bg-[#0F7A7E] hover:bg-[#0F7A7E]/90 text-white px-8 py-6 text-lg rounded-xl shadow-lg shadow-[#0F7A7E]/25 hover:shadow-xl transition-all duration-300 hover:scale-105">
               <TrendingUp className="mr-2 h-5 w-5" />
-              Acceder a mis metricas
+              Acceder a mis métricas
             </Button>
-          </Link>
+          </DashboardLink>
         </div>
       </div>
     </section>

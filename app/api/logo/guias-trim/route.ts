@@ -17,7 +17,7 @@ export async function GET(request: Request) {
     const buf = Buffer.from(await res.arrayBuffer())
 
     // Recorta píxeles de borde uniformes (blancos) y exporta con transparencia
-    const out = await sharp(buf).trim(10).png().toBuffer()
+    const out = await sharp(buf).trim({ threshold: 10 }).png().toBuffer()
 
     return new Response(out, {
       headers: {

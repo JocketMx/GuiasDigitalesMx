@@ -1,9 +1,11 @@
 "use client"
 
+import { DashboardLink } from "@/components/dashboard-link"
 import Link from "next/link"
 import { Button } from "@/components/ui/button"
 import { Target, Rocket } from "lucide-react"
 import Navbar from "@/components/navbar"
+import { DashboardAppearance } from "@/components/dashboard-appearance"
 import Hero from "@/components/hero"
 import Benefits from "@/components/benefits"
 import Showcase from "@/components/showcase"
@@ -19,7 +21,6 @@ import BlogSection from "@/components/blog-section"
 import FAQSection, { faqItems } from "@/components/faq-section"
 import { FAQSchema } from "@/lib/schema-components"
 import AnalyticsFeature from "@/components/analytics-feature"
-import V2FeaturesSection from "@/components/v2-features-section"
 import DashboardShowcaseV2 from "@/components/dashboard-showcase-v2"
 import PremiumFeaturesV2 from "@/components/premium-features-v2"
 import APIIntegrationsV2 from "@/components/api-integrations-v2"
@@ -29,9 +30,9 @@ export default function Page() {
     <div className="flex min-h-screen flex-col">
       <FAQSchema faqs={faqItems} />
       <Navbar />
+      <DashboardAppearance>
       <main className="flex-1">
         <Hero />
-        <V2FeaturesSection />
         <DashboardShowcaseV2 />
         <Benefits />
         <Showcase />
@@ -51,7 +52,7 @@ export default function Page() {
         <section className="relative w-full py-12 md:py-16 overflow-hidden bg-white border-y border-[#0F7A7E]/8">
           <div className="container mx-auto px-4">
             <div className="mx-auto max-w-4xl">
-              <a
+              <DashboardLink
                 href="https://dashboard.guiasdigitales.mx"
                 target="_blank"
                 rel="noopener noreferrer"
@@ -123,7 +124,7 @@ export default function Page() {
                     </svg>
                   </div>
                 </div>
-              </a>
+              </DashboardLink>
             </div>
           </div>
           <style>{`
@@ -146,33 +147,42 @@ export default function Page() {
           </div>
 
           <div className="container mx-auto px-4 relative z-10">
-            <div className="max-w-4xl mx-auto text-center">
+            <div className="mx-auto max-w-6xl">
+              <div className="grid items-center gap-6 lg:grid-cols-[1fr_32%] lg:gap-10 mb-12">
+                <div className="text-center lg:text-left">
               <div className="inline-flex items-center gap-2 rounded-full border border-[#0F7A7E]/30 bg-[#0F7A7E]/10 px-4 py-2 text-sm font-medium text-[#0F7A7E] mb-6">
                 <Rocket className="h-4 w-4" />
                 Comienza hoy mismo
               </div>
 
-              <h2 className="text-3xl md:text-4xl lg:text-5xl font-bold text-[#0B0A16] mb-6 leading-tight">
+              <h2 className="text-3xl md:text-4xl xl:text-5xl font-bold text-[#0B0A16] mb-6 leading-tight">
                 Tú encárgate de vender,
                 <span className="block text-[#0F7A7E]">nosotros de la logística</span>
               </h2>
 
-              <p className="text-lg md:text-xl text-[#0B0A16]/70 mb-8 max-w-2xl mx-auto">
-                Implementa en minutos y empieza a ahorrar hasta 60% desde tu primer envío. 
-                Crédito, notificaciones automáticas, facturación y API incluidos.
+              <p className="text-lg md:text-xl text-[#0B0A16]/70 mb-8 max-w-2xl mx-auto lg:mx-0">
+                Crea tu cuenta sin renta mensual. Antes de verificar tu identidad puedes hacer hasta 3 envíos al día y recargar hasta $20,000 MXN al mes.
               </p>
 
-              <div className="flex flex-col sm:flex-row gap-4 justify-center mb-12">
-                <Link href="https://dashboard.guiasdigitales.mx" target="_blank">
+              <div className="flex flex-col sm:flex-row gap-4 justify-center lg:justify-start">
+                <DashboardLink href="https://dashboard.guiasdigitales.mx/sign-up" target="_blank">
                   <Button size="lg" className="bg-[#0F7A7E] hover:bg-[#0F7A7E]/90 text-white px-8 py-6 text-lg rounded-xl shadow-lg shadow-[#0F7A7E]/25 hover:shadow-xl transition-all duration-300 hover:scale-105 w-full sm:w-auto">
-                    Comenzar ahora gratis
+                    Crear cuenta gratis
                   </Button>
-                </Link>
+                </DashboardLink>
                 <Link href="https://wa.me/523326398319?text=Hola%20me%20interesa%20Gu%C3%ADas%20Digitales%20MX" target="_blank">
                   <Button size="lg" className="bg-[#F7A23B] text-[#0B0A16] hover:bg-[#F7A23B]/90 px-8 py-6 text-lg rounded-xl shadow-lg transition-all duration-300 hover:scale-105 w-full sm:w-auto">
                     Hablar con un asesor
                   </Button>
                 </Link>
+              </div>
+
+                </div>
+                <div id="freyja-completa" className="order-first lg:order-last mx-auto w-40 sm:w-52 lg:w-full max-w-[335px]">
+                  <img src="/images/freyja/completa.webp" width={680} height={680} loading="lazy"
+                    className="block w-full drop-shadow-md"
+                    alt="Freyja de cuerpo completo con su chaleco y una caja en la mochila" />
+                </div>
               </div>
 
               {/* Special case card */}
@@ -196,6 +206,7 @@ export default function Page() {
 
         <WhatsAppButton />
       </main>
+      </DashboardAppearance>
       <Footer />
     </div>
   )

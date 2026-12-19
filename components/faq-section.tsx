@@ -11,6 +11,14 @@ interface FAQItem {
 
 const faqItems: FAQItem[] = [
   {
+    question: '¿Cuánto cuesta empezar?',
+    answer: 'Crear tu cuenta y usar la plataforma no tiene costo ni renta mensual. Cada envío se paga por separado. Antes de verificar tu identidad puedes hacer hasta 3 envíos diarios y tus recargas de saldo pueden sumar hasta $20,000 MXN al mes.',
+  },
+  {
+    question: '¿Cómo verifico mi identidad?',
+    answer: 'En Mi perfil, elige Verificación de identidad. Recibirás un enlace por WhatsApp en tu número verificado. Ten tu INE a la mano y sigue los pasos del proveedor externo desde tu celular. Al aprobarse la verificación, se retiran los límites iniciales de envíos y recargas.',
+  },
+  {
     question: '¿Cuánto puedo ahorrar usando Guías Digitales MX?',
     answer: 'Nuestros usuarios ahorran hasta un 60% en costos de envío comparado con tarifas públicas. Los vendedores certificados de nuestras alianzas (PAMEX, Entre Perfumes) obtienen descuentos aún mayores desde el primer envío.',
   },
@@ -23,8 +31,8 @@ const faqItems: FAQItem[] = [
     answer: 'Integramos 7 paqueterías principales: DHL Express, FedEx, Estafeta, UPS, Paquetexpress, AMPM y 99 Minutos. Esto te permite comparar precios y elegir la mejor opción para cada envío.',
   },
   {
-    question: '¿Tiene costo la plataforma?',
-    answer: 'No, la plataforma es completamente gratuita. Pagamos solo por cada guía que generes. Recibes crédito inicial para probar sin compromiso.',
+    question: '¿Cómo recargo saldo por SPEI?',
+    answer: 'En Mi billetera y movimientos, genera tu CLABE de STP. Es única para tu cuenta y puedes usarla en cada transferencia. Las recargas por SPEI están disponibles las 24 horas, todos los días.',
   },
   {
     question: '¿Cómo funciona el rastreo en tiempo real?',
@@ -36,11 +44,11 @@ const faqItems: FAQItem[] = [
   },
   {
     question: '¿Qué es el módulo de incidencias?',
-    answer: 'Es una herramienta para reportar problemas con envíos (retrasos, daños, pérdidas). El sistema documenta todo automáticamente y coordina con la paquetería para resolver rápidamente.',
+    answer: 'En el historial de guías, abre las acciones del envío y elige Generar Incidencia. En Incidencias puedes consultar el folio, el estado del reporte, los datos del asesor y el registro de actividad.',
   },
   {
-    question: '¿Tienen facturación automática?',
-    answer: 'Sí, el sistema genera facturas automáticas para cada guía o por período. Los vendedores certificados reciben facturación integrada con sus reportes de ahorro.',
+    question: '¿Puedo facturar por guía o por recarga?',
+    answer: 'Sí. Puedes facturar por guía, por recarga de saldo o por pago de crédito. Si recargas por SPEI a tu CLABE de STP, activa la facturación automática en Mi perfil para que se genere tu factura con cada recarga, incluso en fines de semana.',
   },
 ]
 

@@ -1,3 +1,4 @@
+import { CampaignProvider } from "@/components/dashboard-link"
 import type React from "react"
 import type { Metadata } from "next"
 import "./globals.css"
@@ -34,10 +35,8 @@ export const metadata: Metadata = {
     "GDMX Logistics",
     "Guías Digitales MX",
   ].join(", "),
+  alternates: { canonical: "/" },
   authors: [{ name: "GDMX Logistics", url: "https://guiasdigitales.mx" }],
-  alternates: {
-    canonical: "https://guiasdigitales.mx",
-  },
   openGraph: {
     title: "Guías Digitales | Guías de Envío Baratas DHL, FedEx, UPS, Estafeta",
     description: "Genera guías de envío prepagadas con las mejores paqueterías de México. Ahorra hasta 60% en DHL, FedEx, UPS, Estafeta y más. Cotiza en segundos.",
@@ -96,7 +95,7 @@ export default function RootLayout({
         <link rel="manifest" href="/manifest.json" />
         <meta name="theme-color" content="#0F7A7E" />
       </head>
-      <body>{children}</body>
+      <body><CampaignProvider>{children}</CampaignProvider></body>
     </html>
   )
 }
