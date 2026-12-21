@@ -1,6 +1,7 @@
 "use client"
 
 import Image from "next/image"
+import { DashboardLink } from "@/components/dashboard-link"
 import Link from "next/link"
 import { Button } from "@/components/ui/button"
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
@@ -379,7 +380,7 @@ export default function BlogPostPageClient({ post, relatedPosts }: Props) {
                     Ver más artículos
                   </Button>
                 </Link>
-                <Link href="https://dashboard.guiasdigitales.mx" target="_blank">
+                <DashboardLink href="https://dashboard.guiasdigitales.mx" target="_blank">
                   <Button
                     size="lg"
                     variant="outline"
@@ -387,7 +388,7 @@ export default function BlogPostPageClient({ post, relatedPosts }: Props) {
                   >
                     Probar la plataforma
                   </Button>
-                </Link>
+                </DashboardLink>
               </div>
             </CardContent>
           </Card>

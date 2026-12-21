@@ -1,7 +1,8 @@
 "use client"
 
 import * as React from "react"
-import useEmblaCarousel, { type EmblaOptionsType } from "embla-carousel-react"
+import useEmblaCarousel from "embla-carousel-react"
+import type { EmblaOptionsType } from "embla-carousel"
 import Autoplay from "embla-carousel-autoplay"
 import { ChevronLeft, ChevronRight } from 'lucide-react'
 import { Button } from "@/components/ui/button"

@@ -1,153 +1,75 @@
 "use client"
 
-import Image from "next/image"
-import { useState } from "react"
-import { FileText, BarChart3, CreditCard, Package, AlertTriangle, Shield, Truck, Bell } from "lucide-react"
+import { useRef, useState } from "react"
+import { AppearanceSwitch, captures, useAppearance } from "./dashboard-appearance"
+import { ArrowRight, ArrowLeft, Expand, X } from "lucide-react"
+import FreyjaRastreo from "./freyja-rastreo"
+import V2FeaturesSection from "./v2-features-section"
 
-type TabType = "guias" | "seguros" | "billetera" | "recolecciones" | "incidencias" | "facturacion" | "notificaciones" | "cotizaciones"
-
+const modules = [
+  ["billetera", "CLABE y SPEI", "Una CLABE para tus recargas", "En Mi billetera y movimientos, elige Generar CLABE. Guárdala en tu app bancaria con STP como banco receptor para usarla en tus siguientes recargas."],
+  ["facturacion", "Facturación", "Elige cómo facturar", "Puedes facturar por guía, recarga o pago de crédito. Si recargas por SPEI con STP, activa Facturación automática en Mi perfil para recibir una factura por cada recarga."],
+  ["identidad", "Verificación", "Verifica tu identidad desde el celular", "Ve a Mi perfil y elige Verificación de identidad. Ten tu INE a la mano y abre el enlace que recibirás por WhatsApp en tu número verificado."],
+  ["cotizaciones", "Cotizador", "Revisa la zona antes de cotizar", "Usa los códigos postales de origen y destino para revisar si aplica un cargo por zona extendida. Si usas la misma caja con frecuencia, guarda sus medidas."],
+  ["incidencias", "Incidencias", "Sigue cada reporte por folio", "En el historial, abre las acciones de tu guía y elige Generar Incidencia. Consulta el estado, el asesor y el registro de actividad en Incidencias."],
+  ["guias", "Guías", "¿Dónde va tu paquete?", "En Historial de guías, busca el número de seguimiento y abre los detalles del envío. Ahí puedes revisar el último movimiento que reportó la paquetería."],
+  ["recolecciones", "Recolecciones", "Prepara tu recolección", "En Recolecciones, elige Programar Recolección. Ten listos el horario y el número de paquetes que vas a entregar."],
+  ["notificaciones", "Avisos", "Mantén a tu cliente al tanto", "Revisa la configuración de notificaciones en Mi perfil para conocer las opciones de aviso de tus envíos."],
+  ["metricas", "Métricas", "Revisa tu actividad", "Selecciona un periodo en Métricas y revisa tus guías, recolecciones e incidencias. Compara periodos de igual duración para entender los cambios."],
+  ["seguros", "Seguros", "Consulta tus seguros", "En Mis seguros, elige un periodo y revisa el estatus y la vigencia de cada cobertura. Si tu producto llegó dañado o no llegó, elige Generar Incidencia."],
+] as const
 export default function DashboardShowcaseV2() {
-  const [activeTab, setActiveTab] = useState<TabType>("guias")
-
-  const tabs: { id: TabType; label: string; icon: React.ReactNode }[] = [
-    { id: "guias", label: "Guías", icon: <FileText className="h-4 w-4" /> },
-    { id: "seguros", label: "Seguros", icon: <Shield className="h-4 w-4" /> },
-    { id: "billetera", label: "Billetera", icon: <CreditCard className="h-4 w-4" /> },
-    { id: "recolecciones", label: "Recolecciones", icon: <Truck className="h-4 w-4" /> },
-    { id: "incidencias", label: "Incidencias", icon: <AlertTriangle className="h-4 w-4" /> },
-    { id: "facturacion", label: "Facturación", icon: <FileText className="h-4 w-4" /> },
-    { id: "notificaciones", label: "Notificaciones", icon: <Bell className="h-4 w-4" /> },
-    { id: "cotizaciones", label: "Cotizaciones", icon: <BarChart3 className="h-4 w-4" /> },
-  ]
-
-  const descriptions: Record<TabType, { title: string; subtitle: string; features: string[] }> = {
-    guias: {
-      title: "Gestión de Guías",
-      subtitle: "Resumen completo de todos tus envíos",
-      features: ["1,445 guías totales", "261 en tránsito", "90 entregadas", "Control total del estado"],
-    },
-    seguros: {
-      title: "Módulo de Seguros",
-      subtitle: "Protege tus envíos de alto valor",
-      features: ["1,441 seguros emitidos", "Cobertura activa: $5,658,945", "Valor del producto protegido", "Coberturas por envío"],
-    },
-    billetera: {
-      title: "Mi Billetera y Movimientos",
-      subtitle: "Gestiona créditos y pagos",
-      features: [
-        "Créditos consumidos y disponibles",
-        "Pagar deuda con Tarjeta de Crédito",
-        "Línea de crédito flexible",
-        "Estado de cuenta en PDF",
-      ],
-    },
-    recolecciones: {
-      title: "Recolecciones",
-      subtitle: "Programa recolecciones especificando cantidad de paquetes",
-      features: ["Especifica cantidad de paquetes", "Horario flexible", "Rastreo de recolecciones", "Historial completo"],
-    },
-    incidencias: {
-      title: "Módulo de Incidencias",
-      subtitle: "Reporta y da seguimiento a problemas",
-      features: ["Crea incidencias en segundos", "Seguimiento del estado", "Información del paquete", "Soporte técnico"],
-    },
-    facturacion: {
-      title: "Facturación Automática",
-      subtitle: "Factura en línea con 1 solo clic",
-      features: ["Perfiles de facturación", "Facturas automáticas", "Exporta en PDF", "Registro completo"],
-    },
-    notificaciones: {
-      title: "Notificaciones en Tiempo Real",
-      subtitle: "Avisos automáticos a tus clientes",
-      features: [
-        "WhatsApp y Email en tiempo real",
-        "Cuando se crea el envío",
-        "Cuando se recolecta",
-        "Cuando se entrega",
-      ],
-    },
-    cotizaciones: {
-      title: "Cotizador Inteligente",
-      subtitle: "Compara precios de múltiples paqueterías",
-      features: ["8+ paqueterías disponibles", "Precios en tiempo real", "Entregas estimadas", "Envío en menos de 1 minuto"],
-    },
-  }
-
-  const imageMap: Record<TabType, string> = {
-    guias: "https://hebbkx1anhila5yf.public.blob.vercel-storage.com/Captura%20de%20pantalla%202026-07-21%20a%20la%28s%29%2013.27.24-dexnn2qjgZoZrkcFPQoofHQiWkYfdM.png",
-    seguros: "https://hebbkx1anhila5yf.public.blob.vercel-storage.com/Captura%20de%20pantalla%202026-07-21%20a%20la%28s%29%2013.28.06-yIxbRf3yW7oWFgokn7MoUYMIpv49fW.png",
-    billetera: "https://hebbkx1anhila5yf.public.blob.vercel-storage.com/Captura%20de%20pantalla%202026-07-21%20a%20la%28s%29%2013.31.13-BtkOAcDTv2qluSGYb6DiBAAt8Nyaar.png",
-    recolecciones: "https://hebbkx1anhila5yf.public.blob.vercel-storage.com/Captura%20de%20pantalla%202026-07-21%20a%20la%28s%29%2013.29.39-BrL4Wei755DPBCQHHm4u2H4GLkADIv.png",
-    incidencias: "https://hebbkx1anhila5yf.public.blob.vercel-storage.com/Captura%20de%20pantalla%202026-07-21%20a%20la%28s%29%2013.30.56-XEh5z4XLT3hyvVsioeNOqa04edDv4U.png",
-    facturacion: "https://hebbkx1anhila5yf.public.blob.vercel-storage.com/Facturacion-sxWYQ2rghxCpLc1tJMYBxI1h24wKge.png",
-    notificaciones: "https://hebbkx1anhila5yf.public.blob.vercel-storage.com/WhatsApp%20Image%202026-07-16%20at%2010.28.06-txrQAuLF6CVNipQcKyxeQFAX6kNks5.jpeg",
-    cotizaciones: "https://hebbkx1anhila5yf.public.blob.vercel-storage.com/Cotizaciones-yJkZ4csHiXzQufG1Y9uOHTnOnvQXGs.png",
-  }
-
-  const current = descriptions[activeTab]
-
-  return (
-    <section className="relative w-full py-16 md:py-24 overflow-hidden bg-white">
+  const [index, setIndex] = useState(0)
+  const {theme,setTheme} = useAppearance()
+  const zoom = useRef<HTMLDialogElement>(null)
+  const [key, label, title, tip] = modules[index]
+  const src = captures[key][theme]
+  const alt = label + " en modo " + theme + " con datos protegidos"
+  const change = (step:number) => setIndex(i=>(i+step+modules.length)%modules.length)
+  return <>
+    <V2FeaturesSection select={id=>{
+      setIndex(modules.findIndex(m=>m[0]===id))
+      if(id==="cotizaciones") setTheme("oscuro")
+    }}/>
+    <section id="recorrido" className="scroll-mt-16 bg-white py-6 md:py-14">
       <div className="container mx-auto px-4">
-        <div className="mx-auto mb-12 max-w-3xl text-center">
-          <h2 className="text-3xl md:text-4xl lg:text-5xl font-bold tracking-tight text-[#0B0A16] mb-4">
-            Dashboard completamente rediseñado
-          </h2>
-          <p className="text-lg text-[#0B0A16]/60 max-w-2xl mx-auto">
-            Explora todos los módulos de la nueva plataforma v2.0
-          </p>
+        <h2 className="text-center text-2xl md:text-4xl font-bold tracking-tight">Explora el Dashboard v3.0 con Freyja</h2>
+        <p className="text-center text-slate-600 text-sm md:text-base mt-3 mb-4">Un panel más ágil con tres opciones de apariencia. Elige Claro, Oscuro o Sistema desde tu perfil.</p>
+        <select aria-label="Elegir módulo" className="w-full rounded-xl border border-[#0F7A7E]/40 bg-white px-3 py-3 text-[#0F7A7E] font-semibold mb-4 md:hidden" value={index} onChange={e=>setIndex(Number(e.target.value))}>
+          {modules.map(([id,name],i)=><option key={id} value={i}>{i+1}. {name}</option>)}
+        </select>
+        <div className="hidden md:grid md:grid-cols-5 gap-2 mb-7 max-w-3xl mx-auto" role="group" aria-label="Módulos del dashboard">
+          {modules.map(([id,name],i)=><button key={id} aria-pressed={index===i} onClick={()=>setIndex(i)}
+            className={`rounded-full border px-3 py-2 text-sm font-semibold transition ${index===i?"bg-[#0F7A7E] border-[#0F7A7E] text-white":"bg-white border-[#0F7A7E]/20 hover:border-[#0F7A7E]"}`}>{name}</button>)}
         </div>
-
-        {/* Tabs */}
-        <div className="flex flex-wrap gap-2 mb-8 justify-center">
-          {tabs.map((tab) => (
-            <button
-              key={tab.id}
-              onClick={() => setActiveTab(tab.id)}
-              className={`flex items-center gap-2 px-4 py-2 rounded-full font-semibold transition-all duration-300 ${
-                activeTab === tab.id
-                  ? "bg-[#0F7A7E] text-white shadow-lg shadow-[#0F7A7E]/30"
-                  : "bg-white text-[#0B0A16] border border-[#0F7A7E]/20 hover:border-[#0F7A7E]/40"
-              }`}
-            >
-              {tab.icon}
-              {tab.label}
-            </button>
-          ))}
-        </div>
-
-        {/* Content */}
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 items-center">
-          {/* Left: Features */}
+        <div className="grid lg:grid-cols-[0.85fr_1.15fr] gap-6 lg:gap-12 items-center max-w-6xl mx-auto">
           <div className="order-2 lg:order-1">
-            <h3 className="text-2xl md:text-3xl font-bold text-[#0B0A16] mb-3">{current.title}</h3>
-            <p className="text-lg text-[#0B0A16]/60 mb-6">{current.subtitle}</p>
-            <ul className="space-y-3">
-              {current.features.map((feature, idx) => (
-                <li key={idx} className="flex items-start gap-3">
-                  <div className="h-6 w-6 rounded-full bg-[#0F7A7E] flex items-center justify-center text-white flex-shrink-0 mt-0.5">
-                    <span className="text-sm font-semibold">✓</span>
-                  </div>
-                  <span className="text-[#0B0A16]">{feature}</span>
-                </li>
-              ))}
-            </ul>
-          </div>
-
-          {/* Right: Screenshot */}
-          <div className="order-1 lg:order-2">
-            <div className="relative rounded-2xl overflow-hidden shadow-2xl shadow-[#0F7A7E]/20 border border-[#0F7A7E]/10 bg-[#F5F5F5]">
-              <Image
-                src={imageMap[activeTab]}
-                alt={current.title}
-                width={600}
-                height={600}
-                className="w-full h-auto"
-              />
+            <div data-tour-guide="" className="flex gap-4 items-center">
+              {key==="guias" ? <div className="shrink-0 w-[43%] max-w-[220px]"><FreyjaRastreo /></div> : <img src="/images/freyja/recorrido.webp" alt="Freyja, la husky de Guías Digitales MX" width={136} height={136} className="w-24 sm:w-32 shrink-0 drop-shadow-md"/>}
+              <div><span className="text-[#0F7A7E] text-sm font-bold">Freyja te guía · {index+1} de {modules.length}</span>
+                <h3 className="text-xl sm:text-2xl font-bold mt-1 leading-tight" aria-live="polite">{title}</h3>
+              </div>
+            </div>
+            <p className="my-4 text-slate-700 leading-relaxed">{tip}</p>
+            <div className="flex items-center gap-3">
+              <button aria-label="Pantalla anterior" onClick={()=>change(-1)} className="rounded-xl p-3 border border-[#0F7A7E]/40 text-[#0F7A7E]"><ArrowLeft size={18}/></button>
+              <button onClick={()=>change(1)} className="inline-flex gap-2 items-center rounded-xl bg-[#0F7A7E] text-white font-semibold text-sm px-4 py-3 hover:bg-[#0b666a]">{index===modules.length-1?"Volver al inicio":"Siguiente pantalla"} <ArrowRight size={18}/></button>
             </div>
           </div>
+          <div className="order-1 lg:order-2 min-w-0">
+            <div className="flex justify-center mb-3"><AppearanceSwitch label="Apariencia del recorrido" /></div>
+            <button aria-label={"Ampliar "+alt} aria-haspopup="dialog" onClick={()=>zoom.current?.showModal()} className="block w-full relative rounded-2xl overflow-hidden shadow-xl border border-slate-200 cursor-zoom-in">
+              <img src={src} alt={alt} width={960} height={720} className="w-full h-auto" loading="lazy"/>
+
+            </button>
+            <button onClick={()=>zoom.current?.showModal()} className="mx-auto mt-4 flex items-center justify-center gap-2 text-xs text-[#0F7A7E] hover:underline"><Expand size={15}/> Ampliar captura · Datos privados ocultos</button>
+          </div>
         </div>
+        <dialog ref={zoom} aria-label={alt} onClick={e=>{if(e.target===e.currentTarget) zoom.current?.close()}} className="m-auto w-[96vw] max-w-[1000px] max-h-[95dvh] rounded-2xl backdrop:bg-black/65">
+          <div className="flex items-center justify-between px-4 py-2"><strong>{label}</strong><button onClick={()=>zoom.current?.close()} className="p-2" aria-label="Cerrar imagen"><X/></button></div>
+          <div className="overflow-auto"><img width={960} height={720} src={src} loading="lazy" alt={alt} className="w-full min-w-[720px] h-auto"/></div>
+        </dialog>
       </div>
     </section>
-  )
+  </>
 }

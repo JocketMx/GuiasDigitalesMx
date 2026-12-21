@@ -1,9 +1,11 @@
 "use client"
 
+import { captures, useAppearance } from "./dashboard-appearance"
 import Image from "next/image"
 import { MessageCircle, CreditCard, Code, BarChart3, CheckCircle, Zap, FileText } from "lucide-react"
 
 export default function PremiumFeaturesV2() {
+  const {theme}=useAppearance()
   const features = [
     {
       icon: MessageCircle,
@@ -39,17 +41,17 @@ export default function PremiumFeaturesV2() {
     },
     {
       icon: CheckCircle,
-      title: "Verificación de Email",
+      title: "Verificación de identidad",
       description:
-        "Seguridad mejorada en cada cuenta. Validación obligatoria para proteger la información de tus clientes.",
+        "Desde Mi perfil, verifica tu identidad con un proveedor externo para superar los límites iniciales de envíos y recargas.",
       highlight: false,
       color: "from-[#0F7A7E]/10 to-[#59C5B3]/5",
     },
     {
       icon: Zap,
-      title: "Facturación Automática en 1 Click",
+      title: "Factura a tu manera",
       description:
-        "Crea perfiles de facturación y factura automáticamente todos tus movimientos con un solo clic. Descarga en PDF instantáneamente.",
+        "Factura por guía, por recarga o por pago de crédito. Activa la facturación automática para recargas por SPEI con STP.",
       highlight: false,
       color: "from-[#0F7A7E]/10 to-[#59C5B3]/5",
     },
@@ -60,7 +62,7 @@ export default function PremiumFeaturesV2() {
       <div className="container mx-auto px-4">
         <div className="mx-auto mb-12 max-w-3xl text-center">
           <h2 className="text-3xl md:text-4xl lg:text-5xl font-bold tracking-tight text-[#0B0A16] mb-4">
-            Características Premium de v2.0
+            Más herramientas del Dashboard v3.0
           </h2>
           <p className="text-lg text-[#0B0A16]/60 max-w-2xl mx-auto">
             Funcionalidades revolucionarias que transformarán tu gestión de envíos
@@ -104,12 +106,12 @@ export default function PremiumFeaturesV2() {
                 </div>
                 {/* Screenshot side */}
                 <div className="md:w-1/2 relative bg-[#ECE5DD] flex items-center justify-center p-3 min-h-[280px]">
-                  <div className="relative w-full max-w-[260px] rounded-xl overflow-hidden shadow-xl border border-black/10">
+                  <div className="relative w-full max-w-[440px] rounded-xl overflow-hidden shadow-xl border border-black/10">
                     <Image
-                      src="/images/whatsapp-notifications.jpeg"
-                      alt="Notificaciones WhatsApp automáticas de Guías Digitales MX"
-                      width={520}
-                      height={984}
+                      src={captures.notificaciones[theme]}
+                      alt="Opciones de notificación de guías"
+                      width={960}
+                      height={720}
                       className="w-full h-auto"
                     />
                   </div>
@@ -162,12 +164,12 @@ export default function PremiumFeaturesV2() {
                 </div>
                 {/* Screenshot */}
                 <div className="flex-1 relative bg-[#F5F5F7] flex items-end justify-center pt-2 px-6 min-h-[200px]">
-                  <div className="relative w-full max-w-[220px] rounded-t-xl overflow-hidden shadow-xl border border-black/10 border-b-0">
+                  <div className="relative w-full max-w-[440px] rounded-t-xl overflow-hidden shadow-xl border border-black/10 border-b-0">
                     <Image
-                      src="/images/payment-tdc.png"
-                      alt="Pantalla de pago con tarjeta en Guías Digitales MX"
-                      width={572}
-                      height={1084}
+                      src={captures.billetera[theme]}
+                      alt="Billetera y gestión de crédito"
+                      width={960}
+                      height={720}
                       className="w-full h-auto"
                     />
                   </div>
@@ -251,9 +253,9 @@ export default function PremiumFeaturesV2() {
                       <FileText className="h-6 w-6" />
                     </div>
                     <div>
-                      <h3 className="font-bold text-xl text-[#0B0A16] mb-1">Facturación Automática en 1 Click</h3>
+                      <h3 className="font-bold text-xl text-[#0B0A16] mb-1">Factura a tu manera</h3>
                       <p className="text-sm text-[#0B0A16]/65 leading-relaxed">
-                        Crea perfiles de facturación y genera CFDI automáticamente para todos tus movimientos. Descarga el PDF al instante con sello digital del SAT incluido.
+                        Factura por guía, por recarga de saldo o por pago de crédito. Si recargas por SPEI a tu CLABE de STP, puedes activar la facturación automática 24/7.
                       </p>
                     </div>
                   </div>
@@ -269,17 +271,12 @@ export default function PremiumFeaturesV2() {
                 <div className="relative flex-1 bg-[#F8FAFB] border-t border-[#0F7A7E]/10 p-4 flex items-end justify-center min-h-[200px]">
                   <div className="relative w-full max-w-[480px] rounded-xl overflow-hidden shadow-xl border border-black/8 group-hover:scale-[1.02] transition-transform duration-500">
                     <Image
-                      src="/images/facturacion-automatica.png"
-                      alt="Facturación automática CFDI en Guías Digitales MX — pantalla real del sistema"
+                      src={captures.facturacion[theme]}
+                      alt="Perfiles de facturación y consulta de facturas"
                       width={1198}
                       height={1007}
                       className="w-full h-auto"
                     />
-                    {/* Overlay label */}
-                    <div className="absolute top-3 right-3 flex items-center gap-1.5 rounded-full bg-[#0F7A7E] px-3 py-1.5 text-xs font-bold text-white shadow-lg">
-                      <Zap className="h-3 w-3" />
-                      CFDI Real
-                    </div>
                   </div>
                 </div>
               </div>

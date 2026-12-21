@@ -60,4 +60,11 @@ const nextConfig = {
   },
 }
 
+// S3 serves the site from the domain root. A relative prefix breaks /blog/<slug>.
+if (nextConfig.output === 'export') {
+  delete nextConfig.assetPrefix
+  delete nextConfig.redirects
+  delete nextConfig.headers
+}
+
 export default nextConfig

@@ -5,6 +5,8 @@ import type { Metadata } from "next"
 import PluginShowcase from "@/components/plugin-showcase"
 
 export const metadata: Metadata = {
+  alternates: { canonical: "/documentacion" },
+  openGraph: { url: "/documentacion", title: "Documentación API | Guías Digitales MX" },
   title: "Documentación API | Guías Digitales MX",
   description: "Documentación de la API de Guías Digitales MX. Próximamente disponible. Contáctanos por WhatsApp para soporte técnico.",
 }

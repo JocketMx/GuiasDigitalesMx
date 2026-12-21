@@ -4,7 +4,7 @@ import { Monitor, Smartphone, Tag, Printer, Clock, Code, Truck, MapPin, Shield, 
 
 export default function Showcase() {
   const features = [
-    { icon: Tag, title: "60% de ahorro", desc: "En tarifas vs. precio de mostrador" },
+    { icon: Tag, title: "Hasta 60% de ahorro", desc: "En tarifas vs. precio de mostrador" },
     { icon: Clock, title: "1 minuto", desc: "De cotizacion a guia impresa" },
     { icon: Printer, title: "Super facil", desc: "Imprime tu guia y listo" },
     { icon: Code, title: "API disponible", desc: "Conecta tu tienda online" },
@@ -13,8 +13,8 @@ export default function Showcase() {
   const capabilities = [
     { icon: Truck, title: "7 paqueterias", desc: "DHL, FedEx, UPS, Estafeta, Paquetexpress, AMPM, 99 Minutos" },
     { icon: MapPin, title: "Cobertura nacional", desc: "Envios a todo Mexico, incluyendo zonas remotas" },
-    { icon: Shield, title: "Seguros incluidos", desc: "Proteccion para tus envios de alto valor" },
-    { icon: Zap, title: "Soporte 24/7", desc: "Atencion personalizada cuando lo necesites" },
+    { icon: Shield, title: "Seguros para envíos", desc: "Consulta las condiciones para tu paquete" },
+    { icon: Zap, title: "Seguimiento de incidencias", desc: "Revisa el avance de cada reporte desde tu cuenta" },
   ]
 
   return (

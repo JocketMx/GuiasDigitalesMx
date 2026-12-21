@@ -4,7 +4,7 @@ import { getAllBlogPosts, getBlogPost, getRelatedPosts } from "@/lib/blog-data"
 import BlogPostPageClient from "./BlogPostPageClient"
 
 type Props = {
-  params: { slug: string }
+  params: Promise<{ slug: string }>
 }
 
 // Generar metadata dinámicamente
@@ -22,8 +22,10 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   return {
     title: `${post.title} - Blog GDMX`,
     description: post.excerpt,
+    alternates: { canonical: `/blog/${post.id}` },
     keywords: post.tags.join(", "),
     openGraph: {
+      url: `/blog/${post.id}`,
       title: `${post.title} - Blog GDMX`,
       description: post.excerpt,
       images: [{ url: post.image }],

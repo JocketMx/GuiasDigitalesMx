@@ -1,5 +1,5 @@
 import Image from "next/image"
-import Link from "next/link"
+import { DashboardLink } from "@/components/dashboard-link"
 import { Facebook, Instagram, Twitter } from 'lucide-react'
 
 // Meta verified badge — blue checkmark matching Meta's official verification mark
@@ -35,13 +35,13 @@ export default function Footer() {
         </div>
         <div className="text-sm text-brand-ink/70">© {new Date().getFullYear()} GDMX Logistics. Todos los derechos reservados.</div>
         <div className="flex items-center gap-4">
-          <Link href="https://dashboard.guiasdigitales.mx" target="_blank" className="text-sm text-brand-ink/70 hover:text-brand-ink">
+          <DashboardLink href="https://dashboard.guiasdigitales.mx" target="_blank" className="text-sm text-brand-ink/70 hover:text-brand-ink">
             Plataforma
-          </Link>
-          <a href="#beneficios" className="text-sm text-brand-ink/70 hover:text-brand-ink">
+          </DashboardLink>
+          <a href="/#beneficios" className="text-sm text-brand-ink/70 hover:text-brand-ink">
             Beneficios
           </a>
-          <a href="#plataforma" className="text-sm text-brand-ink/70 hover:text-brand-ink">
+          <a href="/#plataforma" className="text-sm text-brand-ink/70 hover:text-brand-ink">
             Plataforma
           </a>
         </div>
