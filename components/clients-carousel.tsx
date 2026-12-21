@@ -1,7 +1,8 @@
 "use client"
 
 import * as React from "react"
-import useEmblaCarousel, { type EmblaOptionsType } from "embla-carousel-react"
+import useEmblaCarousel from "embla-carousel-react"
+import type { EmblaOptionsType } from "embla-carousel"
 import Autoplay from "embla-carousel-autoplay"
 import Image from "next/image"
 import { cn } from "@/lib/utils"
@@ -17,6 +18,7 @@ type ClientsCarouselProps = {
   logos: ClientLogo[]
   options?: EmblaOptionsType
   autoPlayDelayMs?: number
+  style?: React.CSSProperties
   className?: string
 }
 
@@ -24,6 +26,7 @@ export default function ClientsCarousel({
   logos,
   options = { loop: true, align: "start", dragFree: true },
   autoPlayDelayMs = 2500,
+  style,
   className,
 }: ClientsCarouselProps) {
   const autoplay = React.useRef(
@@ -36,7 +39,7 @@ export default function ClientsCarousel({
   const [emblaRef] = useEmblaCarousel(options, [autoplay.current])
 
   return (
-    <div ref={emblaRef} className={cn("overflow-hidden", className)}>
+    <div style={style} ref={emblaRef} className={cn("overflow-hidden", className)}>
       <div className="flex">
         {logos.concat(logos).map((logo, idx) => {
           const card = (

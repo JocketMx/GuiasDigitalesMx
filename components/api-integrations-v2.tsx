@@ -17,7 +17,7 @@ export default function APIIntegrationsV2() {
       name: "WordPress / WooCommerce",
       iconUrl: "https://cdn.jsdelivr.net/gh/glincker/thesvg@main/public/icons/woocommerce/default.svg",
       description: "Plugin compatible con WooCommerce. Funciona en cualquier sitio WordPress con tienda online.",
-      features: ["Configuración en minutos", "Sin código necesario", "Soporte 24/7", "Actualizaciones automáticas"],
+      features: ["Configuración en minutos", "Sin código necesario", "Soporte técnico", "Actualizaciones automáticas"],
     },
   ]
 

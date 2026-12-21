@@ -20,7 +20,7 @@ export default function Benefits() {
     {
       icon: FileText,
       title: "Facturación en línea",
-      desc: "Genera tus facturas directamente desde la plataforma. Rápido y sin complicaciones.",
+      desc: "Elige si facturas por guía, por recarga de saldo o por pago de crédito.",
       highlight: true,
     },
     {

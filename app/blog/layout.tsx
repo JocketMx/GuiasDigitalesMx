@@ -5,6 +5,8 @@ import Footer from "@/components/footer"
 import WhatsAppButton from "@/components/whatsapp-button"
 
 export const metadata: Metadata = {
+  alternates: { canonical: "/blog" },
+  openGraph: { url: "/blog", title: "Blog de Guías Digitales MX" },
   title: "Blog GDMX - Novedades y Actualizaciones Logísticas",
   description:
     "Mantente al día con las últimas novedades, lanzamientos y mejoras de nuestra plataforma logística. Consejos, casos de éxito y tendencias del sector.",

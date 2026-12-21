@@ -1,6 +1,7 @@
 "use client"
 
 import Image from "next/image"
+import { DashboardLink } from "@/components/dashboard-link"
 import Link from "next/link"
 import { Button } from "@/components/ui/button"
 import { Card, CardContent } from "@/components/ui/card"
@@ -167,14 +168,14 @@ export default function PamexPartnership() {
 
               {/* Botones alineados y centrados */}
               <div className="flex flex-col sm:flex-row gap-4 justify-center items-center mb-6">
-                <Link href="https://dashboard.guiasdigitales.mx" target="_blank">
+                <DashboardLink href="https://dashboard.guiasdigitales.mx" target="_blank">
                   <Button
                     size="lg"
                     className="bg-[#F7A23B] text-[#0B0A16] hover:bg-[#E89529] transition-all duration-300 hover:scale-105 shadow-lg w-full sm:w-auto"
                   >
                     Acceder como PAMEX
                   </Button>
-                </Link>
+                </DashboardLink>
                 <Link
                   href="https://wa.me/523326398319?text=Hola%2C%20soy%20vendedor%20certificado%20PAMEX%20y%20me%20interesa%20el%20soporte%20prioritario"
                   target="_blank"

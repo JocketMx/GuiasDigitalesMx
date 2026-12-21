@@ -1,7 +1,7 @@
 "use client"
 
 import { useState } from "react"
-import Image from "next/image"
+
 import { CheckCircle } from "lucide-react"
 
 type Platform = "shopify" | "woocommerce"
@@ -15,32 +15,26 @@ const platforms = {
       "Instala la app de Guías Digitales en tu tienda Shopify y genera guías paso a paso directamente desde cada pedido, sin salir del panel de administración.",
     steps: [
       {
-        img: "/images/plugins/shopify-config.jpeg",
         title: "Configuración inicial",
         desc: "Conecta tu cuenta ingresando la API URL y tu API Key. Define compañía, servicio, dirección de origen y paquete por defecto, y valida la conexión con un clic.",
       },
       {
-        img: "/images/plugins/shopify-step1.jpeg",
         title: "Paso 1 · Resumen de la orden",
         desc: "Desde cualquier pedido abres el asistente 'Crear guía' que te muestra el número de orden, cliente y dirección destino para confirmar los datos.",
       },
       {
-        img: "/images/plugins/shopify-step2.jpeg",
         title: "Paso 2 · Origen y paquete",
         desc: "Eliges la dirección de origen entre tus direcciones guardadas y seleccionas el paquete con sus dimensiones y peso predefinidos.",
       },
       {
-        img: "/images/plugins/shopify-step4.jpeg",
         title: "Paso 4 · Cotización",
         desc: "El sistema cotiza automáticamente con la paquetería configurada y te muestra el servicio y precio antes de generar la guía.",
       },
       {
-        img: "/images/plugins/shopify-step5.jpeg",
         title: "Paso 5 · Guía generada",
         desc: "Recibes la confirmación con el número de tracking, empresa, servicio y costo, además del acceso directo para ver y descargar el PDF.",
       },
       {
-        img: "/images/plugins/shopify-order-block.jpeg",
         title: "Guía dentro del pedido",
         desc: "Cada orden guarda un bloque con la información de la guía asociada: tracking, empresa, servicio, costo y el botón 'Ver PDF' siempre a la mano.",
       },
@@ -54,17 +48,14 @@ const platforms = {
       "Nuestro plugin para WooCommerce se integra en el panel de tus pedidos de WordPress para cotizar, generar y administrar guías sin instalar nada adicional.",
     steps: [
       {
-        img: "/images/plugins/woocommerce-settings.jpeg",
         title: "Ajustes de API",
         desc: "Configura API URL, API Key, paquetería, servicio, IDs de origen y paquete, y el identificador de método con seguro. El estado de cuenta muestra tu saldo en tiempo real.",
       },
       {
-        img: "/images/plugins/woocommerce-generate-modal.jpeg",
         title: "Generar guía de envío",
         desc: "Desde el pedido abres el modal que carga la dirección de origen, el paquete y el destino. Activas notificación al destinatario y el seguro del envío antes de cotizar o generar.",
       },
       {
-        img: "/images/plugins/woocommerce-order-guide.jpeg",
         title: "Guía creada en el pedido",
         desc: "La guía queda anclada al pedido con tracking, destino, datos del paquete y cargo. Descargas el PDF, la regeneras o actualizas el estatus con un clic.",
       },
@@ -115,15 +106,6 @@ export default function PluginShowcase() {
             key={idx}
             className="flex flex-col rounded-2xl border border-[#0F7A7E]/12 bg-white overflow-hidden shadow-sm hover:shadow-lg hover:shadow-[#0F7A7E]/10 transition-all duration-300"
           >
-            <div className="relative w-full bg-[#F4F6F8] border-b border-[#0F7A7E]/10 p-3">
-              <Image
-                src={step.img || "/placeholder.svg"}
-                alt={step.title}
-                width={640}
-                height={420}
-                className="w-full h-auto rounded-lg"
-              />
-            </div>
             <div className="p-5 flex flex-col gap-2 flex-1">
               <div className="flex items-start gap-2">
                 <CheckCircle className="h-5 w-5 text-[#0F7A7E] flex-shrink-0 mt-0.5" />

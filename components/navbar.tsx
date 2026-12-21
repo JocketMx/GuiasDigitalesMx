@@ -2,10 +2,11 @@
 
 import { useState, useEffect } from "react"
 import Image from "next/image"
+import { DashboardLink } from "@/components/dashboard-link"
 import Link from "next/link"
 import { Menu, ArrowRight } from "lucide-react"
 import { Button } from "@/components/ui/button"
-import { Sheet, SheetContent, SheetTrigger } from "@/components/ui/sheet"
+import { Sheet, SheetContent, SheetClose, SheetTrigger } from "@/components/ui/sheet"
 
 export default function Navbar() {
   const [scrolled, setScrolled] = useState(false)
@@ -19,17 +20,18 @@ export default function Navbar() {
   }, [])
 
   const links = [
-    { href: "#beneficios", label: "Beneficios" },
-    { href: "#plataforma", label: "Plataforma" },
-    { href: "#blog", label: "Blog" },
-    { href: "#testimonios", label: "Testimonios" },
-    { href: "#contacto", label: "Contacto" },
+    { href: "/#novedades", label: "Novedades" },
+    { href: "/#beneficios", label: "Beneficios" },
+    { href: "/#plataforma", label: "Plataforma" },
+    { href: "/blog", label: "Blog" },
+    { href: "/#testimonios", label: "Testimonios" },
+    { href: "/#contacto", label: "Contacto" },
   ]
 
   return (
     <header className="sticky top-0 z-50 w-full bg-white border-b border-gray-100 shadow-sm">
       <div className="container mx-auto flex h-16 items-center justify-between px-4">
-        <Link href="#" className="flex items-center gap-3" aria-label="Inicio">
+        <Link href="/" className="flex items-center gap-3" aria-label="Inicio">
           <Image
             src="/images/logo_gdmx.png"
             alt="GDMX Logistics"
@@ -50,7 +52,7 @@ export default function Navbar() {
           <span className="sr-only">GDMX Logistics y Guías Digitales MX</span>
         </Link>
 
-        <nav className="hidden items-center gap-1 md:flex">
+        <nav className="hidden items-center gap-1 lg:flex">
           {links.map((l) => (
             <Link
               key={l.href}
@@ -61,8 +63,8 @@ export default function Navbar() {
             </Link>
           ))}
           {/* Animated truck CTA pill */}
-          <Link
-            href="https://dashboard.guiasdigitales.mx"
+          <DashboardLink
+            href="https://dashboard.guiasdigitales.mx/sign-up"
             target="_blank"
             rel="noopener noreferrer"
             aria-label="Ir al dashboard"
@@ -84,7 +86,7 @@ export default function Navbar() {
             </span>
             <span className="text-sm font-semibold text-[#0F7A7E]">Comenzar</span>
             <ArrowRight className="h-3.5 w-3.5 text-[#0F7A7E] group-hover:translate-x-0.5 transition-transform" />
-          </Link>
+          </DashboardLink>
         </nav>
         <style>{`
           @keyframes navTruckBounce {
@@ -93,7 +95,8 @@ export default function Navbar() {
           }
         `}</style>
 
-        <div className="md:hidden">
+        <div className="lg:hidden flex items-center gap-5">
+          <div id="freyja-mobile" />
           <Sheet>
             <SheetTrigger asChild>
               <Button
@@ -108,20 +111,20 @@ export default function Navbar() {
             <SheetContent side="right" className="bg-white border-l border-gray-200">
               <div className="mt-8 grid gap-2">
                 {links.map((l) => (
+                  <SheetClose key={l.href} asChild>
                   <Link
-                    key={l.href}
                     href={l.href}
                     className="text-lg text-[#0B0A16]/70 hover:text-[#0F7A7E] hover:bg-[#0F7A7E]/5 px-4 py-3 rounded-xl transition-all duration-300"
                   >
                     {l.label}
-                  </Link>
+                  </Link></SheetClose>
                 ))}
-                <Link href="https://dashboard.guiasdigitales.mx" target="_blank" className="mt-6">
+                <DashboardLink href="https://dashboard.guiasdigitales.mx/sign-up" target="_blank" className="mt-6">
                   <Button className="w-full bg-[#0F7A7E] text-white hover:bg-[#0F7A7E]/90 py-6 rounded-xl shadow-lg transition-all duration-300">
                     Comenzar ahora
                     <ArrowRight className="ml-2 h-5 w-5" />
                   </Button>
-                </Link>
+                </DashboardLink>
               </div>
             </SheetContent>
           </Sheet>

@@ -1,5 +1,6 @@
 "use client"
 
+import { captures, useAppearance } from "./dashboard-appearance"
 import Image from "next/image"
 import Link from "next/link"
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
@@ -8,7 +9,20 @@ import { Calendar, Clock, ArrowRight, Newspaper, Zap, Rocket } from "lucide-reac
 import { getAllBlogPosts } from "@/lib/blog-data"
 
 export default function BlogSection() {
+  const {theme}=useAppearance()
+  // Keep historical launches in the archive. Use illustrative covers on the home page.
+  const covers: Record<string,string> = {
+    "notificaciones-whatsapp-envios": captures.notificaciones[theme],
+    "gestion-creditos-paqueteria-tdc": captures.billetera[theme],
+    "integracion-shopify-wordpress-envios": captures.cotizaciones[theme],
+    "nuevas-tarifas-2024": captures.cotizaciones[theme],
+    "expansion-cobertura": "/mapa-de-mexico-logistica.png",
+    "alianza-pamex-oficial": "/images/clients/logo_pamex_nuevo.png",
+    "integracion-shopify": captures.guias[theme],
+  }
   const allPosts = getAllBlogPosts()
+    .filter(post => covers[post.id])
+    .map(post => ({...post, image: covers[post.id], excerpt: post.excerpt.replace(" v2.0","")}))
   const featuredPosts = allPosts.filter((post) => post.featured)
   const regularPosts = allPosts.filter((post) => !post.featured).slice(0, 4)
 

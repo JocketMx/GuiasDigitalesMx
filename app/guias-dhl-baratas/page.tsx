@@ -1,4 +1,7 @@
+"use client"
+
 import Image from "next/image"
+import { DashboardLink } from "@/components/dashboard-link"
 import Link from "next/link"
 import { Button } from "@/components/ui/button"
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
@@ -165,12 +168,12 @@ export default function GuiasDHLBaratasPage() {
                 </div>
 
                 <div className="flex flex-col sm:flex-row gap-4 justify-center lg:justify-start">
-                  <Link href="https://dashboard.guiasdigitales.mx" target="_blank">
+                  <DashboardLink href="https://dashboard.guiasdigitales.mx" target="_blank">
                     <Button size="lg" className="bg-[#0F7A7E] hover:bg-[#0F7A7E]/90 text-white px-8 py-6 text-lg rounded-xl shadow-lg shadow-[#0F7A7E]/25 hover:shadow-xl transition-all duration-300 hover:scale-105 w-full sm:w-auto">
                       Generar guía ahora
                       <ArrowRight className="ml-2 h-5 w-5" />
                     </Button>
-                  </Link>
+                  </DashboardLink>
                   <a href="#como-funciona">
                     <Button size="lg" className="bg-[#F7A23B] text-[#0B0A16] hover:bg-[#F7A23B]/90 px-8 py-6 text-lg rounded-xl shadow-lg transition-all duration-300 hover:scale-105 w-full sm:w-auto">
                       Cotizar envío
@@ -466,12 +469,12 @@ export default function GuiasDHLBaratasPage() {
                 Genera tus guías DHL baratas en minutos. Acceso a tarifas corporativas sin compromiso ni cuotas mensuales.
               </p>
               <div className="flex flex-col sm:flex-row gap-4 justify-center">
-                <Link href="https://dashboard.guiasdigitales.mx" target="_blank">
+                <DashboardLink href="https://dashboard.guiasdigitales.mx" target="_blank">
                   <Button size="lg" className="bg-white text-[#0F7A7E] hover:bg-white/90 px-8 py-6 text-lg rounded-xl shadow-lg hover:shadow-xl transition-all hover:scale-105 w-full sm:w-auto font-semibold">
                     Generar guía ahora
                     <ArrowRight className="ml-2 h-5 w-5" />
                   </Button>
-                </Link>
+                </DashboardLink>
                 <Link href="https://wa.me/523326398319?text=Hola%20me%20interesa%20saber%20más%20sobre%20guías%20DHL%20baratas" target="_blank">
                   <Button size="lg" className="bg-white/20 text-white hover:bg-white/30 px-8 py-6 text-lg rounded-xl border border-white/30 shadow-lg transition-all hover:scale-105 w-full sm:w-auto font-semibold">
                     Hablar con un asesor
