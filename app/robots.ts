@@ -8,5 +8,3 @@ export default function robots(): MetadataRoute.Robots {
     sitemap: 'https://guiasdigitales.mx/sitemap.xml',
   }
 }
-
-export const dynamic = "force-static";
