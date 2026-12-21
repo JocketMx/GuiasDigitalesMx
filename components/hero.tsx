@@ -3,189 +3,333 @@
 import Image from "next/image"
 import Link from "next/link"
 import { Button } from "@/components/ui/button"
-import { ArrowRight, ShieldCheck, Plane, Package, Percent } from "lucide-react"
+import { ArrowRight, ShieldCheck, Zap, Package, Percent, Clock, MapPin, Truck, AlertCircle } from "lucide-react"
+import { useState, useEffect } from "react"
+
+const screenshots = [
+  {
+    src: "https://hebbkx1anhila5yf.public.blob.vercel-storage.com/Cotizaciones-yJkZ4csHiXzQufG1Y9uOHTnOnvQXGs.png",
+    alt: "Cotizador de guias - Compara precios de paqueterias",
+    label: "Cotizaciones"
+  },
+  {
+    src: "https://hebbkx1anhila5yf.public.blob.vercel-storage.com/Captura%20de%20pantalla%202026-07-21%20a%20la%28s%29%2013.27.24-dexnn2qjgZoZrkcFPQoofHQiWkYfdM.png",
+    alt: "Historial de guias - Estatus en tiempo real",
+    label: "Guias"
+  },
+  {
+    src: "https://hebbkx1anhila5yf.public.blob.vercel-storage.com/Captura%20de%20pantalla%202026-07-21%20a%20la%28s%29%2013.30.56-XEh5z4XLT3hyvVsioeNOqa04edDv4U.png",
+    alt: "Modulo de incidencias",
+    label: "Incidencias"
+  },
+  {
+    src: "https://hebbkx1anhila5yf.public.blob.vercel-storage.com/Facturacion-sxWYQ2rghxCpLc1tJMYBxI1h24wKge.png",
+    alt: "Facturacion - Perfiles y facturas automaticas",
+    label: "Facturacion"
+  },
+  {
+    src: "https://hebbkx1anhila5yf.public.blob.vercel-storage.com/Captura%20de%20pantalla%202026-07-21%20a%20la%28s%29%2013.31.13-BtkOAcDTv2qluSGYb6DiBAAt8Nyaar.png",
+    alt: "Mi Billetera y movimientos - Creditos y pagos",
+    label: "Billetera"
+  }
+]
 
 export default function Hero() {
+  const [currentSlide, setCurrentSlide] = useState(0)
+
+  useEffect(() => {
+    const timer = setInterval(() => {
+      setCurrentSlide((prev) => (prev + 1) % screenshots.length)
+    }, 4000)
+    return () => clearInterval(timer)
+  }, [])
+
+  const features = [
+    { icon: MapPin, text: "Estatus en tiempo real" },
+    { icon: Truck, text: "Recolecciones a domicilio" },
+    { icon: AlertCircle, text: "Módulo de incidencias" },
+    { icon: Zap, text: "API para tiendas online" },
+  ]
+
   return (
-    <section className="relative w-full py-14 md:py-20 overflow-hidden bg-white">
-      {/* Marco decorativo animado */}
-      <div className="absolute inset-4 -z-10 rounded-3xl border-2 border-[#0F7A7E]/20 bg-gradient-to-br from-[#0F7A7E]/5 via-transparent to-[#59C5B3]/5 overflow-hidden">
-        <div className="absolute inset-4 rounded-2xl border border-[#59C5B3]/30 animate-gentle-glow" />
-
-        {/* Elementos decorativos contenidos - solo verde */}
-        <div
-          className="pointer-events-none absolute top-4 left-4 h-32 w-32 rounded-full bg-[#59C5B3]/25 blur-3xl animate-bounce"
-          style={{ animationDuration: "3s" }}
-        />
-        <div
-          className="pointer-events-none absolute bottom-4 right-4 h-32 w-32 rounded-full bg-[#59C5B3]/30 blur-3xl animate-bounce"
-          style={{ animationDuration: "4s", animationDelay: "1s" }}
-        />
-        <div className="pointer-events-none absolute top-1/2 left-1/2 h-24 w-24 -translate-x-1/2 -translate-y-1/2 rounded-full bg-[#0F7A7E]/20 blur-2xl animate-gentle-glow" />
-
-        {/* Elementos decorativos adicionales - solo verde */}
-        <div
-          className="pointer-events-none absolute top-1/4 right-1/4 h-16 w-16 rounded-full bg-[#59C5B3]/20 blur-2xl animate-gentle-glow"
-          style={{ animationDelay: "2s" }}
-        />
-        <div
-          className="pointer-events-none absolute bottom-1/4 left-1/4 h-20 w-20 rounded-full bg-[#59C5B3]/20 blur-2xl animate-bounce"
-          style={{ animationDuration: "5s", animationDelay: "3s" }}
-        />
+    <section className="relative w-full py-16 md:py-24 overflow-hidden bg-gradient-to-br from-white via-[#0F7A7E]/5 to-[#59C5B3]/10">
+      <div className="absolute inset-0 overflow-hidden pointer-events-none">
+        <div className="absolute top-20 right-10 w-72 h-72 bg-[#0F7A7E]/10 rounded-full blur-3xl" />
+        <div className="absolute bottom-20 left-10 w-64 h-64 bg-[#59C5B3]/10 rounded-full blur-3xl" />
       </div>
-
-      {/* Badge de empresa mexicana - optimizado para móvil */}
-      <div
-        className="absolute top-4 right-4 z-30 animate-fade-in-up max-w-[calc(100vw-2rem)] md:max-w-none"
-        style={{ animationDelay: "1s" }}
-      >
-        <div className="inline-flex items-center gap-1.5 md:gap-2 rounded-full border-2 border-[#0F7A7E]/40 bg-white/95 backdrop-blur-sm px-2 md:px-3 py-1 md:py-1.5 text-[10px] md:text-xs text-[#0F7A7E] shadow-lg hover:shadow-xl transition-all duration-300 hover:scale-105">
-          <span className="text-xs md:text-sm flex-shrink-0">🇲🇽</span>
-          <span className="font-semibold leading-tight">
-            <span className="hidden sm:inline">Empresa 100% Mexicana, orgullosamente Tapatía</span>
-            <span className="sm:hidden">100% Mexicana</span>
-          </span>
+      <div className="absolute top-4 right-4 z-30 hidden md:block">
+        <div className="inline-flex items-center gap-2 rounded-full border border-[#0F7A7E]/20 bg-white/80 backdrop-blur-sm px-4 py-2 text-sm text-[#0F7A7E] shadow-sm">
+          <span className="text-lg">🇲🇽</span>
+          <span className="font-medium">Empresa 100% Mexicana, orgullosamente Tapatía</span>
+          {/* Jalisco flag — bicolor left blue / right gold, simplified coat of arms */}
+          <svg width="20" height="13" viewBox="0 0 20 13" className="rounded-[2px] flex-shrink-0 shadow-sm border border-black/10" aria-label="Bandera de Jalisco">
+            <rect x="0" y="0" width="10" height="13" fill="#1A3A8F" />
+            <rect x="10" y="0" width="10" height="13" fill="#F5C12E" />
+            {/* Shield — pointed bottom, centered on seam */}
+            <path d="M7.5 3.5 L12.5 3.5 L12.5 8 Q10 10 7.5 8 Z" fill="none" stroke="white" strokeWidth="0.7" opacity="0.9" />
+            {/* Helmet top */}
+            <ellipse cx="10" cy="3.2" rx="1.8" ry="1.2" fill="white" opacity="0.5" />
+            {/* Centre shield divide */}
+            <line x1="10" y1="3.5" x2="10" y2="8.5" stroke="white" strokeWidth="0.5" opacity="0.5" />
+            {/* Pennant */}
+            <path d="M10 2 L12 1 L10 2.2 Z" fill="#C0392B" opacity="0.85" />
+          </svg>
         </div>
       </div>
 
-      <div className="container mx-auto grid gap-8 md:gap-10 px-4 md:grid-cols-2 md:items-center relative z-10">
-        <div className="space-y-4 md:space-y-6 animate-fade-in-up pt-12 md:pt-0">
-          {/* Badges reorganizados para móvil */}
-          <div className="flex flex-col gap-2 md:gap-3">
-            <div className="inline-flex items-center gap-2 rounded-full border-2 border-[#59C5B3]/50 bg-white px-3 py-1 text-xs text-[#0F7A7E] shadow-sm animate-slide-in-badge w-fit">
-              <ShieldCheck className="h-3.5 w-3.5 flex-shrink-0" />
-              <span className="whitespace-nowrap">12 años impulsando logística en México</span>
+      <div className="container mx-auto px-4 relative z-10">
+        <div className="grid gap-12 lg:grid-cols-2 lg:items-center">
+          <div className="space-y-6 text-center lg:text-left">
+            <div className="flex flex-wrap gap-3 justify-center lg:justify-start">
+              <div className="inline-flex items-center gap-2 rounded-full border border-[#0F7A7E]/30 bg-[#0F7A7E]/10 px-4 py-2 text-sm text-[#0F7A7E] font-medium">
+                <ShieldCheck className="h-4 w-4" />
+                <span>12 años de experiencia</span>
+              </div>
+              <div className="inline-flex items-center gap-2 rounded-full border border-[#F7A23B]/40 bg-[#F7A23B]/10 px-4 py-2 text-sm text-[#F7A23B] font-semibold">
+                <Percent className="h-4 w-4" />
+                <span>Ahorra hasta 60%</span>
+              </div>
+              <div className="inline-flex items-center gap-2 rounded-full border border-[#0F7A7E]/30 bg-[#0F7A7E]/10 px-4 py-2 text-sm text-[#0F7A7E] font-medium">
+                <Clock className="h-4 w-4" />
+                <span>Guía en 1 minuto</span>
+              </div>
             </div>
 
-            <div
-              className="inline-flex items-center gap-2 rounded-full border-2 border-[#0F7A7E]/50 bg-[#0F7A7E]/10 px-3 py-1 text-xs text-[#0F7A7E] font-semibold shadow-sm animate-slide-in-badge w-fit"
-              style={{ animationDelay: "0.2s" }}
-            >
-              <Percent className="h-3.5 w-3.5 flex-shrink-0" />
-              <span className="whitespace-nowrap">Ahorra más del 50% en tus envíos</span>
+            <div className="space-y-4">
+              <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold tracking-tight text-[#0B0A16] leading-[1.1]">
+                La plataforma
+                <span className="block text-[#0F7A7E]">completa de envios</span>
+                para tu negocio
+              </h1>
+              <p className="text-lg md:text-xl text-[#0B0A16]/70 max-w-xl mx-auto lg:mx-0 leading-relaxed">
+                Cotiza, compara y genera guías 24/7. Con estatus en tiempo real, recolecciones, 
+                módulo de incidencias y API para conectar tus tiendas.
+              </p>
             </div>
-          </div>
 
-          <div className="flex items-start gap-3 mb-4">
-            <div
-              className="inline-flex h-10 w-10 md:h-12 md:w-12 items-center justify-center rounded-xl bg-gradient-to-br from-[#0F7A7E] to-[#59C5B3] text-white shadow-lg animate-bounce flex-shrink-0 mt-1"
-              style={{ animationDuration: "2s" }}
-            >
-              <Plane className="h-5 w-5 md:h-6 md:w-6" />
-            </div>
-            <h1 className="text-3xl md:text-4xl lg:text-5xl font-bold tracking-tight text-[#0F7A7E] leading-tight">
-              Envíos inteligentes para negocios reales
-            </h1>
-          </div>
-
-          <p className="text-base md:text-lg text-brand-ink/80 leading-relaxed">
-            Convierte tu logística en una ventaja competitiva: cotiza, compara y crea guías 24/7 con el respaldo humano
-            de GDMX Logistics. <span className="font-semibold text-[#0F7A7E]">Imprime tu guía y ya.</span>
-          </p>
-
-          {/* Botones y logos optimizados para móvil */}
-          <div className="grid gap-4 sm:grid-cols-2">
-            {/* Columna 1: Ir a la Plataforma + logo GDMX */}
-            <div className="flex flex-col items-center gap-3 animate-fade-in-up" style={{ animationDelay: "200ms" }}>
-              <Link href="https://gdmx.mx/dashboard" target="_blank" className="w-full sm:w-auto">
-                <Button
-                  size="lg"
-                  className="bg-[#0F7A7E] hover:bg-[#17A2A6] text-white transition-all duration-300 hover:scale-105 w-full sm:w-auto"
+            <div className="grid grid-cols-2 gap-3 max-w-lg mx-auto lg:mx-0">
+              {features.map((feature, index) => (
+                <div 
+                  key={index}
+                  className="flex items-center gap-2 rounded-xl border border-[#0F7A7E]/20 bg-white px-4 py-3 text-sm text-[#0B0A16]/80 shadow-sm hover:shadow-md hover:border-[#0F7A7E]/40 transition-all duration-300"
                 >
-                  Ir a la Plataforma <ArrowRight className="ml-2 h-4 w-4" />
+                  <feature.icon className="h-4 w-4 text-[#0F7A7E] flex-shrink-0" />
+                  <span>{feature.text}</span>
+                </div>
+              ))}
+            </div>
+
+            <div className="flex flex-col sm:flex-row gap-4 justify-center lg:justify-start">
+              <Link href="https://dashboard.guiasdigitales.mx" target="_blank">
+                <Button size="lg" className="bg-[#0F7A7E] hover:bg-[#0F7A7E]/90 text-white px-8 py-6 text-lg rounded-xl shadow-lg shadow-[#0F7A7E]/25 hover:shadow-xl transition-all duration-300 hover:scale-105 w-full sm:w-auto group inline-flex items-center">
+                  <span className="relative flex h-5 w-5 items-center justify-center rounded-full bg-white/20 mr-2 flex-shrink-0">
+                    <span className="absolute inset-0 rounded-full bg-white opacity-0 group-hover:opacity-30 group-hover:scale-150 transition-all duration-500" style={{ animation: "miniTruckBounce 2.5s ease-in-out infinite" }} />
+                    <svg width="12" height="8" viewBox="0 0 44 28" fill="none" aria-hidden="true">
+                      <rect x="0" y="4" width="26" height="15" rx="2" fill="white" opacity="0.4" />
+                      <rect x="0" y="4" width="26" height="15" rx="2" stroke="white" strokeWidth="2" />
+                      <path d="M26 8 L26 19 L38 19 L38 13 L34 8 Z" fill="white" opacity="0.45" stroke="white" strokeWidth="2" strokeLinejoin="round" />
+                      <path d="M28 10 L28 16 L36 16 L36 13 L33 10 Z" fill="white" opacity="0.7" />
+                      <circle cx="8" cy="22" r="3.5" fill="white" opacity="0.85" />
+                      <circle cx="20" cy="22" r="3.5" fill="white" opacity="0.85" />
+                      <circle cx="33" cy="22" r="3.5" fill="white" opacity="0.85" />
+                    </svg>
+                  </span>
+                  Comenzar ahora
+                  <ArrowRight className="ml-2 h-5 w-5" />
                 </Button>
               </Link>
-              <Image
-                src="/images/logo-gdmx-transparent.png"
-                alt="GDMX Logistics"
-                width={160}
-                height={120}
-                className="h-9 md:h-11 lg:h-12 w-auto transition-transform duration-300 hover:scale-105"
-                priority={false}
-              />
-            </div>
-
-            {/* Columna 2: Ver beneficios + logo Guías Digitales */}
-            <div className="flex flex-col items-center gap-3 animate-fade-in-up" style={{ animationDelay: "400ms" }}>
-              <a href="#beneficios" className="w-full sm:w-auto">
-                <Button
-                  size="lg"
-                  className="bg-[#F7A23B] text-[#0B0A16] hover:bg-[#E89529] focus-visible:ring-[#F7A23B]/30 transition-all duration-300 hover:scale-105 w-full sm:w-auto"
-                >
-                  Ver beneficios <Package className="ml-2 h-4 w-4" />
+              <a href="#beneficios">
+                <Button size="lg" className="bg-[#F7A23B] text-[#0B0A16] hover:bg-[#F7A23B]/90 px-8 py-6 text-lg rounded-xl shadow-lg transition-all duration-300 hover:scale-105 w-full sm:w-auto">
+                  Ver beneficios
+                  <Zap className="ml-2 h-5 w-5" />
                 </Button>
               </a>
-              <Image
-                src="/images/logo_guias_hero.png"
-                alt="Guías Digitales MX"
-                width={160}
-                height={120}
-                className="h-8 md:h-9 lg:h-10 w-auto transition-transform duration-300 hover:scale-105"
-                priority={false}
-              />
+            </div>
+
+            <div className="flex items-center gap-4 justify-center lg:justify-start pt-4 flex-wrap">
+              <div className="flex items-center gap-4">
+                <Image
+                  src="/images/logo-gdmx-transparent.png"
+                  alt="GDMX Logistics"
+                  width={120}
+                  height={80}
+                  className="h-10 w-auto"
+                />
+                <div className="h-8 w-px bg-[#0B0A16]/20" />
+                <Image
+                  src="/images/logo_guias_hero.png"
+                  alt="Guias Digitales MX"
+                  width={120}
+                  height={80}
+                  className="h-8 w-auto"
+                />
+
+                {/* Expanded guide bubble — between buttons, larger */}
+                <a
+                  href="https://dashboard.guiasdigitales.mx"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label="Genera tu guía ahora en segundos"
+                  className="group inline-flex items-center gap-3 rounded-xl border border-[#0F7A7E]/30 bg-white/85 backdrop-blur-sm px-4 py-2.5 shadow-md hover:border-[#0F7A7E]/60 hover:shadow-lg hover:bg-white transition-all duration-300 ml-8"
+                >
+                  {/* Document/guide icon bubble */}
+                  <span className="relative flex h-8 w-8 items-center justify-center rounded-lg bg-[#0F7A7E] flex-shrink-0 shadow-sm group-hover:scale-110 transition-transform duration-300">
+                    <span className="absolute inset-0 rounded-lg bg-[#0F7A7E] opacity-0 group-hover:opacity-20 group-hover:scale-130 transition-all duration-500" />
+                    {/* Document with checkmark icon SVG */}
+                    <svg width="18" height="18" viewBox="0 0 20 24" fill="none" aria-hidden="true">
+                      {/* Document body */}
+                      <rect x="2" y="2" width="14" height="20" rx="2" fill="white" opacity="0.18" stroke="white" strokeWidth="1.2" />
+                      {/* Fold corner */}
+                      <path d="M14 2 L18 6 L14 6 Z" fill="white" opacity="0.35" stroke="white" strokeWidth="0.7" />
+                      {/* Checkmark inside */}
+                      <path d="M6 12 L8.5 14.5 L14 9" stroke="white" strokeWidth="1.8" fill="none" strokeLinecap="round" strokeLinejoin="round" opacity="0.9" />
+                      {/* Decorative lines */}
+                      <line x1="4" y1="4" x2="12" y2="4" stroke="white" strokeWidth="0.7" opacity="0.5" />
+                      <line x1="4" y1="18" x2="12" y2="18" stroke="white" strokeWidth="0.7" opacity="0.5" />
+                    </svg>
+                  </span>
+                  <div className="flex flex-col gap-0.5">
+                    <span className="text-sm font-semibold text-[#0F7A7E] leading-tight">Genera tu guía ahora</span>
+                    <span className="text-xs text-[#0B0A16]/45">1 minuto, lista para imprimir</span>
+                  </div>
+                  <svg className="h-4 w-4 text-[#0F7A7E]/40 group-hover:text-[#0F7A7E] group-hover:translate-x-0.5 transition-all flex-shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2.5} aria-hidden="true">
+                    <path strokeLinecap="round" strokeLinejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6" />
+                  </svg>
+                </a>
+              </div>
+            </div>
+
+            <style>{`
+              @keyframes miniTruckBounce {
+                0%, 100% { transform: translateY(0); }
+                50% { transform: translateY(-1.5px); }
+              }
+            `}</style>
+          </div>
+
+          {/* Right column - Screenshot Carousel */}
+          <div className="relative hidden lg:block">
+            {/* v2.0 floating badge above carousel — clickable to sign-up */}
+            <a
+              href="https://dashboard.guiasdigitales.mx/sign-up"
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="Regístrate y accede al Dashboard v2.0"
+              className="absolute -top-5 left-1/2 -translate-x-1/2 z-30 group inline-flex items-center gap-2 rounded-full bg-[#0F7A7E] text-white px-5 py-2 shadow-lg shadow-[#0F7A7E]/30 whitespace-nowrap hover:shadow-xl hover:bg-[#0C6467] transition-all duration-300"
+            >
+              <span className="relative flex h-2.5 w-2.5">
+                <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#59C5B3] opacity-75" />
+                <span className="relative inline-flex rounded-full h-2.5 w-2.5 bg-white" />
+              </span>
+              <span className="text-sm font-bold tracking-wide">Dashboard v2.0 disponible</span>
+              <span className="rounded-full bg-[#F7A23B] px-2 py-0.5 text-[10px] font-black text-white uppercase tracking-wider">Nuevo</span>
+            </a>
+
+            <div className="relative mt-4">
+              <div className="absolute -inset-4 bg-gradient-to-r from-[#0F7A7E]/20 to-[#59C5B3]/20 rounded-2xl blur-xl" />
+              
+              {/* Screenshot carousel */}
+              <div className="relative rounded-2xl border-2 border-[#0F7A7E]/30 bg-white p-2 shadow-2xl overflow-hidden">
+                {/* v2.0 banner strip at the top */}
+                <div className="absolute top-0 left-0 right-0 z-20 flex items-center justify-between px-4 py-2 bg-gradient-to-r from-[#0F7A7E] to-[#59C5B3] rounded-t-xl">
+                  <div className="flex items-center gap-2">
+                    <div className="h-2 w-2 rounded-full bg-white animate-pulse" />
+                    <span className="text-white text-xs font-bold tracking-widest uppercase">Dashboard v2.0</span>
+                  </div>
+                  <div className="flex items-center gap-1.5">
+                    <div className="h-2.5 w-2.5 rounded-full bg-white/40" />
+                    <div className="h-2.5 w-2.5 rounded-full bg-white/40" />
+                    <div className="h-2.5 w-2.5 rounded-full bg-white/80" />
+                  </div>
+                </div>
+                <div className="relative aspect-[4/3] overflow-hidden rounded-xl bg-white mt-7">
+                  {screenshots.map((screenshot, index) => (
+                    <div
+                      key={index}
+                      className={`absolute inset-0 transition-all duration-700 ease-in-out flex items-center justify-center bg-white ${
+                        index === currentSlide 
+                          ? "opacity-100 translate-x-0" 
+                          : index < currentSlide 
+                            ? "opacity-0 -translate-x-full" 
+                            : "opacity-0 translate-x-full"
+                      }`}
+                    >
+                      <Image
+                        src={screenshot.src}
+                        alt={screenshot.alt}
+                        fill
+                        className="object-contain object-center"
+                        priority={index === 0}
+                      />
+                    </div>
+                  ))}
+                </div>
+                
+                {/* Slide indicators */}
+                <div className="flex items-center justify-center gap-2 mt-3 pb-1">
+                  {screenshots.map((screenshot, index) => (
+                    <button
+                      key={index}
+                      onClick={() => setCurrentSlide(index)}
+                      className={`transition-all duration-300 ${
+                        index === currentSlide 
+                          ? "bg-[#0F7A7E] px-4 py-1 rounded-full" 
+                          : "bg-[#0F7A7E]/20 w-2 h-2 rounded-full hover:bg-[#0F7A7E]/40"
+                      }`}
+                    >
+                      {index === currentSlide && (
+                        <span className="text-white text-xs font-medium">{screenshot.label}</span>
+                      )}
+                    </button>
+                  ))}
+                </div>
+              </div>
+
+              {/* Floating stats cards */}
+              <div className="absolute -left-6 top-1/4 rounded-xl border border-[#0F7A7E]/20 bg-white p-4 shadow-xl animate-bounce" style={{ animationDuration: "3s" }}>
+                <div className="flex items-center gap-3">
+                  <div className="h-10 w-10 rounded-lg bg-[#0F7A7E] flex items-center justify-center">
+                    <Package className="h-5 w-5 text-white" />
+                  </div>
+                  <div>
+                    <div className="text-2xl font-bold text-[#0B0A16]">1.5M+</div>
+                    <div className="text-xs text-[#0B0A16]/60">Envios entregados</div>
+                  </div>
+                </div>
+              </div>
+
+              <div className="absolute -right-4 bottom-1/4 rounded-xl border border-[#F7A23B]/30 bg-white p-4 shadow-xl animate-bounce" style={{ animationDuration: "3.5s", animationDelay: "0.5s" }}>
+                <div className="flex items-center gap-3">
+                  <div className="h-10 w-10 rounded-lg bg-[#F7A23B] flex items-center justify-center">
+                    <Percent className="h-5 w-5 text-[#0B0A16]" />
+                  </div>
+                  <div>
+                    <div className="text-2xl font-bold text-[#0B0A16]">60%</div>
+                    <div className="text-xs text-[#0B0A16]/60">Ahorro promedio</div>
+                  </div>
+                </div>
+              </div>
             </div>
           </div>
         </div>
 
-        {/* Imagen derecha: screenshot de Inicio de sesión */}
-        <div className="relative animate-fade-in-up order-first md:order-last" style={{ animationDelay: "600ms" }}>
-          <div className="relative mx-auto w-full max-w-[560px] overflow-visible">
-            <Image
-              src="/images/login-hero.png"
-              alt="Inicio de sesión · Guías Digitales MX"
-              width={1600}
-              height={1000}
-              className="h-auto w-full rounded-xl border-2 border-[#59C5B3]/30 bg-white shadow-lg transition-all duration-300 hover:shadow-xl hover:shadow-[#0F7A7E]/20 hover:scale-[1.02]"
-              priority
-            />
+        {/* Mobile badge */}
+        <div className="mt-8 text-center lg:hidden">
+          <div className="inline-flex items-center gap-2 rounded-full border border-[#0F7A7E]/20 bg-white/80 backdrop-blur-sm px-4 py-2 text-sm text-[#0F7A7E]">
+            <span className="text-lg">🇲🇽</span>
+            <span>100% Mexicana, orgullosamente Tapatía</span>
+            {/* Jalisco flag — bicolor left blue / right gold, simplified coat of arms */}
+            <svg width="20" height="13" viewBox="0 0 20 13" className="rounded-[2px] flex-shrink-0 shadow-sm border border-black/10" aria-label="Bandera de Jalisco">
+              <rect x="0" y="0" width="10" height="13" fill="#1A3A8F" />
+              <rect x="10" y="0" width="10" height="13" fill="#F5C12E" />
+              <path d="M7.5 3.5 L12.5 3.5 L12.5 8 Q10 10 7.5 8 Z" fill="none" stroke="white" strokeWidth="0.7" opacity="0.9" />
+              <ellipse cx="10" cy="3.2" rx="1.8" ry="1.2" fill="white" opacity="0.5" />
+              <line x1="10" y1="3.5" x2="10" y2="8.5" stroke="white" strokeWidth="0.5" opacity="0.5" />
+              <path d="M10 2 L12 1 L10 2.2 Z" fill="#C0392B" opacity="0.85" />
+            </svg>
           </div>
         </div>
       </div>
-
-      <style jsx>{`
-        @keyframes fade-in-up {
-          from {
-            opacity: 0;
-            transform: translateY(30px);
-          }
-          to {
-            opacity: 1;
-            transform: translateY(0);
-          }
-        }
-        .animate-fade-in-up {
-          animation: fade-in-up 0.6s ease-out forwards;
-          opacity: 0;
-        }
-
-        @keyframes gentle-glow {
-          0%, 100% {
-            opacity: 0.3;
-            transform: scale(1);
-          }
-          50% {
-            opacity: 0.6;
-            transform: scale(1.05);
-          }
-        }
-        .animate-gentle-glow {
-          animation: gentle-glow 4s ease-in-out infinite;
-        }
-
-        @keyframes slide-in-badge {
-          0% {
-            opacity: 0;
-            transform: translateX(-20px);
-          }
-          100% {
-            opacity: 1;
-            transform: translateX(0);
-          }
-        }
-        .animate-slide-in-badge {
-          animation: slide-in-badge 0.8s ease-out forwards;
-        }
-      `}</style>
     </section>
   )
 }
