@@ -3,6 +3,7 @@
   "version": "0.1.0",
   "private": true,
   "scripts": {
+    "deploy:bienvenida": "node scripts/deploy-bienvenida.mjs",
     "build": "next build",
     "dev": "next dev",
     "lint": "eslint .",
