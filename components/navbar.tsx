@@ -2,7 +2,7 @@
 
 import { useState, useEffect } from "react"
 import Image from "next/image"
-import { DashboardLink } from "@/components/dashboard-link"
+import { CookiePreferences, DashboardLink } from "@/components/dashboard-link"
 import Link from "next/link"
 import { Menu, ArrowRight } from "lucide-react"
 import { Button } from "@/components/ui/button"
@@ -31,26 +31,29 @@ export default function Navbar() {
   return (
     <header className="sticky top-0 z-50 w-full bg-white border-b border-gray-100 shadow-sm">
       <div className="container mx-auto flex h-16 items-center justify-between px-4">
-        <Link href="/" className="flex items-center gap-3" aria-label="Inicio">
-          <Image
-            src="/images/logo_gdmx.png"
-            alt="GDMX Logistics"
-            width={120}
-            height={40}
-            className="hidden h-7 w-auto md:block"
-            priority={false}
-          />
-          <span className="hidden h-7 w-px bg-gray-300 md:block" aria-hidden />
-          <Image
-            src="/images/logo_guias_transparente.png"
-            alt="Guías Digitales MX"
-            width={140}
-            height={40}
-            className="h-8 w-auto md:h-9"
-            priority
-          />
-          <span className="sr-only">GDMX Logistics y Guías Digitales MX</span>
-        </Link>
+        <div className="flex items-center gap-1">
+          <Link href="/" className="flex items-center gap-3" aria-label="Inicio">
+            <Image
+              src="/images/logo_gdmx.png"
+              alt="GDMX Logistics"
+              width={120}
+              height={40}
+              className="hidden h-7 w-auto md:block"
+              priority={false}
+            />
+            <span className="hidden h-7 w-px bg-gray-300 md:block" aria-hidden />
+            <Image
+              src="/images/logo_guias_transparente.png"
+              alt="Guías Digitales MX"
+              width={140}
+              height={40}
+              className="h-8 w-auto md:h-9"
+              priority
+            />
+            <span className="sr-only">GDMX Logistics y Guías Digitales MX</span>
+          </Link>
+          <CookiePreferences />
+        </div>
 
         <nav className="hidden items-center gap-1 lg:flex">
           {links.map((l) => (

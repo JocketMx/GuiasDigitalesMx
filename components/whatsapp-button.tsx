@@ -23,6 +23,7 @@ export default function WhatsAppButton() {
 
   return (
     <a
+      data-gdmx-whatsapp=""
       href={href}
       target="_blank"
       rel="noopener noreferrer"
