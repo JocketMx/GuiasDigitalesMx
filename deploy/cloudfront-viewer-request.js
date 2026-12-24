@@ -9,7 +9,8 @@ function handler(event) {
   var route = req.uri.replace(/(\.html|\/)$/, '') || '/'
   if (route === '/index' && req.uri === '/index.html') route = '/'
   if (route !== '/' && route !== '/blog' && route !== '/documentacion' &&
-      route !== '/guias-dhl-baratas' && !/^\/blog\/[a-z0-9]+(-[a-z0-9]+)*$/.test(route)) return req
+      route !== '/envios-de-perfumes' && route !== '/guias-dhl-baratas' && route !== '/guias-fedex-baratas' &&
+      route !== '/guias-estafeta-baratas' && route !== '/envios-baratos-para-emprendedores' && !/^\/blog\/[a-z0-9]+(-[a-z0-9]+)*$/.test(route)) return req
   // Avoid rebuilding or dropping attribution parameters. Tagged visits keep
   // their original URL. The HTML canonical still points at the clean path.
   if ((host !== 'guiasdigitales.mx' || req.uri !== route) &&

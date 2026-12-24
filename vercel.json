@@ -1,6 +1,6 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "git": {
-    "deploymentEnabled": { "codex/landing-freyja-seo": false, "codex/meta-atribucion": false }
+    "deploymentEnabled": { "codex/landing-freyja-seo": false, "codex/meta-atribucion": false, "codex/seo-comercial-mx": false }
   }
 }

@@ -1,0 +1,81 @@
+.perfumeria * { box-sizing:border-box }
+.perfumeria { font:16px/1.55 system-ui; color:#102b30 }
+.perfumeria header, .perfumeria .portada, .perfumeria section, .perfumeria footer { max-width:1170px; padding:0 5%; margin:auto }
+.perfumeria header, .perfumeria .row, .perfumeria .pair, .perfumeria nav { display:flex; align-items:center; gap:20px }
+.perfumeria header { justify-content:space-between; padding-block:12px }
+.perfumeria .pair a img { width:113px }
+.perfumeria .pair > img { width:73px }
+.perfumeria nav a, .perfumeria a { color:#076d6c; text-underline-offset:4px; font-weight:650 }
+.perfumeria nav a { text-decoration:none; font-size:14px }
+.perfumeria .sky { background:radial-gradient(ellipse at 77% 45%,#c0efdf,transparent 55%),linear-gradient(126deg,#f8fcfb,#e7f6f4) }
+.perfumeria .portada { display:grid; grid-template-columns:1.16fr 1fr; align-items:center; gap:6%; padding-block:55px }
+.perfumeria small { display:block; font-size:12px; letter-spacing:.095em; text-transform:uppercase; font-weight:750; color:#086c69 }
+.perfumeria h1, .perfumeria h2, .perfumeria h3 { font-weight:700; letter-spacing:-.04em; margin:0; line-height:1.1 }
+.perfumeria h1 { font-size:clamp(38px,4.7vw,62px); margin:18px 0 }
+.perfumeria h1 em { font-style:normal; color:#0f7a7e }
+.perfumeria h2 { font-size:clamp(29px,3.1vw,40px); margin:12px 0 17px }
+.perfumeria h3 { font-size:21px }
+.perfumeria p { margin:12px 0; color:#405961 }
+.perfumeria .lead { font-size:18px; max-width:520px }
+.perfumeria .cta { cursor:pointer; display:inline-flex; justify-content:center; align-items:center; text-decoration:none; border:0; border-radius:12px; background:#0b7678; color:white; font:650 16px system-ui; padding:15px 19px; gap:14px }
+.perfumeria .cta:hover { background:#09595a }
+.perfumeria .tiny { font-size:13px; margin:10px 0 0 }
+.perfumeria .hero .cta { margin-block:6px }
+.perfumeria .card { background:white; padding:26px; border:1px solid #cee3df; border-radius:26px; box-shadow:0 16px 38px #093f4110 }
+.perfumeria .card img { width:92px }
+.perfumeria .card h2 { font-size:26px; margin:5px 0 }
+.perfumeria .card .row { gap:12px }
+.perfumeria .line { display:flex; gap:14px; border-top:1px solid #dbe8e6; margin-top:16px; padding-top:16px }
+.perfumeria .line b { color:#0b7476; font-size:14px }
+.perfumeria .line p { font-size:15px; margin:3px 0 0 }
+.perfumeria .brand { display:grid; grid-template-columns:110px 1fr; gap:30px; align-items:center; padding-block:30px }
+.perfumeria .brand img { width:110px; border-radius:18px }
+.perfumeria .brand h3 { margin:6px 0 }
+.perfumeria .brand p { margin:0 }
+.perfumeria .deep { background:#0b363b; color:white }
+.perfumeria .deep small { color:#8bdfcc }
+.perfumeria .deep p { color:#dbefec }
+.perfumeria .deep section { padding-block:50px }
+.perfumeria .cols { display:grid; grid-template-columns:repeat(3,1fr); gap:26px; margin-top:28px }
+.perfumeria .cols div { border-top:1px solid #487075; padding-top:18px }
+.perfumeria .cols b { color:#ffbe68 }
+.perfumeria .cols p { font-size:15px }
+.perfumeria #consulta { padding-block:55px }
+.perfumeria fieldset { border:0; padding:0; margin:15px 0; min-width:0 }
+.perfumeria legend { font-weight:700; margin-bottom:10px }
+.perfumeria .chips { display:flex; gap:8px; flex-wrap:wrap }
+.perfumeria .chips span { border-radius:24px; display:block; padding:9px 14px; font-size:15px; font-weight:600; border:1px solid #bbcfcf; color:#285658; cursor:pointer }
+.perfumeria .chips input { position:absolute; opacity:0 }
+.perfumeria .chips input:checked+span { background:#dcf5ee; color:#075654; border-color:#0f7a7e }
+.perfumeria .chips input:focus-visible+span { outline:3px solid orange }
+.perfumeria .draft { padding:22px; background:#f2f8f7; border-radius:15px; margin:22px 0 }
+.perfumeria .draft p { white-space:pre-line; margin-bottom:0 }
+.perfumeria .contact details { border-top:1px solid #cde1de; padding:18px 0 }
+.perfumeria .contact summary { list-style:revert; cursor:pointer; font-weight:700 }
+.perfumeria footer { padding-block:28px; text-align:center; border-top:1px solid #cde1de }
+.perfumeria .contact { padding-bottom:35px }
+@media(max-width:800px) { .perfumeria .portada, .perfumeria .cols { grid-template-columns:1fr; gap:24px }
+.perfumeria nav a:first-child { display:none }
+.perfumeria .portada { padding-block:32px }
+.perfumeria .lead { font-size:16px }
+.perfumeria .brand { grid-template-columns:80px 1fr; gap:16px }
+.perfumeria .brand img { width:80px }
+.perfumeria .brand p { font-size:14px }
+.perfumeria .card { padding:19px }
+.perfumeria .card img { width:70px }
+.perfumeria .pair { gap:9px }
+.perfumeria .pair a img { width:84px }
+.perfumeria .pair > img { width:58px }
+.perfumeria nav a { font-size:13px }
+.perfumeria .card h2 { font-size:23px }
+.perfumeria .cols { gap:10px }
+.perfumeria #consulta { padding-block:35px }
+ }
+
+.perfumeria input { accent-color: #0b7678 }
+.perfumeria .pair a {display:block; flex-shrink:0}
+.perfumeria #consulta, .perfumeria #seguro {scroll-margin-top: 12px}
+.perfumeria .cta {color:white}
+.perfumeria section.registro {padding-block:12px 36px}
+.perfumeria .pair > img, .perfumeria .card img {flex-shrink:0}
+.perfumeria .contact summary {display:list-item}
