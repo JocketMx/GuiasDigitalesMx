@@ -1,59 +1,37 @@
 "use client"
 
-import { createContext, useContext, useEffect, useState, type ComponentProps, type ReactNode } from "react"
+import { createContext, useContext, useEffect, useRef, useState, type ComponentProps, type ReactNode } from "react"
 
 import { controller, PrivacyLink } from "./privacy-notice"
 import { Cookie } from "lucide-react"
 import { metaEnabled, syncMetaPixel } from "./meta-pixel"
-import { configureFreyja, useFreyjaId } from "./freyja-tracking"
+import { configureFreyja, freyjaAvailable, useFreyjaId } from "./freyja-tracking"
 
-declare global {
-  interface Window { gdmxFreyjaConsent?: boolean }
-}
+import { dashboardUrl, readCampaign } from "./campaign"
+
 const Consent = createContext<(() => void) | null>(null)
 const Attribution = createContext({ query: "", metaClick: "" })
-
-function eligibleClick(search: string) {
-  const input = new URLSearchParams(search)
-  const ids = input.getAll("fbclid")
-  if (ids.length !== 1 || !/^[A-Za-z0-9_-]{1,512}$/.test(ids[0])) return ""
-  if (["gclid", "gbraid", "wbraid"].some(key => input.has(key))) return ""
-  const sources = input.getAll("utm_source")
-  if (sources.length > 1 || (sources.length && !/^(facebook|instagram|fb|ig|meta)$/i.test(sources[0]))) return ""
-  return ids[0]
-}
-const keys = ["utm_source", "utm_medium", "utm_campaign", "utm_content", "utm_term", "gclid", "gbraid", "wbraid"]
-
-function campaignQuery(search: string) {
-  const input = new URLSearchParams(search)
-  const output = new URLSearchParams()
-  for (const key of keys) {
-    const value = input.get(key)
-    if (!value || value.length > 512 || /[\u0000-\u001F\u007F@]/u.test(value)) continue
-    output.set(key, value)
-  }
-  return output.toString()
-}
 
 // Keep the entry campaign through client-side navigation, without cookies or storage.
 export function CampaignProvider({ children }: { children: ReactNode }) {
   const [query, setQuery] = useState("")
   const [entryClick, setEntryClick] = useState("")
   const [choice, setChoice] = useState<boolean | null>(null)
-  const [review, setReview] = useState(false)
+  const preferences = useRef<HTMLDialogElement>(null)
+  const [freyja, setFreyja] = useState(false)
   const allowed = choice === true
-  const visible = !!entryClick && (choice === null || review)
-  function decide(value: boolean) {
-    setChoice(value)
-    setReview(false)
+  const visible = !!entryClick && choice === null
+  const canReview = freyjaAvailable || !!entryClick
+  function changeFreyja(value: boolean) {
+    configureFreyja(value)
+    setFreyja(value)
   }
   useEffect(() => {
-    if (metaEnabled) setEntryClick(eligibleClick(window.location.search))
-    setQuery(campaignQuery(window.location.search))
-    const syncConsent = () => configureFreyja(window.gdmxFreyjaConsent === true)
-    syncConsent()
-    window.addEventListener("gdmx:consent",syncConsent)
-    return () => window.removeEventListener("gdmx:consent",syncConsent)
+    const campaign = readCampaign(window.location.search)
+    if (metaEnabled) setEntryClick(campaign.click)
+    setQuery(campaign.query)
+    configureFreyja(false)
+    return () => configureFreyja(false)
   }, [])
   useEffect(() => {
     if (!allowed || !entryClick) return
@@ -62,9 +40,27 @@ export function CampaignProvider({ children }: { children: ReactNode }) {
   }, [allowed, entryClick])
   return (
     <Attribution.Provider value={{ query, metaClick: allowed ? entryClick : "" }}>
-      <Consent.Provider value={entryClick && !visible ? () => setReview(true) : null}>
+      <Consent.Provider value={canReview ? () => preferences.current?.showModal() : null}>
         {children}
-        {visible && <CookieBar choice={choice} decide={decide} />}
+        {visible && <CookieBar decide={setChoice} />}
+        {canReview && (
+          <dialog ref={preferences} aria-labelledby="privacy-heading" className="privacy-options">
+            <form method="dialog" className="flex items-center justify-between gap-3">
+              <h2 id="privacy-heading" className="text-xl font-bold">Preferencias de medición</h2>
+              <button aria-label="Cerrar preferencias" className="h-10 w-10 text-2xl">×</button>
+            </form>
+            <p>Puedes cotizar y crear tu cuenta sin aceptar la medición. Los cambios se aplican al momento en esta página.</p>
+            {entryClick && <Preference name="Campañas de Meta" value={allowed} onChange={setChoice}>
+              Meta puede recibir tu IP, la dirección de la página y datos del navegador. Al registrarte, podemos asociar el clic con tu cuenta y tu primera guía.
+            </Preference>}
+            {freyjaAvailable && <Preference name="Interacciones con Freyja" value={freyja} onChange={changeFreyja}>
+              Medimos si abres a Freyja y si tocas su botón de registro. Usamos un identificador en esta pestaña por hasta 30 minutos para relacionar esas acciones con tu registro y tu primera guía.
+            </Preference>}
+            <p>Al desactivar una opción se detiene su medición en esta página. Los datos ya enviados se conservan según el aviso.</p>
+            <PrivacyLink />
+            <form method="dialog"><button className="mt-4 w-full rounded-full bg-[#0F7A7E] py-3 font-semibold text-white">Listo</button></form>
+          </dialog>
+        )}
       </Consent.Provider>
     </Attribution.Provider>
   )
@@ -81,7 +77,26 @@ export function CookiePreferences() {
   )
 }
 
-export function CookieBar({choice, decide}: {choice: boolean | null; decide: (allowed:boolean) => void}) {
+function Preference({name, value, onChange, children}: {
+  name: string; value: boolean; onChange: (value: boolean) => void; children: string
+}) {
+  return (
+    <section className="mt-4 border-t pt-4">
+      <div className="flex items-center justify-between gap-2">
+        <h3 className="font-semibold">{name}</h3>
+        <button type="button" role="switch" aria-label={name} aria-checked={value}
+          onClick={() => onChange(!value)} className="flex min-h-11 items-center">
+          <span className={`flex w-12 rounded-full p-1 ${value ? "justify-end bg-[#0F7A7E]" : "bg-slate-500"}`}>
+            <span className="h-5 w-5 rounded-full bg-white" />
+          </span>
+        </button>
+      </div>
+      <p>{children}</p>
+    </section>
+  )
+}
+
+function CookieBar({decide}: {decide: (allowed:boolean) => void}) {
   return (
     <aside id="preferencias-meta" aria-label="Cookies de Meta">
       <Cookie size={21} aria-hidden="true" />
@@ -96,8 +111,8 @@ export function CookieBar({choice, decide}: {choice: boolean | null; decide: (al
         </details>
       </div>
       <div className="meta-actions">
-        <button type="button" onClick={() => decide(false)}>{choice === true ? "Retirar permiso" : "Rechazar"}</button>
-        <button type="button" onClick={() => decide(true)}>{choice === true ? "Mantener" : "Aceptar"}</button>
+        <button type="button" onClick={() => decide(false)}>Rechazar</button>
+        <button type="button" onClick={() => decide(true)}>Aceptar</button>
       </div>
     </aside>
   )
@@ -106,19 +121,5 @@ export function CookieBar({choice, decide}: {choice: boolean | null; decide: (al
 export function DashboardLink({ href, ...props }: ComponentProps<"a"> & { href: string }) {
   const { query, metaClick } = useContext(Attribution)
   const id = useFreyjaId()
-  const destination = new URL(href, "https://guiasdigitales.mx")
-  if (destination.origin === "https://dashboard.guiasdigitales.mx") {
-    // Never carry a stale click in a hard-coded link, including after revocation.
-    destination.searchParams.delete("fbclid")
-    const conflict = keys.some(key => destination.searchParams.has(key))
-    if (metaClick && !conflict && ["/sign-up", "/sign-up/"].includes(destination.pathname)) {
-      destination.searchParams.set("fbclid", metaClick)
-    }
-    new URLSearchParams(query).forEach((value, key) => {
-      if (!destination.searchParams.has(key)) destination.searchParams.set(key, value)
-    })
-    if (id) destination.searchParams.set("fy_id",id)
-    href = destination.href
-  }
-  return <a {...props} href={href} />
+  return <a {...props} href={dashboardUrl(href, query, metaClick, id)} />
 }
