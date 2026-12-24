@@ -21,7 +21,7 @@ const faqItems: FAQItem[] = [
   },
   {
     question: '¿Ofrecen tarifas de mayoreo para envíos frecuentes?',
-    answer: 'Sí. Además de las tarifas del cotizador, ofrecemos precios de mayoreo según tu volumen mensual. Abre «Tarifas de mayoreo» al inicio de esta página y comparte por WhatsApp cuántos paquetes envías al mes, su peso aproximado y tus rutas más frecuentes.',
+    answer: 'Sí. Además de las tarifas del cotizador, ofrecemos precios de mayoreo según tu volumen mensual. Abre «Tarifas de mayoreo» al inicio de esta página e indica cuántos paquetes envías al mes. Si conoces el peso y las rutas, agrégalos para que podamos afinar tu propuesta por WhatsApp.',
   },
   {
     question: '¿Cuál es el proceso para crear una guía?',
