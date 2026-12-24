@@ -1,5 +1,6 @@
 "use client"
 
+import { whatsappUrl } from "@/lib/contact"
 import Image from "next/image"
 import { DashboardLink } from "@/components/dashboard-link"
 import Link from "next/link"
@@ -177,7 +178,7 @@ export default function PamexPartnership() {
                   </Button>
                 </DashboardLink>
                 <Link
-                  href="https://wa.me/523326398319?text=Hola%2C%20soy%20vendedor%20certificado%20PAMEX%20y%20me%20interesa%20el%20soporte%20prioritario"
+                  href={`${whatsappUrl}?text=Hola%2C%20soy%20vendedor%20certificado%20PAMEX%20y%20me%20interesa%20el%20soporte%20prioritario`}
                   target="_blank"
                 >
                   <Button
@@ -191,7 +192,7 @@ export default function PamexPartnership() {
                 </Link>
                 {/* Nuevo botón de WhatsApp para tarifas preferenciales */}
                 <Link
-                  href="https://wa.me/523326398319?text=Hola%20soy%20vendedor%20certificado%20y%20me%20interesan%20tarifas%20preferenciales"
+                  href={`${whatsappUrl}?text=Hola%20soy%20vendedor%20certificado%20y%20me%20interesan%20tarifas%20preferenciales`}
                   target="_blank"
                 >
                   <Button

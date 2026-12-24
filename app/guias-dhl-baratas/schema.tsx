@@ -1,5 +1,6 @@
 'use client'
 
+import { supportE164 } from "@/lib/contact"
 import Script from 'next/script'
 
 export default function GuiasDHLBaratasSchema() {
@@ -99,7 +100,7 @@ export default function GuiasDHLBaratasSchema() {
         'description': 'Plataforma para generar guías DHL baratas en México. Ahorra hasta 60% en envíos para emprendedores y tiendas en línea.',
         'contact': {
           '@type': 'ContactPoint',
-          'telephone': '+52-33-2639-8319',
+          'telephone': supportE164,
           'contactType': 'Customer Support'
         },
         'areaServed': 'MX',

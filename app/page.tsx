@@ -1,5 +1,6 @@
 "use client"
 
+import { whatsappUrl } from "@/lib/contact"
 import { DashboardLink } from "@/components/dashboard-link"
 import Link from "next/link"
 import { Button } from "@/components/ui/button"
@@ -171,7 +172,7 @@ export default function Page() {
                   </DashboardLink>
                 </Button>
                 <Button asChild size="lg" className="bg-[#F7A23B] text-[#0B0A16] hover:bg-[#F7A23B]/90 px-4 py-6 text-base rounded-xl shadow-lg transition-all duration-300 hover:scale-105 w-full sm:w-auto">
-                  <Link href="https://wa.me/523326398319?text=Hola%20me%20interesa%20Gu%C3%ADas%20Digitales%20MX" target="_blank">
+                  <Link href={`${whatsappUrl}?text=Hola%20me%20interesa%20Gu%C3%ADas%20Digitales%20MX`} target="_blank">
                     Hablar con un asesor
                   </Link>
                 </Button>

@@ -1,5 +1,6 @@
 "use client"
 
+import { whatsappUrl } from "@/lib/contact"
 import Image from "next/image"
 import { DashboardLink } from "@/components/dashboard-link"
 import Link from "next/link"
@@ -475,7 +476,7 @@ export default function GuiasDHLBaratasPage() {
                     <ArrowRight className="ml-2 h-5 w-5" />
                   </Button>
                 </DashboardLink>
-                <Link href="https://wa.me/523326398319?text=Hola%20me%20interesa%20saber%20más%20sobre%20guías%20DHL%20baratas" target="_blank">
+                <Link href={`${whatsappUrl}?text=Hola%20me%20interesa%20saber%20más%20sobre%20guías%20DHL%20baratas`} target="_blank">
                   <Button size="lg" className="bg-white/20 text-white hover:bg-white/30 px-8 py-6 text-lg rounded-xl border border-white/30 shadow-lg transition-all hover:scale-105 w-full sm:w-auto font-semibold">
                     Hablar con un asesor
                     <MessageSquare className="ml-2 h-5 w-5" />

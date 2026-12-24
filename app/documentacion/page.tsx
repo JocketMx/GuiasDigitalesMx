@@ -1,3 +1,4 @@
+import { whatsappUrl } from "@/lib/contact"
 import Link from "next/link"
 import { Button } from "@/components/ui/button"
 import { MessageCircle, ArrowLeft, Code, Clock } from "lucide-react"
@@ -110,7 +111,7 @@ export default function DocumentacionPage() {
             Nuestro equipo tecnico esta disponible para ayudarte directamente por WhatsApp. Te guiamos paso a paso con tu integracion.
           </p>
           <Link
-            href="https://wa.me/523312345678?text=Hola,%20necesito%20ayuda%20con%20la%20integraci%C3%B3n%20de%20la%20API%20de%20Gu%C3%ADas%20Digitales"
+            href={`${whatsappUrl}?text=Hola,%20necesito%20ayuda%20con%20la%20integraci%C3%B3n%20de%20la%20API%20de%20Gu%C3%ADas%20Digitales`}
             target="_blank"
             rel="noopener noreferrer"
           >
