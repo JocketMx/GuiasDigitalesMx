@@ -37,7 +37,7 @@ export default function Hero() {
   ]
 
   return (
-    <section className="relative w-full py-8 md:py-14 overflow-hidden bg-gradient-to-br from-white via-[#0F7A7E]/5 to-[#59C5B3]/10">
+    <section className="relative w-full py-5 md:py-14 overflow-hidden bg-gradient-to-br from-white via-[#0F7A7E]/5 to-[#59C5B3]/10">
       <div className="absolute inset-0 overflow-hidden pointer-events-none">
         <div className="absolute top-20 right-10 w-72 h-72 bg-[#0F7A7E]/10 rounded-full blur-3xl" />
         <div className="absolute bottom-20 left-10 w-64 h-64 bg-[#59C5B3]/10 rounded-full blur-3xl" />
@@ -49,31 +49,18 @@ export default function Hero() {
               <a href="#novedades" className="inline-flex items-center gap-2 text-sm font-bold text-[#0F7A7E] hover:underline">
                 <span className="rounded-full bg-[#0F7A7E]/10 px-3 py-1.5 font-bold">Dashboard v3.0</span> Ver novedades <ArrowRight size={15} />
               </a>
-              <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold tracking-tight text-[#0B0A16] leading-[1.1]">
-                La plataforma
-                <span className="block text-[#0F7A7E]">completa de envíos</span>
-                para tu negocio
+              <h1 className="text-[clamp(1.7rem,8.2vw,2.5rem)] md:text-5xl lg:text-[clamp(2.6rem,4.2vw,3.75rem)] font-bold tracking-tight text-[#0B0A16] leading-[1.1]">
+                Compara paqueterías
+                <span className="block text-[#0F7A7E]">y crea tu guía de envío</span>
               </h1>
               <p className="text-base sm:text-lg md:text-xl text-[#0B0A16]/70 max-w-xl mx-auto lg:mx-0 leading-relaxed">
-                Cotiza, compara paqueterías y genera tus guías. Ahora puedes recargar por SPEI con tu CLABE de STP y automatizar tus facturas las 24 horas.
+                Elige el precio y el plazo que te convengan. Recarga por SPEI con tu CLABE de STP a cualquier hora y descarga tu guía.
               </p>
             </div>
 
-            <div className="grid grid-cols-2 gap-3 max-w-lg mx-auto lg:mx-0">
-              {features.map((feature, index) => (
-                <div 
-                  key={index}
-                  className="flex items-center gap-2 rounded-xl border border-[#0F7A7E]/20 bg-white px-4 py-3 text-sm text-[#0B0A16]/80 shadow-sm hover:shadow-md hover:border-[#0F7A7E]/40 transition-all duration-300"
-                >
-                  <feature.icon className="h-4 w-4 text-[#0F7A7E] flex-shrink-0" />
-                  <span>{feature.text}</span>
-                </div>
-              ))}
-            </div>
-
-            <div className="flex flex-col sm:flex-row gap-4 justify-center lg:justify-start">
-              <DashboardLink href="https://dashboard.guiasdigitales.mx/sign-up" target="_blank">
-                <Button size="lg" className="bg-[#0F7A7E] hover:bg-[#0F7A7E]/90 text-white px-8 py-6 text-lg rounded-xl shadow-lg shadow-[#0F7A7E]/25 hover:shadow-xl transition-all duration-300 hover:scale-105 w-full sm:w-auto group inline-flex items-center">
+            <div className="flex flex-col sm:flex-row gap-2 sm:gap-4 justify-center lg:justify-start">
+              <Button asChild size="lg" className="bg-[#0F7A7E] hover:bg-[#0F7A7E]/90 text-white px-4 py-6 text-base rounded-xl shadow-lg shadow-[#0F7A7E]/25 hover:shadow-xl transition-all duration-300 hover:scale-105 w-full sm:w-auto group inline-flex items-center">
+                <DashboardLink href="https://dashboard.guiasdigitales.mx/sign-up" target="_blank">
                   <span className="relative flex h-5 w-5 items-center justify-center rounded-full bg-white/20 mr-2 flex-shrink-0">
                     <span className="absolute inset-0 rounded-full bg-white opacity-0 group-hover:opacity-30 group-hover:scale-150 transition-all duration-500" style={{ animation: "miniTruckBounce 2.5s ease-in-out infinite" }} />
                     <svg width="12" height="8" viewBox="0 0 44 28" fill="none" aria-hidden="true">
@@ -86,16 +73,16 @@ export default function Hero() {
                       <circle cx="33" cy="22" r="3.5" fill="white" opacity="0.85" />
                     </svg>
                   </span>
-                  Comenzar ahora
+                  Crear cuenta para cotizar
                   <ArrowRight className="ml-2 h-5 w-5" />
-                </Button>
-              </DashboardLink>
-              <a href="#beneficios">
-                <Button size="lg" className="bg-[#F7A23B] text-[#0B0A16] hover:bg-[#F7A23B]/90 px-8 py-6 text-lg rounded-xl shadow-lg transition-all duration-300 hover:scale-105 w-full sm:w-auto">
+                </DashboardLink>
+              </Button>
+              <Button asChild size="lg" className="max-sm:h-10 max-sm:py-2 max-sm:shadow-none bg-[#F7A23B] text-[#0B0A16] hover:bg-[#F7A23B]/90 px-4 py-6 text-base rounded-xl shadow-lg transition-all duration-300 hover:scale-105 w-full sm:w-auto">
+                <a href="#beneficios">
                   Ver beneficios
                   <Zap className="ml-2 h-5 w-5" />
-                </Button>
-              </a>
+                </a>
+              </Button>
             </div>
 
             <p className="max-w-lg mx-auto lg:mx-0 text-sm leading-5 text-slate-600">
@@ -103,8 +90,8 @@ export default function Hero() {
               <span className="block">Antes de verificar tu identidad puedes hacer hasta 3 envíos al día y recargar hasta $20,000 MXN al mes.</span>
             </p>
 
-            <div className="flex flex-wrap items-center justify-center gap-x-8 gap-y-9 pt-4 lg:justify-start">
-              <div className="flex items-center gap-4">
+            <div className="flex flex-wrap max-lg:flex-col-reverse items-center justify-center gap-x-8 gap-y-5 pt-4 lg:justify-start">
+              <div className="hidden lg:flex items-center gap-4">
                 <Image
                   src="/images/logo-gdmx-transparent.png"
                   alt="GDMX Logistics"
@@ -123,6 +110,18 @@ export default function Hero() {
 
               </div>
               <Freyja />
+            </div>
+
+            <div className="grid grid-cols-2 gap-3 max-w-lg mx-auto lg:mx-0">
+              {features.map((feature, index) => (
+                <div
+                  key={index}
+                  className="flex items-center gap-2 rounded-xl border border-[#0F7A7E]/20 bg-white px-2 sm:px-4 py-3 text-sm text-[#0B0A16]/80 shadow-sm hover:shadow-md hover:border-[#0F7A7E]/40 transition-all duration-300"
+                >
+                  <feature.icon className="h-4 w-4 text-[#0F7A7E] flex-shrink-0" />
+                  <span>{feature.text}</span>
+                </div>
+              ))}
             </div>
 
             <style>{`

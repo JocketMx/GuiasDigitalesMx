@@ -1,3 +1,4 @@
+import { supportPhone, whatsappUrl } from "@/lib/contact"
 export type BlogPost = {
   id: string
   title: string
@@ -155,7 +156,7 @@ Tu cuenta se actualiza automáticamente. Simplemente accede al dashboard y explo
 ### Soporte
 - **Chat en línea**: Disponible en el dashboard
 - **Email**: hola@guiasdigitales.mx
-- **WhatsApp**: +52-xxxxx
+[WhatsApp · ${supportPhone}](${whatsappUrl})
 - **Webinars**: Todos los martes a las 10am
 
 ## Proximas Características
@@ -1289,7 +1290,7 @@ La alianza nos permite expandir a:
 
 [Activar beneficios ahora](https://dashboard.guiasdigitales.mx/pamex)
 
-[Contactar soporte PAMEX](https://wa.me/523326398319?text=Hola%2C%20soy%20vendedor%20certificado%20PAMEX)
+[Contactar soporte PAMEX](${whatsappUrl}?text=Hola%2C%20soy%20vendedor%20certificado%20PAMEX)
 
 *Esta alianza marca el inicio de una nueva era en la logística especializada de fragancias en México.*
     `,

@@ -1,5 +1,6 @@
 "use client"
 
+import { whatsappUrl } from "@/lib/contact"
 import Image from "next/image"
 import { DashboardLink } from "@/components/dashboard-link"
 import Link from "next/link"
@@ -122,6 +123,16 @@ export default function BlogPostPageClient({ post, relatedPosts }: Props) {
       }
       if (paragraph.trim() === "") {
         return <br key={index} />
+      }
+      const contact = paragraph.match(/^\[([^\]]+)\]\((https:\/\/wa\.me\/[^)]+)\)$/)
+      if (contact && (contact[2] === whatsappUrl || contact[2].startsWith(whatsappUrl + "?"))) {
+        return (
+          <p key={index} className="mb-4">
+            <a href={contact[2]} target="_blank" rel="noopener noreferrer" className="text-[#0F7A7E] hover:underline font-medium">
+              {contact[1]}
+            </a>
+          </p>
+        )
       }
       if (paragraph.startsWith("[") && paragraph.includes("](")) {
         // Simple link rendering

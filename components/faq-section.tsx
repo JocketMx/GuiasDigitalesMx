@@ -1,5 +1,6 @@
 'use client'
 
+import { whatsappUrl } from "@/lib/contact"
 import type { FC } from 'react'
 import { useState } from 'react'
 import { ChevronDown } from 'lucide-react'
@@ -111,7 +112,7 @@ const FAQSection: FC = () => {
             </p>
             <div className="flex justify-center gap-4">
               <a
-                href="https://wa.me/523326398319"
+                href={whatsappUrl}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="px-6 py-2 rounded-lg bg-[#0F7A7E] text-white font-medium hover:bg-[#0F7A7E]/90 transition-colors"

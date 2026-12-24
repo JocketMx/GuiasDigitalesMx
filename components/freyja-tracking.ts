@@ -8,7 +8,8 @@ type Action = "freyja_open" | "freyja_signup_click"
 const key = "gdmx.freyja.v1"
 const ttl = 30 * 60 * 1000
 const endpoint = process.env.NEXT_PUBLIC_FREYJA_ENDPOINT
-const preview = process.env.NEXT_PUBLIC_FREYJA_PREVIEW === "1"
+const preview = process.env.NODE_ENV !== "production" && process.env.NEXT_PUBLIC_FREYJA_PREVIEW === "1"
+export const freyjaAvailable = preview || endpoint === "https://dashboard.guiasdigitales.mx/api/marketing/freyja"
 let enabled = false
 let current: Touch | null = null
 let expiry: number | undefined
@@ -31,7 +32,7 @@ function setTouch(next: Touch | null) {
   subscribers.forEach(fn => fn())
 }
 export function configureFreyja(allowed: boolean) {
-  enabled = allowed && (preview || !!endpoint)
+  enabled = allowed && freyjaAvailable
   if (!enabled) { setTouch(null); return }
   if (current) return
   try {

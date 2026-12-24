@@ -1,3 +1,4 @@
+import { PrivacyLink } from "./privacy-notice"
 import Image from "next/image"
 import { DashboardLink } from "@/components/dashboard-link"
 import { Facebook, Instagram, Twitter } from 'lucide-react'
@@ -34,16 +35,14 @@ export default function Footer() {
           <span className="text-sm text-brand-ink/70">Guías Digitales MX · por GDMX Logistics</span>
         </div>
         <div className="text-sm text-brand-ink/70">© {new Date().getFullYear()} GDMX Logistics. Todos los derechos reservados.</div>
-        <div className="flex items-center gap-4">
+        <div className="flex flex-wrap items-center gap-4">
           <DashboardLink href="https://dashboard.guiasdigitales.mx" target="_blank" className="text-sm text-brand-ink/70 hover:text-brand-ink">
             Plataforma
           </DashboardLink>
           <a href="/#beneficios" className="text-sm text-brand-ink/70 hover:text-brand-ink">
             Beneficios
           </a>
-          <a href="/#plataforma" className="text-sm text-brand-ink/70 hover:text-brand-ink">
-            Plataforma
-          </a>
+          <PrivacyLink />
         </div>
       </div>
 
