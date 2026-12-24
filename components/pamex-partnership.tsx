@@ -167,7 +167,9 @@ export default function PamexPartnership() {
                 <span className="font-semibold text-[#0F7A7E]"> Tu logística, nuestra especialidad.</span>
               </p>
 
-              {/* Botones alineados y centrados */}
+              <Link href="/envios-de-perfumes" className="block mb-6 font-semibold text-[#0F7A7E] underline underline-offset-4">
+                Consulta el envío, seguro y recolección de tus perfumes →
+              </Link>
               <div className="flex flex-col sm:flex-row gap-4 justify-center items-center mb-6">
                 <DashboardLink href="https://dashboard.guiasdigitales.mx" target="_blank">
                   <Button
