@@ -34,7 +34,7 @@ export default function Consulta() {
       </div>
       <a className="cta" href={whatsappUrl + "?text=" + encodeURIComponent(texto)} target="_blank"
         rel="noopener noreferrer">Consultar por WhatsApp →</a>
-      <p className="tiny">{supportPhone} · Completa los datos de tu pedido en privado antes de enviar el mensaje.</p>
+      <p className="tiny">{supportPhone} · Lunes a viernes de 9:30 a. m. a 7:30 p. m. (hora de Guadalajara). Completa los datos de tu pedido en privado antes de enviar el mensaje.</p>
     </section>
   )
 }

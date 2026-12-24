@@ -20,8 +20,8 @@ const faqItems: FAQItem[] = [
     answer: 'En Mi perfil, elige Verificación de identidad. Recibirás un enlace por WhatsApp en tu número verificado. Ten tu INE a la mano y completa la verificación segura desde tu celular. Al aprobarse la verificación, se retiran los límites iniciales de envíos y recargas.',
   },
   {
-    question: '¿Cuánto puedo ahorrar usando Guías Digitales MX?',
-    answer: 'Nuestros usuarios ahorran hasta un 60% en costos de envío comparado con tarifas públicas. Los vendedores certificados de nuestras alianzas (PAMEX, Entre Perfumes) obtienen descuentos aún mayores desde el primer envío.',
+    question: '¿Ofrecen tarifas de mayoreo para envíos frecuentes?',
+    answer: 'Sí. Además de las tarifas del cotizador, ofrecemos precios de mayoreo según tu volumen mensual. Abre «Tarifas de mayoreo» al inicio de esta página y comparte por WhatsApp cuántos paquetes envías al mes, su peso aproximado y tus rutas más frecuentes.',
   },
   {
     question: '¿Cuál es el proceso para crear una guía?',

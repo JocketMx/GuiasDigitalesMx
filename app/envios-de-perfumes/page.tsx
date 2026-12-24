@@ -1,4 +1,5 @@
 import type { Metadata } from "next"
+import Wholesale from "@/components/wholesale"
 import { DashboardLink } from "@/components/dashboard-link"
 import Consulta from "./consulta"
 import "./perfumeria.css"
@@ -32,8 +33,12 @@ export default function Perfumeria() {
             <small>Alianza con Perfume Adictos México</small>
             <h1>¿Vendes perfumes?<br /><em>Cotiza el envío y protege tu pedido.</em></h1>
             <p className="lead">Tenemos 12 años de experiencia enviando perfumes en México. Cotiza tu envío, consulta el seguro contra robo y extravío y solicita recolección en tu negocio.</p>
-            <a href="#consulta" className="cta">Cotizar mi envío <span>→</span></a>
-            <p className="tiny">Atención personalizada de lunes a viernes, de 9:30 a. m. a 7:30 p. m., hora del centro de México.</p>
+            <div className="flex flex-wrap items-center gap-x-5 gap-y-2">
+              <DashboardLink href="https://dashboard.guiasdigitales.mx/sign-up" className="cta">Crear cuenta para cotizar →</DashboardLink>
+              <DashboardLink href="https://dashboard.guiasdigitales.mx/sign-in">Ya tengo cuenta</DashboardLink>
+            </div>
+            <p className="tiny">Antes de generar tu guía, <a href="#consulta">confirma que el servicio acepte tu producto y ruta</a>.</p>
+            <Wholesale perfumes />
           </div>
           <div className="card">
             <div className="row">

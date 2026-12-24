@@ -20,7 +20,7 @@
 .perfumeria .cta { cursor:pointer; display:inline-flex; justify-content:center; align-items:center; text-decoration:none; border:0; border-radius:12px; background:#0b7678; color:white; font:650 16px system-ui; padding:15px 19px; gap:14px }
 .perfumeria .cta:hover { background:#09595a }
 .perfumeria .tiny { font-size:13px; margin:10px 0 0 }
-.perfumeria .hero .cta { margin-top:12px }
+.perfumeria .hero .cta { margin-block:6px }
 .perfumeria .card { background:white; padding:26px; border:1px solid #cee3df; border-radius:26px; box-shadow:0 16px 38px #093f4110 }
 .perfumeria .card img { width:92px }
 .perfumeria .card h2 { font-size:26px; margin:5px 0 }
@@ -50,8 +50,8 @@
 .perfumeria .chips input:focus-visible+span { outline:3px solid orange }
 .perfumeria .draft { padding:22px; background:#f2f8f7; border-radius:15px; margin:22px 0 }
 .perfumeria .draft p { white-space:pre-line; margin-bottom:0 }
-.perfumeria details { border-top:1px solid #cde1de; padding:18px 0 }
-.perfumeria summary { list-style:revert; cursor:pointer; font-weight:700 }
+.perfumeria .contact details { border-top:1px solid #cde1de; padding:18px 0 }
+.perfumeria .contact summary { list-style:revert; cursor:pointer; font-weight:700 }
 .perfumeria footer { padding-block:28px; text-align:center; border-top:1px solid #cde1de }
 .perfumeria .contact { padding-bottom:35px }
 @media(max-width:800px) { .perfumeria .portada, .perfumeria .cols { grid-template-columns:1fr; gap:24px }
@@ -78,4 +78,4 @@
 .perfumeria .cta {color:white}
 .perfumeria section.registro {padding-block:12px 36px}
 .perfumeria .pair > img, .perfumeria .card img {flex-shrink:0}
-.perfumeria summary {display:list-item}
+.perfumeria .contact summary {display:list-item}
