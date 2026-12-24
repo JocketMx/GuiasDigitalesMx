@@ -16,7 +16,7 @@ assert(robots.includes('Sitemap: ' + origin + '/sitemap.xml'))
 assert(!/Disallow:\s*\/(?:_next.*)?$/mi.test(robots))
 const urls = Array.from(get('sitemap.xml').matchAll(/<loc>(.*?)<\/loc>/g), m => m[1])
 assert.equal(new Set(urls).size,urls.length)
-for(const path of ['/','/blog','/blog/alianza-pamex-oficial','/guias-dhl-baratas','/documentacion'])
+for(const path of ['/','/blog','/blog/alianza-pamex-oficial','/guias-dhl-baratas','/guias-fedex-baratas','/guias-estafeta-baratas','/envios-baratos-para-emprendedores','/documentacion'])
   assert(urls.includes(origin+path))
 const errors = new Set()
 for(const url of urls) {
