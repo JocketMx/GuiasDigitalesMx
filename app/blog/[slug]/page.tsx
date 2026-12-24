@@ -31,6 +31,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       images: [{ url: post.image }],
       type: "article",
       publishedTime: post.date,
+      modifiedTime: post.updated,
       authors: [post.author.name],
       tags: post.tags,
     },

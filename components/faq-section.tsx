@@ -17,7 +17,7 @@ const faqItems: FAQItem[] = [
   },
   {
     question: '¿Cómo verifico mi identidad?',
-    answer: 'En Mi perfil, elige Verificación de identidad. Recibirás un enlace por WhatsApp en tu número verificado. Ten tu INE a la mano y sigue los pasos del proveedor externo desde tu celular. Al aprobarse la verificación, se retiran los límites iniciales de envíos y recargas.',
+    answer: 'En Mi perfil, elige Verificación de identidad. Recibirás un enlace por WhatsApp en tu número verificado. Ten tu INE a la mano y completa la verificación segura desde tu celular. Al aprobarse la verificación, se retiran los límites iniciales de envíos y recargas.',
   },
   {
     question: '¿Cuánto puedo ahorrar usando Guías Digitales MX?',

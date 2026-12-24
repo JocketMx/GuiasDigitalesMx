@@ -41,9 +41,9 @@ export default function PremiumFeaturesV2() {
     },
     {
       icon: CheckCircle,
-      title: "Verificación de identidad",
+      title: "Verificación segura",
       description:
-        "Desde Mi perfil, verifica tu identidad con un proveedor externo para superar los límites iniciales de envíos y recargas.",
+        "Verifica tu identidad desde Mi perfil. Una vez aprobada, se retiran los límites iniciales de envíos y recargas.",
       highlight: false,
       color: "from-[#0F7A7E]/10 to-[#59C5B3]/5",
     },

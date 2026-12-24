@@ -6,7 +6,7 @@ import V2Badge from "./v2-badge"
 const highlights = [
   { icon: Wallet, title: "CLABE única de STP", id: "billetera", text: "Genera tu CLABE una sola vez. Úsala para recargar por SPEI a cualquier hora, todos los días." },
   { icon: ReceiptText, title: "Facturación 24/7", id: "facturacion", text: "Factura por guía, recarga o pago de crédito. Activa la facturación automática para recargas SPEI con STP." },
-  { icon: ShieldCheck, title: "Verifica tu identidad", id: "identidad", text: "Hazlo desde tu celular con un proveedor externo. Al aprobarse, se retiran los límites iniciales de envíos y recargas." },
+  { icon: ShieldCheck, title: "Verificación segura", id: "identidad", text: "Verifica tu identidad desde el celular. Al aprobarse, se retiran los límites iniciales de envíos y recargas." },
   { icon: MoonStar, title: "Modo oscuro", id: "cotizaciones", text: "Trabaja en modo claro u oscuro. También puedes dejar que el panel siga la apariencia de tu sistema." },
 ] as const
 
