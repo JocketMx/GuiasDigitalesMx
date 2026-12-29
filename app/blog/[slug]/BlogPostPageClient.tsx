@@ -135,19 +135,15 @@ export default function BlogPostPageClient({ post, relatedPosts }: Props) {
           </p>
         )
       }
-      if (paragraph.startsWith("[") && paragraph.includes("](")) {
-        // Simple link rendering
-        const linkMatch = paragraph.match(/\[([^\]]+)\]$$([^)]+)$$/)
-        if (linkMatch) {
-          const [, text, url] = linkMatch
-          return (
-            <p key={index} className="mb-4">
-              <Link href={url} className="text-[#0F7A7E] hover:underline font-medium">
-                {text}
-              </Link>
-            </p>
-          )
-        }
+      const internal = paragraph.match(/^\[([^\]]+)\]\((\/envios-de-perfumes(?:#mayoreo)?)\)$/)
+      if (internal) {
+        return (
+          <p key={index} className="mb-4">
+            <Link href={internal[2]} className="font-semibold text-[#076d6c] underline underline-offset-4">
+              {internal[1]}
+            </Link>
+          </p>
+        )
       }
       return (
         <p key={index} className="mb-4">

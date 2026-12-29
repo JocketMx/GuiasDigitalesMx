@@ -1063,148 +1063,30 @@ Al cierre de la semana, abre Métricas. Compara tus guías, recolecciones e inci
   },
   {
     id: "alianza-pamex-oficial",
-    title: "Alianza Oficial con PAMEX",
-    excerpt:
-      "Nos convertimos en el proveedor logístico oficial de Perfume Adictos México, ofreciendo tarifas preferenciales a vendedores certificados.",
-    content: `
-# Alianza Oficial con PAMEX
-
-Anunciamos con orgullo nuestra **alianza estratégica oficial** con PAMEX (Perfume Adictos México), la comunidad de perfumes más grande de México. Esta alianza representa un hito importante en nuestro compromiso de brindar soluciones logísticas especializadas.
-
-## Sobre PAMEX
-
-**Perfume Adictos México** es la comunidad líder en el mercado de fragancias mexicano:
-
-- **+15,000 miembros activos** en toda la República
-- **+500 vendedores certificados** con operaciones diarias
-- **+50,000 transacciones mensuales** en perfumes y fragancias
-- **Presencia nacional** en más de 200 ciudades
-
-## Beneficios exclusivos para vendedores PAMEX
-
-### Tarifas preferenciales
-- **Hasta 60% de descuento** vs. tarifas públicas
-- **Sin mínimos de volumen** para acceder a descuentos
-- **Tarifas fijas** por 12 meses garantizados
-- **Descuentos adicionales** por volumen mensual
-
-### Soporte prioritario
-- **Línea directa** exclusiva para vendedores PAMEX
-- **Tiempo de respuesta: 15 minutos** promedio
-- **Soporte 24/7** los 365 días del año
-- **Especialistas en fragancias** capacitados específicamente
-
-### Manejo especializado
-- **Protocolos específicos** para líquidos y fragancias
-- **Embalaje especializado** incluido sin costo
-- **Seguro automático** para productos de alto valor
-- **Trazabilidad completa** con alertas en tiempo real
-
-### Herramientas exclusivas
-- **Dashboard personalizado** con métricas de PAMEX
-- **Plantillas pre-configuradas** para productos de perfumería
-- **Integración directa** con catálogos de PAMEX
-- **Reportes especializados** para el mercado de fragancias
-
-## Impacto de la alianza
-
-### Para vendedores PAMEX
-- **Reducción promedio del 55%** en costos de envío
-- **Aumento del 40%** en satisfacción del cliente
-- **Disminución del 80%** en incidencias de envío
-- **Incremento del 25%** en ventas por mejores tiempos de entrega
-
-### Para GDMX Logistics
-- **+2,000 nuevos usuarios** en los primeros 30 días
-- **+15,000 envíos mensuales** adicionales
-- **Especialización líder** en el mercado de fragancias
-- **Expansión geográfica** a nuevas rutas
-
-## Capacitación especializada
-
-Desarrollamos un programa de capacitación específico:
-
-### Para vendedores PAMEX
-- **Webinars semanales** sobre logística de fragancias
-- **Certificación GDMX-PAMEX** en mejores prácticas
-- **Materiales educativos** exclusivos
-- **Sesiones 1-on-1** para casos especiales
-
-### Para nuestro equipo
-- **Capacitación en productos** de perfumería
-- **Protocolos de manejo** específicos
-- **Conocimiento del mercado** PAMEX
-- **Atención especializada** en fragancias
-
-## Innovaciones conjuntas
-
-### Próximos lanzamientos
-- **Calculadora de costos** integrada en plataformas PAMEX
-- **Sistema de recompensas** por volumen de envíos
-- **Marketplace logístico** exclusivo
-
-### Tecnología compartida
-- **APIs integradas** para sincronización automática
-- **Base de datos compartida** de productos
-- **Sistema de calificaciones** bidireccional
-- **Analytics avanzados** del mercado de fragancias
-
-## Casos de éxito
-
-### Vendedor certificado - Ciudad de México
-*"Desde la alianza GDMX-PAMEX, mis costos de envío bajaron 65% y mis clientes reciben sus pedidos 2 días antes. Es increíble."*
-- **Ahorro mensual**: $15,000 MXN
-- **Mejora en tiempos**: 40% más rápido
-- **Satisfacción del cliente**: 98%
-
-### Distribuidor mayorista - Guadalajara
-*"El soporte especializado es excepcional. Entienden perfectamente las necesidades del mercado de perfumes."*
-- **Volumen mensual**: 500+ envíos
-- **Incidencias**: Reducidas en 90%
-- **Crecimiento**: +35% en ventas
-
-## Expansión nacional
-
-La alianza nos permite expandir a:
-
-### Nuevas rutas especializadas
-- **Rutas express** entre principales ciudades
-- **Cobertura rural** mejorada
-- **Horarios extendidos** para recolección
-- **Centros de distribución** especializados
-
-### Cobertura geográfica
-- **32 estados** con servicio especializado
-- **+500 municipios** con entrega directa
-- **Islas y zonas remotas** con servicio especial
-- **Frontera norte** con tiempos optimizados
-
-## Cómo unirse
-
-### Para vendedores PAMEX existentes
-1. **Verificación automática** de estatus certificado
-2. **Activación inmediata** de beneficios
-3. **Migración gratuita** de datos existentes
-4. **Capacitación personalizada** incluida
-
-### Para nuevos vendedores
-1. **Certificación PAMEX** requerida
-2. **Proceso de verificación** (24-48 horas)
-3. **Onboarding especializado** incluido
-4. **Soporte dedicado** durante primeros 30 días
-
----
-
-**¿Eres vendedor certificado PAMEX?**
-
-[Activar beneficios ahora](https://dashboard.guiasdigitales.mx/pamex)
-
-[Contactar soporte PAMEX](${whatsappUrl}?text=Hola%2C%20soy%20vendedor%20certificado%20PAMEX)
-
-*Esta alianza marca el inicio de una nueva era en la logística especializada de fragancias en México.*
-    `,
+    title: "PAMEX y Guías Digitales MX · Envíos para perfumerías",
+    excerpt: "Cómo consultar las tarifas de la alianza, cotizar tus envíos y revisar las opciones de seguro y recolección para tus pedidos.",
+    content: `Si vendes perfumes, seguramente te han preguntado cuánto cuesta el envío antes de cerrar una venta. En Guías Digitales MX llevamos 12 años trabajando con perfumerías en México. Nuestra alianza con Perfume Adictos México (PAMEX) ofrece tarifas preferenciales a vendedores certificados.
+## ¿Cómo consulto los beneficios de PAMEX?
+Menciona que eres vendedor certificado al solicitar asesoría. Te indicaremos cómo acreditar tu membresía y qué condiciones aplican a tu cuenta. También puedes cotizar tus envíos aunque no pertenezcas a PAMEX.
+## Prepara tu cotización
+- Ten a la mano los códigos postales de origen y destino.
+- Pesa y mide la caja cerrada, incluyendo el material de protección.
+- Identifica cuántos frascos vas a enviar, los mililitros por pieza y si se trata de una botella original, una muestra o un producto reenvasado.
+Compara las opciones disponibles en el cotizador. Antes de generar tu guía, confirma que el servicio acepte tu presentación y ruta.
+[Consultar opciones de envío para perfumes](/envios-de-perfumes)
+## ¿Puedo asegurar mi pedido?
+En envíos elegibles puedes contratar protección contra robo y extravío. Revisa las condiciones de cobertura y los requisitos de embalaje antes de generar la guía.
+## ¿Pueden recoger los paquetes en mi negocio?
+Puedes solicitar recolección según la disponibilidad del servicio en tu código postal. Ten listo el número de paquetes para revisar las opciones.
+## ¿Cada vez envías más pedidos?
+En la sección «Tarifas de mayoreo» puedes solicitar una propuesta según tu volumen mensual. Basta con un aproximado para iniciar la consulta. Si conoces el peso habitual y las rutas más frecuentes, inclúyelos para ayudarnos a revisar tu caso.
+[Revisar mi tarifa de mayoreo](/envios-de-perfumes#mayoreo)
+## Atención personalizada
+Te atendemos de lunes a viernes de 9:30 a. m. a 7:30 p. m., hora de Guadalajara.
+[Consultar por WhatsApp · ${supportPhone}](${whatsappUrl}?text=Hola%2C%20quiero%20consultar%20los%20beneficios%20de%20PAMEX.)`,
     date: "2024-12-15",
-    readTime: "7 min",
+    updated: "2026-12-28",
+    readTime: "2 min",
     category: "Alianzas",
     image: "/images/clients/logo_pamex_nuevo.png",
     featured: true,

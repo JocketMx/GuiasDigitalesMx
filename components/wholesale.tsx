@@ -1,12 +1,24 @@
 "use client"
 
-import { useState } from "react"
+import { useEffect, useRef, useState } from "react"
 import { MessageCircle, ChevronDown, Boxes } from "lucide-react"
 import { whatsappUrl } from "@/lib/contact"
 
 const field = "mt-1 block w-full min-w-0 rounded-lg border border-slate-300 bg-white px-3 py-2 text-base font-normal text-slate-900 focus:border-teal-700 focus:outline-teal-700"
 
 export default function Wholesale({ perfumes = false }: { perfumes?: boolean }) {
+  const panel = useRef<HTMLDetailsElement>(null)
+  useEffect(() => {
+    function showRequestedPanel() {
+      if (window.location.hash !== "#mayoreo" || !panel.current) return
+      panel.current.open = true
+      panel.current.scrollIntoView({ block: "start" })
+    }
+    showRequestedPanel()
+    window.addEventListener("hashchange", showRequestedPanel)
+    return () => window.removeEventListener("hashchange", showRequestedPanel)
+  }, [])
+
   const [count, setCount] = useState("")
   const [weight, setWeight] = useState("")
   const [routes, setRoutes] = useState("")
@@ -21,7 +33,7 @@ export default function Wholesale({ perfumes = false }: { perfumes?: boolean }) 
   ].filter(Boolean).join("\n")
 
   return (
-    <details className="group mx-auto mt-3 max-w-lg rounded-xl border border-[#0F7A7E]/25 bg-white/85 text-left text-sm leading-5 lg:mx-0">
+    <details id="mayoreo" ref={panel} className="scroll-mt-24 group mx-auto mt-3 max-w-lg rounded-xl border border-[#0F7A7E]/25 bg-white/85 text-left text-sm leading-5 lg:mx-0">
       <summary className="flex cursor-pointer list-none items-center gap-3 rounded-xl px-4 py-3 text-[#086c69] hover:bg-teal-50 [&::-webkit-details-marker]:hidden">
         <Boxes className="size-6 shrink-0" aria-hidden="true" />
         <span className="flex-1">
