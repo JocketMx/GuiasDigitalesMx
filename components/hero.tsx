@@ -3,6 +3,7 @@
 import { AppearanceSwitch, captures, useAppearance } from "./dashboard-appearance"
 import Freyja from "./freyja"
 import Image from "next/image"
+import Wholesale from "@/components/wholesale"
 import { DashboardLink } from "@/components/dashboard-link"
 import { Button } from "@/components/ui/button"
 import { ArrowRight, Zap, MapPin, Truck, AlertCircle } from "lucide-react"
@@ -85,10 +86,13 @@ export default function Hero() {
               </Button>
             </div>
 
-            <p className="max-w-lg mx-auto lg:mx-0 text-sm leading-5 text-slate-600">
-              <strong className="text-[#0F7A7E]">Sin renta mensual.</strong> Cada envío se paga por separado.
-              <span className="block">Antes de verificar tu identidad puedes hacer hasta 3 envíos al día y recargar hasta $20,000 MXN al mes.</span>
-            </p>
+            <div>
+              <p className="max-w-lg mx-auto lg:mx-0 text-sm leading-5 text-slate-600">
+                <strong className="text-[#0F7A7E]">Sin renta mensual.</strong> Cada envío se paga por separado.
+                <span className="block">Antes de verificar tu identidad puedes hacer hasta 3 envíos al día y recargar hasta $20,000 MXN al mes.</span>
+              </p>
+              <Wholesale />
+            </div>
 
             <div className="flex flex-wrap max-lg:flex-col-reverse items-center justify-center gap-x-8 gap-y-5 pt-4 lg:justify-start">
               <div className="hidden lg:flex items-center gap-4">

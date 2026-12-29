@@ -1,5 +1,6 @@
 "use client"
 
+import ArticuloDashboard from "@/components/articulo-dashboard"
 import { whatsappUrl } from "@/lib/contact"
 import Image from "next/image"
 import { DashboardLink } from "@/components/dashboard-link"
@@ -156,6 +157,14 @@ export default function BlogPostPageClient({ post, relatedPosts }: Props) {
     })
   }
 
+  if (post.id === "nueva-plataforma-2024") return <>
+    <ArticleSchema title={post.title} description={post.excerpt} image={`https://guiasdigitales.mx${post.image}`}
+      datePublished={post.date} dateModified={post.updated ?? post.date} author={post.author.name}
+      url={`https://guiasdigitales.mx/blog/${post.id}`} />
+    <BreadcrumbSchema items={breadcrumbItems} />
+    <ArticuloDashboard post={post} />
+  </>
+
   return (
     <div className="relative w-full py-16 md:py-20 overflow-hidden bg-gradient-to-b from-white to-gray-50/50">
       <ArticleSchema
@@ -163,7 +172,7 @@ export default function BlogPostPageClient({ post, relatedPosts }: Props) {
         description={post.excerpt}
         image={`https://guiasdigitales.mx${post.image}`}
         datePublished={post.date}
-        dateModified={post.date}
+        dateModified={post.updated ?? post.date}
         author={post.author.name}
         url={`https://guiasdigitales.mx/blog/${post.id}`}
       />
@@ -236,7 +245,7 @@ export default function BlogPostPageClient({ post, relatedPosts }: Props) {
           <div className="flex flex-wrap items-center gap-6 text-sm text-brand-ink/60 mb-6">
             <div className="flex items-center gap-2">
               <Calendar className="h-4 w-4" />
-              <time dateTime={post.date}>{formatDate(post.date)}</time>
+              <time dateTime={post.updated ?? post.date}>{post.updated ? "Actualizado el " + formatDate(post.updated + "T12:00:00") : formatDate(post.date)}</time>
             </div>
             <div className="flex items-center gap-2">
               <Clock className="h-4 w-4" />

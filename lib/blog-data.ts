@@ -5,6 +5,7 @@ export type BlogPost = {
   excerpt: string
   content: string
   date: string
+  updated?: string
   readTime: string
   category: string
   image: string
@@ -1024,127 +1025,36 @@ Con Guías Digitales v2.0, ese proceso que antes tomaba horas ahora toma **1 cli
   },
   {
     id: "nueva-plataforma-2024",
-    title: "Nueva Plataforma: dashboard.guiasdigitales.mx",
-    excerpt:
-      "Lanzamos nuestra nueva plataforma con interfaz renovada, mejor rendimiento y nuevas funcionalidades para optimizar tus envíos.",
-    content: `
-# Nueva Plataforma: dashboard.guiasdigitales.mx
+    title: "Tu primer envío en el Dashboard v3.0 con Freyja",
+    excerpt: "«¿Cuánto me cuesta el envío y cuándo llega?» Si acabas de recibir ese mensaje, acompáñame a cotizar un pedido, generar la guía y compartir el rastreo con tu cliente.",
+    updated: "2026-12-23",
+    content: `1. Cotiza antes de cerrar la venta
+Imagina que vendiste dos playeras por Instagram. Tu cliente las necesita para el viernes. Empaca las dos juntas y abre el Cotizador. Si usas esa caja seguido, guarda sus medidas para el próximo pedido.
+Captura el origen y el destino. Usa la opción Validar para revisar si aplica un cargo por zona extendida. Después, ingresa el peso y las medidas, y toca Cotizar.
+Compara el precio y la entrega estimada de las opciones disponibles. Si vas a despachar mañana, toma en cuenta ese día de preparación antes de responderle a tu cliente.
 
-Estamos emocionados de presentar nuestra nueva plataforma **dashboard.guiasdigitales.mx** con una interfaz completamente renovada, mejor rendimiento y nuevas funcionalidades diseñadas para optimizar tus envíos.
+2. Prepara tu saldo y tu factura
+En Mi billetera y movimientos, elige Generar CLABE. Esa CLABE es única para tu cuenta. Guárdala en tu app bancaria con STP como banco receptor para recargar por SPEI las 24 horas, todos los días.
+¿Quieres una factura por cada recarga SPEI con STP? Activa Facturación automática en Mi perfil antes de transferir. También puedes facturar por guía, por recarga o por pago de crédito, según tu operación.
+Antes de verificar tu identidad puedes hacer hasta 3 envíos al día y recargar hasta $20,000 MXN al mes. El límite mensual corresponde a las recargas de saldo.
+Si necesitas ampliar esos límites, entra a Mi perfil y selecciona Verificación de identidad. Completa la verificación segura desde tu celular. Los límites iniciales se retiran cuando se aprueba tu verificación.
 
-## Principales mejoras
+3. Genera la guía de las dos playeras
+Cuando tu cliente confirme la compra, revisa con él la dirección completa por privado. Confirma el servicio y el importe, genera la guía y descarga la etiqueta. Pégala en una cara plana de la caja, sin doblar el código de barras.
+Si el servicio admite recolección, entra a Recolecciones y selecciona Programar Recolección. Ten a la mano el horario y el número de paquetes.
 
-### Interfaz renovada
-- **Diseño moderno y limpio** que facilita la navegación
-- **Dashboard intuitivo** con métricas en tiempo real
-- **Responsive design** optimizado para móviles y tablets
-- **Modo oscuro** disponible para mayor comodidad
+4. Responde «¿dónde va mi pedido?»
+Comparte el número de rastreo con tu cliente. En Historial de guías, busca ese número y abre el detalle para consultar el último movimiento que reportó la paquetería.
+¿Algo salió mal? Abre las acciones de la guía y elige Generar Incidencia. Guarda el folio. En Incidencias puedes revisar el estado, el asesor asignado y la actividad del reporte.
 
-### Mejor rendimiento
-- **Carga 3x más rápida** que la versión anterior
-- **Optimización de imágenes** automática
-- **Cache inteligente** para una experiencia fluida
-- **Sincronización en tiempo real** con paqueterías
-
-### Nuevas funcionalidades
-
-#### Dashboard mejorado
-- Métricas de envíos en tiempo real
-- Gráficos interactivos de rendimiento
-- Alertas personalizables
-- Historial detallado de transacciones
-
-#### Reportes avanzados
-- Exportación a Excel y PDF
-- Análisis de costos por período
-- Comparativas entre paqueterías
-- Reportes de eficiencia de rutas
-
-#### Sistema de notificaciones
-- Alertas push en tiempo real
-- Notificaciones por email y SMS
-- Estados de envío actualizados
-- Recordatorios de recolección
-
-#### Automatización inteligente
-- Selección automática de paquetería
-- Plantillas de envío personalizables
-- Integración con APIs de e-commerce
-- Procesamiento por lotes
-
-## Mejoras técnicas
-
-### Seguridad reforzada
-- **Autenticación de dos factores** (2FA)
-- **Encriptación end-to-end** de datos sensibles
-- **Auditoría completa** de acciones
-- **Backup automático** cada 6 horas
-
-### Integraciones ampliadas
-- **Shopify, WooCommerce, Magento** nativamente
-- **APIs REST y GraphQL** para desarrolladores
-- **Webhooks** para sincronización automática
-- **SDK** para integraciones personalizadas
-
-## Experiencia móvil
-
-La nueva plataforma está completamente optimizada para dispositivos móviles:
-
-- **App web progresiva** (PWA) que funciona offline
-- **Gestos táctiles** intuitivos
-- **Cámara integrada** para escanear códigos
-- **Geolocalización** para direcciones automáticas
-
-## Capacitación y soporte
-
-Para aprovechar al máximo las nuevas funcionalidades:
-
-- **Webinars gratuitos** todos los martes
-- **Documentación actualizada** con videos tutoriales
-- **Soporte prioritario** para clientes existentes
-- **Migración asistida** sin costo adicional
-
-## Próximas funcionalidades
-
-Ya estamos trabajando en:
-
-- **Inteligencia artificial** para predicción de costos
-- **Blockchain** para trazabilidad completa
-- **Realidad aumentada** para empaque optimizado
-- **Chatbot avanzado** con procesamiento de lenguaje natural
-
-## Cómo migrar
-
-La migración es **completamente automática**:
-
-1. **Tus datos** se transfieren automáticamente
-2. **Configuraciones** se mantienen intactas
-3. **Integraciones** continúan funcionando
-4. **URLs** redirigen automáticamente
-
-## Beneficios inmediatos
-
-Desde el primer día notarás:
-
-- **50% menos tiempo** en crear guías
-- **Mejor visibilidad** de costos y ahorros
-- **Reportes más detallados** para tomar decisiones
-- **Sincronización perfecta** con tus sistemas
-
----
-
-**¿Listo para experimentar la nueva plataforma?**
-
-[Acceder a dashboard.guiasdigitales.mx](https://dashboard.guiasdigitales.mx)
-
-*¿Tienes preguntas sobre la migración? Nuestro equipo está disponible 24/7 para ayudarte.*
-    `,
+5. Revisa cómo te fue
+Al cierre de la semana, abre Métricas. Compara tus guías, recolecciones e incidencias con los siete días anteriores. Si la próxima vez te vuelven a pedir dos playeras, ya tendrás las medidas guardadas para cotizar más rápido.`,
     date: "2024-12-29",
-    readTime: "5 min",
+    readTime: "3 min",
     category: "Lanzamiento",
-    image: "/images/login-hero.png",
+    image: "/images/dashboard/guias-oscuro.webp",
     featured: true,
-    tags: ["Plataforma", "Actualización", "UI/UX", "Tecnología"],
+    tags: ["Dashboard v3.0", "Freyja", "SPEI", "Facturación"],
     author: {
       name: "Equipo GDMX",
       role: "Desarrollo de Producto",
@@ -1229,7 +1139,6 @@ Desarrollamos un programa de capacitación específico:
 ## Innovaciones conjuntas
 
 ### Próximos lanzamientos
-- **App móvil PAMEX-GDMX** para vendedores
 - **Calculadora de costos** integrada en plataformas PAMEX
 - **Sistema de recompensas** por volumen de envíos
 - **Marketplace logístico** exclusivo
@@ -1413,61 +1322,27 @@ Continuamos expandiendo nuestra red logística para llegar a más rincones de M�
   },
   {
     id: "app-movil-beta",
-    title: "App Móvil en Beta",
-    excerpt: "Próximamente: aplicación móvil para crear guías desde tu smartphone. Regístrate para acceso anticipado.",
-    content: `
-# App Móvil en Beta
-
-Estamos desarrollando nuestra **aplicación móvil nativa** para iOS y Android que permitirá crear guías, rastrear envíos y gestionar tu cuenta desde cualquier lugar.
-
-## Características principales
-
-### Creación de guías
-- **Escáner de códigos** integrado
-- **Autocompletado** de direcciones
-- **Plantillas** personalizables
-- **Cálculo automático** de costos
-
-### Seguimiento en tiempo real
-- **Notificaciones push** de estados
-- **Mapa interactivo** de rutas
-- **Historial completo** de envíos
-- **Alertas personalizables**
-
-### Gestión de cuenta
-- **Dashboard móvil** optimizado
-- **Reportes descargables**
-- **Configuración de preferencias**
-- **Soporte integrado**
-
-## Programa Beta
-
-### Requisitos para participar
-- **Cuenta activa** en GDMX
-- **Mínimo 10 envíos** mensuales
-- **Feedback constructivo** requerido
-- **Disponibilidad** para pruebas
-
-### Beneficios Beta
-- **Acceso anticipado** gratuito
-- **Funciones exclusivas** por 6 meses
-- **Soporte directo** con desarrolladores
-- **Influencia** en funcionalidades finales
-
----
-
-[Registrarse para Beta](https://dashboard.guiasdigitales.mx/app-beta)
-    `,
+    title: "Cómo consultar un envío desde el celular",
+    excerpt: "¿Tu cliente te pide el rastreo y estás fuera de la oficina? Consulta el último movimiento de su paquete desde el navegador de tu celular.",
+    content: `## Abre el panel en tu navegador
+Entra a Guías Digitales MX desde tu celular e inicia sesión. No necesitas instalar una aplicación. Por ahora, el acceso es por la web.
+## Encuentra la guía
+Abre Historial de guías y busca el número de seguimiento. En el detalle del envío revisa la fecha, la hora y el último movimiento informado por la paquetería.
+## Comparte el rastreo por privado
+Envía a tu cliente el número de seguimiento. Evita publicar capturas de la guía con datos personales o direcciones.
+## ¿Necesitas ayuda con ese envío?
+Si hay un problema, abre las acciones de la guía y elige Generar Incidencia. En Incidencias podrás seguir el reporte por folio.`,
     date: "2024-11-20",
-    readTime: "3 min",
-    category: "Desarrollo",
-    image: "/app-movil-logistica.png",
+    updated: "2026-12-23",
+    readTime: "1 min",
+    category: "Plataforma",
+    image: "/images/dashboard/guias-claro.webp",
     featured: false,
-    tags: ["App Móvil", "Beta", "Innovación"],
+    tags: ["Rastreo", "Celular", "Envíos"],
     author: {
-      name: "María Fernanda López",
-      role: "Product Manager Mobile",
-      avatar: "/mexican-woman-director.png",
+      name: "Equipo GDMX",
+      role: "Atención al cliente",
+      avatar: "/images/freyja/saludo.webp",
     },
   },
   {
@@ -1539,7 +1414,7 @@ export function getBlogPost(slug: string): BlogPost | undefined {
 
 // Función para obtener todos los posts
 export function getAllBlogPosts(): BlogPost[] {
-  return blogPosts.sort((a, b) => new Date(b.date).getTime() - new Date(a.date).getTime())
+  return [...blogPosts].sort((a, b) => Date.parse(b.updated ?? b.date) - Date.parse(a.updated ?? a.date))
 }
 
 // Función para obtener posts relacionados

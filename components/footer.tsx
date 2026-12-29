@@ -1,3 +1,4 @@
+import { envios } from "@/lib/envios"
 import { PrivacyLink } from "./privacy-notice"
 import Image from "next/image"
 import { DashboardLink } from "@/components/dashboard-link"
@@ -46,6 +47,9 @@ export default function Footer() {
         </div>
       </div>
 
+      <nav aria-label="Cotizar envíos" className="container mx-auto flex flex-wrap gap-x-6 gap-y-3 px-4 pb-6 text-sm text-[#0b676b]">
+        {Object.values(envios).map(p=><a key={p.slug} href={"/"+p.slug} className="hover:underline">{p===envios.negocio?"Envíos para emprendedores":p.nombre}</a>)}
+      </nav>
       {/* Social profiles + Meta verification */}
       <div className="container mx-auto px-4 pb-10">
         <div className="rounded-xl border border-[#0F7A7E]/10 bg-[#0F7A7E]/5 px-5 py-4">
