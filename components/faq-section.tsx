@@ -1,5 +1,6 @@
 'use client'
 
+import { whatsappUrl } from "@/lib/contact"
 import type { FC } from 'react'
 import { useState } from 'react'
 import { ChevronDown } from 'lucide-react'
@@ -16,11 +17,11 @@ const faqItems: FAQItem[] = [
   },
   {
     question: '¿Cómo verifico mi identidad?',
-    answer: 'En Mi perfil, elige Verificación de identidad. Recibirás un enlace por WhatsApp en tu número verificado. Ten tu INE a la mano y sigue los pasos del proveedor externo desde tu celular. Al aprobarse la verificación, se retiran los límites iniciales de envíos y recargas.',
+    answer: 'En Mi perfil, elige Verificación de identidad. Recibirás un enlace por WhatsApp en tu número verificado. Ten tu INE a la mano y completa la verificación segura desde tu celular. Al aprobarse la verificación, se retiran los límites iniciales de envíos y recargas.',
   },
   {
-    question: '¿Cuánto puedo ahorrar usando Guías Digitales MX?',
-    answer: 'Nuestros usuarios ahorran hasta un 60% en costos de envío comparado con tarifas públicas. Los vendedores certificados de nuestras alianzas (PAMEX, Entre Perfumes) obtienen descuentos aún mayores desde el primer envío.',
+    question: '¿Ofrecen tarifas de mayoreo para envíos frecuentes?',
+    answer: 'Sí. Además de las tarifas del cotizador, ofrecemos precios de mayoreo según tu volumen mensual. Abre «Tarifas de mayoreo» al inicio de esta página e indica cuántos paquetes envías al mes. Si conoces el peso y las rutas, agrégalos para que podamos afinar tu propuesta por WhatsApp.',
   },
   {
     question: '¿Cuál es el proceso para crear una guía?',
@@ -111,7 +112,7 @@ const FAQSection: FC = () => {
             </p>
             <div className="flex justify-center gap-4">
               <a
-                href="https://wa.me/523326398319"
+                href={whatsappUrl}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="px-6 py-2 rounded-lg bg-[#0F7A7E] text-white font-medium hover:bg-[#0F7A7E]/90 transition-colors"

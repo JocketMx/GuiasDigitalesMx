@@ -1,5 +1,6 @@
 "use client"
 
+import { whatsappUrl } from "@/lib/contact"
 import { DashboardLink } from "@/components/dashboard-link"
 import Link from "next/link"
 import { Button } from "@/components/ui/button"
@@ -161,20 +162,20 @@ export default function Page() {
               </h2>
 
               <p className="text-lg md:text-xl text-[#0B0A16]/70 mb-8 max-w-2xl mx-auto lg:mx-0">
-                Crea tu cuenta sin renta mensual. Antes de verificar tu identidad puedes hacer hasta 3 envíos al día y recargar hasta $20,000 MXN al mes.
+                Sin renta mensual. Solo pagas por tus envíos y los servicios que elijas. Antes de verificar tu identidad puedes hacer hasta 3 envíos al día y recargar hasta $20,000 MXN al mes.
               </p>
 
               <div className="flex flex-col sm:flex-row gap-4 justify-center lg:justify-start">
-                <DashboardLink href="https://dashboard.guiasdigitales.mx/sign-up" target="_blank">
-                  <Button size="lg" className="bg-[#0F7A7E] hover:bg-[#0F7A7E]/90 text-white px-8 py-6 text-lg rounded-xl shadow-lg shadow-[#0F7A7E]/25 hover:shadow-xl transition-all duration-300 hover:scale-105 w-full sm:w-auto">
-                    Crear cuenta gratis
-                  </Button>
-                </DashboardLink>
-                <Link href="https://wa.me/523326398319?text=Hola%20me%20interesa%20Gu%C3%ADas%20Digitales%20MX" target="_blank">
-                  <Button size="lg" className="bg-[#F7A23B] text-[#0B0A16] hover:bg-[#F7A23B]/90 px-8 py-6 text-lg rounded-xl shadow-lg transition-all duration-300 hover:scale-105 w-full sm:w-auto">
+                <Button asChild size="lg" className="bg-[#0F7A7E] hover:bg-[#0F7A7E]/90 text-white px-4 py-6 text-base rounded-xl shadow-lg shadow-[#0F7A7E]/25 hover:shadow-xl transition-all duration-300 hover:scale-105 w-full sm:w-auto">
+                  <DashboardLink href="https://dashboard.guiasdigitales.mx/sign-up" target="_blank">
+                    Crear cuenta para cotizar
+                  </DashboardLink>
+                </Button>
+                <Button asChild size="lg" className="bg-[#F7A23B] text-[#0B0A16] hover:bg-[#F7A23B]/90 px-4 py-6 text-base rounded-xl shadow-lg transition-all duration-300 hover:scale-105 w-full sm:w-auto">
+                  <Link href={`${whatsappUrl}?text=Hola%20me%20interesa%20Gu%C3%ADas%20Digitales%20MX`} target="_blank">
                     Hablar con un asesor
-                  </Button>
-                </Link>
+                  </Link>
+                </Button>
               </div>
 
                 </div>
