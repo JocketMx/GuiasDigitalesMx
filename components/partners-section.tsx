@@ -41,7 +41,7 @@ export default function PartnersSection() {
 
       <div className="container mx-auto px-4 relative z-10">
         <div className="mx-auto mb-12 max-w-2xl text-center">
-          <div className="inline-flex items-center gap-2 rounded-full border-2 border-[#0F7A7E]/30 bg-[#0F7A7E]/10 px-4 py-2 text-sm font-medium text-[#0F7A7E] mb-4 animate-pulse">
+          <div className="inline-flex items-center gap-2 rounded-full border-2 border-[#0F7A7E]/30 bg-[#0F7A7E]/10 px-4 py-2 text-sm font-medium text-[#075d60] mb-4">
             <Handshake className="h-4 w-4" />
             Alianzas estratégicas
           </div>

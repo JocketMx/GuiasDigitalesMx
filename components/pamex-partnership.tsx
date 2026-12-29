@@ -64,7 +64,7 @@ export default function PamexPartnership() {
         {/* Header con badge especial */}
         <div className="mx-auto mb-12 max-w-6xl text-center">
           <div className="inline-flex items-center gap-2 rounded-full border-2 border-[#F7A23B]/40 bg-gradient-to-r from-[#F7A23B]/10 to-[#0F7A7E]/10 px-4 py-2 text-sm font-medium text-[#0F7A7E] mb-8 animate-slide-in-badge shadow-lg">
-            <Star className="h-4 w-4 text-[#F7A23B]" />
+            <Star className="h-4 w-4 text-[#874600]" />
             <Users className="h-4 w-4" />
             Alianza estratégica oficial
           </div>
@@ -84,7 +84,7 @@ export default function PamexPartnership() {
               <div className="absolute inset-0 rounded-2xl bg-gradient-to-br from-[#F7A23B]/20 to-[#0F7A7E]/20 blur-xl animate-gentle-glow" />
               <div className="relative bg-white rounded-2xl p-6 md:p-8 border-2 border-[#F7A23B]/30 shadow-xl hover:shadow-2xl transition-all duration-300 hover:scale-105">
                 <Image
-                  src="/images/clients/logo_pamex_nuevo.png"
+                  src="/images/clients/pamex-512.webp"
                   alt="PAMEX - Perfume Adictos México"
                   width={200}
                   height={200}
@@ -199,7 +199,7 @@ export default function PamexPartnership() {
                 >
                   <Button
                     size="lg"
-                    className="bg-[#25D366] text-white hover:bg-[#1EBE5D] transition-all duration-300 hover:scale-105 shadow-lg w-full sm:w-auto"
+                    className="bg-[#25D366] text-[#092d22] hover:bg-[#1EBE5D] transition-all duration-300 hover:scale-105 shadow-lg w-full sm:w-auto"
                   >
                     <MessageCircle className="mr-2 h-4 w-4" />
                     Tarifas Preferenciales

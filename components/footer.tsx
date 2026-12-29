@@ -49,6 +49,7 @@ export default function Footer() {
 
       <nav aria-label="Cotizar envíos" className="container mx-auto flex flex-wrap gap-x-6 gap-y-3 px-4 pb-6 text-sm text-[#0b676b]">
         {Object.values(envios).map(p=><a key={p.slug} href={"/"+p.slug} className="hover:underline">{p===envios.negocio?"Envíos para emprendedores":p.nombre}</a>)}
+        <a className="hover:underline" href="/envios-de-perfumes">Envíos para perfumerías</a>
       </nav>
       {/* Social profiles + Meta verification */}
       <div className="container mx-auto px-4 pb-10">
@@ -64,7 +65,7 @@ export default function Footer() {
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label="Facebook oficial de Guías Digitales MX (verificado por Meta)"
-                className="inline-flex items-center gap-1.5 rounded-full border border-[#1877F2]/20 bg-white px-3 py-1.5 text-sm font-medium text-[#1877F2] shadow-sm hover:bg-[#1877F2]/5 transition-colors"
+                className="inline-flex items-center gap-1.5 rounded-full border border-[#1877F2]/20 bg-white px-3 py-1.5 text-sm font-medium text-[#145AB8] shadow-sm hover:bg-[#1877F2]/5 transition-colors"
               >
                 <Facebook className="h-3.5 w-3.5" />
                 <span>Facebook</span>

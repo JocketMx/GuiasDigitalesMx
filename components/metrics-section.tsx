@@ -21,9 +21,9 @@ export default function MetricsSection() {
     },
     {
       icon: TrendingUp,
-      number: "60%",
-      label: "Ahorro garantizado",
-      description: "vs. tarifas tradicionales",
+      number: "100+",
+      label: "Envíos al mes",
+      description: "Solicita tu tarifa por volumen",
       color: "from-[#0F7A7E] to-[#59C5B3]",
     },
     {
@@ -37,7 +37,7 @@ export default function MetricsSection() {
       icon: Zap,
       number: "24/7",
       label: "Disponibilidad",
-      description: "Plataforma siempre activa",
+      description: "Cotización y recargas SPEI",
       color: "from-[#0F7A7E] to-[#59C5B3]",
     },
     {
@@ -50,7 +50,7 @@ export default function MetricsSection() {
   ]
 
   return (
-    <section className="relative w-full py-16 md:py-24 overflow-hidden bg-[#0F7A7E]">
+    <section className="relative w-full py-16 md:py-24 overflow-hidden bg-[#08565a]">
       <div className="container mx-auto px-4 relative z-10">
         <div className="mx-auto mb-12 max-w-3xl text-center">
           <div className="inline-flex items-center gap-2 rounded-full border border-white/30 bg-white/10 px-4 py-2 text-sm font-medium text-white mb-6">
@@ -69,7 +69,7 @@ export default function MetricsSection() {
           {metrics.map((metric) => (
             <Card
               key={metric.label}
-              className="group border border-white/20 bg-white/10 backdrop-blur-sm hover:bg-white/20 transition-all duration-300 hover:-translate-y-1"
+              className="group border border-white/20 bg-white/10 backdrop-blur-sm hover:bg-white/10 transition-all duration-300 hover:-translate-y-1"
             >
               <CardContent className="p-6">
                 <div className="flex items-center gap-4 mb-4">
@@ -81,15 +81,15 @@ export default function MetricsSection() {
                   </div>
                 </div>
                 <h3 className="font-semibold text-white mb-1">{metric.label}</h3>
-                <p className="text-sm text-white/70">{metric.description}</p>
+                <p className="text-sm text-white/95">{metric.description}</p>
               </CardContent>
             </Card>
           ))}
         </div>
 
         <div className="mt-12 text-center">
-          <p className="text-white/60 text-sm">
-            * Metricas actualizadas mensualmente
+          <p className="text-white/90 text-sm">
+            La tarifa de mayoreo se revisa por negocio según el volumen y las rutas.
           </p>
         </div>
       </div>

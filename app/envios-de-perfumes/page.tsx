@@ -20,7 +20,7 @@ export default function Perfumeria() {
         <div className="pair">
           <a href="/">
           <img src="/images/clients/gdmx-pamex.png" alt="Guías Digitales MX" /></a><span>×</span>
-          <img src="/images/clients/logo_pamex_nuevo.png" alt="Perfume Adictos México" />
+          <img src="/images/clients/pamex-174.webp" width="174" height="174" style={{height:"auto"}} alt="Perfume Adictos México" />
         </div>
         <nav>
           <a href="#seguro">Seguro de envío</a>
@@ -116,6 +116,13 @@ export default function Perfumeria() {
           <summary>¿Ya puedo comprar mi guía?</summary>
           <p>Primero confirma la aceptación del contenido y las condiciones de transporte y cobertura. Después entra al cotizador con el peso, las medidas y los dos códigos postales.</p>
         </details>
+      </section>
+      <section className="pb-6">
+        <h2>Freyja te guía</h2>
+        <div className="mb-6 flex flex-wrap gap-5 font-semibold text-teal-800 underline underline-offset-4">
+          <a href="/blog/como-enviar-perfumes-en-mexico">Cómo cotizar un envío de perfumes</a>
+          <a href="/blog/como-empacar-perfumes">Cómo empacar frascos de vidrio</a>
+        </div>
       </section>
       <section className="registro flex flex-wrap gap-5">
         <DashboardLink href="https://dashboard.guiasdigitales.mx/sign-up">Crear cuenta para cotizar →</DashboardLink>

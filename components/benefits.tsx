@@ -31,7 +31,7 @@ export default function Benefits() {
     },
     {
       icon: Zap,
-      title: "Ahorro del 60%",
+      title: "Tarifas preferenciales",
       desc: "Accede a tarifas preferenciales con las principales paqueterías del país.",
       highlight: false,
     },

@@ -106,9 +106,9 @@ export default function Hero() {
                 <div className="h-8 w-px bg-[#0B0A16]/20" />
                 <Image
                   src="/images/logo_guias_hero.png"
-                  alt="Guias Digitales MX"
-                  width={120}
-                  height={80}
+                  alt="Guías Digitales MX"
+                  width={260}
+                  height={303}
                   className="h-8 w-auto"
                 />
 
@@ -152,14 +152,15 @@ export default function Hero() {
                     aria-hidden={i!==currentSlide}
                     className={`object-contain transition-opacity duration-500 motion-reduce:transition-none ${i===currentSlide?"opacity-100":"opacity-0"}`}/>)}
               </div>
-              <div className="flex items-center justify-between px-2 py-2">
-                <button type="button" aria-label="Captura anterior" onClick={()=>{setPaused(true);setCurrentSlide(i=>(i+screenshots.length-1)%screenshots.length)}} className="rounded-full p-2 text-[#0F7A7E] hover:bg-teal-50"><ArrowRight size={18} className="rotate-180"/></button>
-                <div className="flex items-center justify-center">
-                  {screenshots.map(({label},i)=><button key={label} aria-pressed={i===currentSlide} aria-label={"Ver "+label} onClick={()=>{setPaused(true);setCurrentSlide(i)}} className="px-1 py-2 sm:px-2">
-                    {i===currentSlide?<span className="block whitespace-nowrap rounded-full bg-[#0F7A7E] px-3 py-1 text-xs font-semibold text-white">{label}</span>:<span className="block w-2 h-2 rounded-full bg-[#0F7A7E]/25"/>}
+              <div className="relative flex flex-wrap items-center justify-center pt-7">
+                <span className="absolute top-1 text-sm font-semibold text-[#08686b]">{screenshots[currentSlide].label}</span>
+                <button type="button" aria-label="Captura anterior" onClick={()=>{setPaused(true);setCurrentSlide(i=>(i+screenshots.length-1)%screenshots.length)}} className="grid size-11 shrink-0 place-items-center rounded-full text-[#0F7A7E] hover:bg-teal-50"><ArrowRight size={18} className="rotate-180"/></button>
+                <div className="flex max-[415px]:order-first max-[415px]:w-full items-center justify-center">
+                  {screenshots.map(({label},i)=><button key={label} aria-pressed={i===currentSlide} aria-label={"Ver "+label} onClick={()=>{setPaused(true);setCurrentSlide(i)}} className="grid size-11 shrink-0 place-items-center rounded-full focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-teal-700">
+                    {i===currentSlide?<span className="block size-3 rounded-full bg-[#0F7A7E]"/>:<span className="block w-2 h-2 rounded-full bg-[#0F7A7E]/60"/>}
                   </button>)}
                 </div>
-                <button type="button" aria-label="Captura siguiente" onClick={()=>{setPaused(true);setCurrentSlide(i=>(i+1)%screenshots.length)}} className="rounded-full p-2 text-[#0F7A7E] hover:bg-teal-50"><ArrowRight size={18}/></button>
+                <button type="button" aria-label="Captura siguiente" onClick={()=>{setPaused(true);setCurrentSlide(i=>(i+1)%screenshots.length)}} className="grid size-11 shrink-0 place-items-center rounded-full text-[#0F7A7E] hover:bg-teal-50"><ArrowRight size={18}/></button>
               </div>
               <p className="text-center text-xs text-slate-500 pb-1">Capturas reales con datos privados ocultos</p>
             </div>

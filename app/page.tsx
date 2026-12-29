@@ -57,7 +57,6 @@ export default function Page() {
                 href="https://dashboard.guiasdigitales.mx"
                 target="_blank"
                 rel="noopener noreferrer"
-                aria-label="Ir al dashboard de Guías Digitales MX"
                 className="group relative flex flex-col sm:flex-row items-center justify-between gap-6 rounded-3xl border-2 border-[#0F7A7E]/20 bg-gradient-to-br from-[#0F7A7E]/5 via-white to-[#59C5B3]/8 px-8 py-7 shadow-sm hover:border-[#0F7A7E]/50 hover:shadow-xl hover:shadow-[#0F7A7E]/15 transition-all duration-500 cursor-pointer"
               >
                 {/* Road dashes — decorative */}

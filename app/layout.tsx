@@ -6,9 +6,8 @@ import { OrganizationSchema, LocalBusinessSchema, WebSiteSchema } from "@/lib/sc
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://guiasdigitales.mx"),
-  title: "Guías Digitales | Guías de Envío Baratas DHL, FedEx, UPS, Estafeta México",
-  description:
-    "Guías Digitales MX — genera guías de envío prepagadas con DHL, FedEx, UPS, Estafeta, 99 Minutos y más. Ahorra hasta 60% vs precio de mostrador. Cotiza, compara y crea tu guía en 1 minuto. 12 años de experiencia en logística.",
+  title: "Guías Digitales MX | Cotiza y crea guías de envío",
+  description: "Compara tarifas de DHL, FedEx, Estafeta y UPS en México. Crea guías de envío sin renta mensual y solicita precios por volumen para tu negocio.",
   keywords: [
     "guias digitales",
     "guias de envio",
@@ -38,8 +37,8 @@ export const metadata: Metadata = {
   alternates: { canonical: "/" },
   authors: [{ name: "GDMX Logistics", url: "https://guiasdigitales.mx" }],
   openGraph: {
-    title: "Guías Digitales | Guías de Envío Baratas DHL, FedEx, UPS, Estafeta",
-    description: "Genera guías de envío prepagadas con las mejores paqueterías de México. Ahorra hasta 60% en DHL, FedEx, UPS, Estafeta y más. Cotiza en segundos.",
+    title: "Guías Digitales MX | Cotiza y crea guías de envío",
+    description: "Compara tarifas de DHL, FedEx, Estafeta y UPS en México. Crea guías de envío sin renta mensual y solicita precios por volumen para tu negocio.",
     siteName: "Guías Digitales MX",
     url: "https://guiasdigitales.mx",
     images: [
@@ -55,8 +54,8 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "Guías Digitales | Guías de Envío Baratas DHL, FedEx, UPS, Estafeta México",
-    description: "Genera guías prepagadas con DHL, FedEx, UPS y Estafeta con hasta 60% de descuento. Cotiza y crea tu guía en 1 minuto.",
+    title: "Guías Digitales MX | Cotiza y crea guías de envío",
+    description: "Compara tarifas de DHL, FedEx, Estafeta y UPS en México. Crea guías de envío sin renta mensual y solicita precios por volumen para tu negocio.",
     images: ["/opengraph-image.png"],
     site: "@guiasdigitalesmx",
   },

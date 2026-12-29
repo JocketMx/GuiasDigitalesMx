@@ -95,7 +95,7 @@ export default function BlogIndexPage() {
                       alt={post.title}
                       width={400}
                       height={200}
-                      className="h-full w-full object-cover transition-transform duration-300 group-hover:scale-105"
+                      className={post.category === "Perfumería" ? "h-full w-full bg-teal-50 object-contain p-3" : "h-full w-full object-cover transition-transform duration-300 group-hover:scale-105"}
                     />
                     <div className="absolute top-4 left-4">
                       <span
@@ -104,7 +104,7 @@ export default function BlogIndexPage() {
                         {post.category}
                       </span>
                     </div>
-                    <div className="absolute top-4 right-4 bg-gradient-to-r from-[#F7A23B] to-[#E89529] text-white text-xs font-bold px-3 py-1 rounded-full shadow-lg">
+                    <div className="absolute top-4 right-4 bg-gradient-to-r from-[#F7A23B] to-[#E89529] text-slate-950 text-xs font-bold px-3 py-1 rounded-full shadow-lg">
                       DESTACADO
                     </div>
                   </div>
@@ -115,7 +115,7 @@ export default function BlogIndexPage() {
                     <div className="flex items-center gap-4 text-sm text-brand-ink/60">
                       <div className="flex items-center gap-1">
                         <Calendar className="h-4 w-4" />
-                        {post.updated ? "Actualizado el " + formatDate(post.updated + "T12:00:00") : formatDate(post.date)}
+                        {post.updated ? "Actualizado el " + formatDate(post.updated + "T12:00:00") : formatDate(post.date + "T12:00:00")}
                       </div>
                       <div className="flex items-center gap-1">
                         <Clock className="h-4 w-4" />
@@ -178,7 +178,7 @@ export default function BlogIndexPage() {
                     alt={post.title}
                     width={300}
                     height={128}
-                    className="h-full w-full object-cover transition-transform duration-300 group-hover:scale-105"
+                    className={post.category === "Perfumería" ? "h-full w-full bg-teal-50 object-contain p-3" : "h-full w-full object-cover transition-transform duration-300 group-hover:scale-105"}
                   />
                   <div className="absolute top-2 left-2">
                     <span
@@ -195,7 +195,7 @@ export default function BlogIndexPage() {
                   <div className="flex items-center gap-3 text-xs text-brand-ink/60">
                     <div className="flex items-center gap-1">
                       <Calendar className="h-3 w-3" />
-                      {post.updated ? "Actualizado el " + formatDate(post.updated + "T12:00:00") : formatDate(post.date)}
+                      {post.updated ? "Actualizado el " + formatDate(post.updated + "T12:00:00") : formatDate(post.date + "T12:00:00")}
                     </div>
                     <div className="flex items-center gap-1">
                       <Clock className="h-3 w-3" />

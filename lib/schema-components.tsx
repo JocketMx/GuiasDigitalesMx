@@ -10,7 +10,7 @@ export const OrganizationSchema: FC = () => {
     alternateName: ['GDMX Logistics', 'Guias Digitales', 'GuiasDigitalesMX'],
     url: 'https://guiasdigitales.mx',
     logo: 'https://guiasdigitales.mx/images/logo_guias.png',
-    description: 'Plataforma líder de guías de envío y logística en México. Genera guías prepagadas con DHL, FedEx, UPS, Estafeta y más paqueterías. Ahorra hasta 60% vs precio de mostrador. 12 años de experiencia.',
+    description: 'Plataforma líder de guías de envío y logística en México. Genera guías prepagadas con DHL, FedEx, UPS, Estafeta y más paqueterías. 12 años de experiencia.',
     foundingDate: '2012',
     areaServed: {
       '@type': 'Country',
@@ -33,7 +33,7 @@ export const OrganizationSchema: FC = () => {
       telephone: supportE164,
       email: 'support@guiasdigitales.mx',
       availableLanguage: 'es-MX',
-      hoursAvailable: 'Mo-Su 00:00-23:59',
+      hoursAvailable: 'Mo-Fr 09:30-19:30',
     },
     hasOfferCatalog: {
       '@type': 'OfferCatalog',
@@ -63,7 +63,7 @@ export const LocalBusinessSchema: FC = () => {
     '@type': 'LocalBusiness',
     name: 'Guías Digitales MX',
     image: 'https://guiasdigitales.mx/images/logo_guias.png',
-    description: 'Genera guías de envío prepagadas baratas con DHL, FedEx, UPS, Estafeta y más. Ahorra hasta 60%. Cotizador 24/7 para negocios mexicanos.',
+    description: 'Genera guías de envío prepagadas baratas con DHL, FedEx, UPS, Estafeta y más. Cotizador 24/7 para negocios mexicanos.',
     url: 'https://guiasdigitales.mx',
     telephone: supportE164,
     address: {
@@ -84,18 +84,11 @@ export const LocalBusinessSchema: FC = () => {
     priceRange: '$$',
     currenciesAccepted: 'MXN',
     paymentAccepted: 'Visa, Mastercard, American Express, Apple Pay, Google Pay, SPEI',
-    openingHours: 'Mo-Su 00:00-23:59',
+    openingHours: 'Mo-Fr 09:30-19:30',
     sameAs: [
       'https://www.facebook.com/GuiasDigitalesMx',
       'https://www.instagram.com/guiasdigitalesmx/',
     ],
-    aggregateRating: {
-      '@type': 'AggregateRating',
-      ratingValue: '4.8',
-      reviewCount: '500',
-      bestRating: '5',
-      worstRating: '1',
-    },
   }
 
   return (

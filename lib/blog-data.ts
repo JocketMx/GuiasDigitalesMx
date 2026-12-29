@@ -1,6 +1,7 @@
 import { supportPhone, whatsappUrl } from "@/lib/contact"
 export type BlogPost = {
   id: string
+  seoTitle?: string
   title: string
   excerpt: string
   content: string
@@ -21,10 +22,108 @@ export type BlogPost = {
 // Datos del blog centralizados
 export const blogPosts: BlogPost[] = [
   {
+    id: "como-enviar-perfumes-en-mexico",
+    title: "Cómo enviar perfumes por paquetería en México",
+    excerpt: "Aprende qué datos pedir, cómo cotizar una caja con perfume y qué confirmar antes de generar tu guía.",
+    content: `«¿Cuánto me sale con envío a Monterrey?» Si vendes perfumes por Instagram, seguro te han hecho esa pregunta. Antes de darle un precio a tu cliente, pídele su código postal y confirma qué presentación quiere. Una botella de 100 ml y un set de regalo pueden necesitar cajas muy distintas.
+
+## ¿Puedo enviar cualquier perfume?
+
+Depende de la fórmula, la cantidad, el empaque y la ruta. Algunos perfumes contienen alcohol inflamable y pueden requerir manejo como mercancía peligrosa. Por eso, aunque ya hayas enviado esa marca antes, confirma que el servicio acepte el pedido que tienes hoy.
+
+En Guías Digitales MX trabajamos con perfumerías y con vendedores de Perfume Adictos México (PAMEX). Si es tu primer envío, [consulta qué servicio admite tu producto](/envios-de-perfumes#consulta). Describe el contenido tal como es. Si te piden la ficha de seguridad, solicítala a tu proveedor.
+
+## Ten a la mano estos datos para cotizar
+
+- Origen y destino. Para empezar bastan los dos códigos postales.
+- Presentación. Indica si es botella original, set, muestra o perfume reenvasado. Anota cuántas piezas son y los mililitros por pieza.
+- Caja cerrada. Pésala con todo el material de protección y mide largo, ancho y alto por fuera.
+- Valor del pedido. Ten a la mano el comprobante de venta si vas a consultar opciones de seguro.
+
+## Un ejemplo de Guadalajara a Monterrey
+
+Imagina que vendiste un frasco original de 100 ml. Ya protegido, el paquete pesa 850 gramos y mide 24 × 18 × 14 cm. Para cotizar, captura 0.85 kg si el campo pide kilogramos. Los 100 ml describen el contenido del frasco. El peso que importa para la cotización incluye hasta la última capa de protección.
+
+¿Tu cliente agregó otro perfume antes de pagar? Acomoda las dos piezas, vuelve a medir y actualiza la cotización. Si cambia la cantidad, confirma también que se mantenga la aceptación del servicio.
+
+## Compara antes de prometer la entrega
+
+Entra al cotizador y compara precio y tiempo estimado de las opciones disponibles. Una tarifa en pantalla por sí sola no confirma que la paquetería acepte esa mercancía. Verifica la presentación y la ruta antes de generar la guía. Si necesitas recolección, consulta disponibilidad para el código postal de tu negocio.
+
+Para pedidos elegibles puedes contratar protección contra robo y extravío. Revisa el monto cubierto, los requisitos y las condiciones antes de pagar. Si tu preocupación principal es una rotura o un derrame, pregunta expresamente por ese caso.
+
+## ¿Ya haces envíos cada semana?
+
+Si eres vendedor certificado, [consulta los beneficios de PAMEX](/blog/alianza-pamex-oficial). Si haces 100 envíos al mes o más, también puedes [solicitar una revisión de tarifas por volumen](/envios-de-perfumes#mayoreo). La propuesta se prepara para tu negocio según volumen, rutas y características de tus paquetes.
+
+[Preparar mi cotización](/envios-de-perfumes)
+
+Lectura de referencia · [DHL México explica por qué los perfumes pueden requerir manejo especial](https://www.dhl.com/discover/es-mx/logistics-advice/import-export-advice/ship-perfume-internationally). Su guía aborda envíos internacionales. Para un envío nacional, confirma los requisitos de tu servicio.`,
+    date: "2026-12-28",
+    readTime: "3 min",
+    category: "Perfumería",
+    image: "/images/freyja/recorrido.webp",
+    featured: true,
+    tags: ["Perfumes", "PAMEX", "Mayoreo"],
+    author: { name: "Guías Digitales MX", role: "Equipo de envíos", avatar: "/images/freyja/saludo.webp" },
+  },
+  {
+    id: "como-empacar-perfumes",
+    title: "Cómo empacar perfumes de vidrio para enviarlos por paquetería",
+    seoTitle: "Cómo empacar perfumes de vidrio | Guías Digitales MX",
+    excerpt: "Protege cada frasco y revisa el pedido con la lista de Freyja antes de entregar tu caja a la paquetería.",
+    content: `Dos perfumes caben perfecto en una caja de regalo. El problema aparece cuando la caja se mueve y los frascos chocan entre sí. Un buen empaque evita que se active el atomizador, protege el vidrio de los golpes y ayuda a contener una posible fuga.
+
+## Antes de sacar la cinta
+
+Confirma que la paquetería acepte el producto, la cantidad y la ruta. Pregunta qué embalaje, etiquetas y documentos exige ese servicio. Si el perfume requiere manejo especial, sigue las instrucciones específicas que te indiquen. Esta lista te ayuda a organizar el pedido y complementa esos requisitos.
+
+## 1. Revisa el cierre de cada frasco
+
+Comprueba que la tapa esté firme y que la caja no presione el atomizador. Si notas humedad, una fisura o una fuga, separa esa pieza y resuelve el problema antes de empacar. Si el producto está sellado de fábrica, conserva el sello y revisa el exterior.
+
+## 2. Protege cada pieza por separado
+
+Usa la contención contra fugas que indique el servicio. Inmoviliza cada frasco dentro de su estuche con los insertos correspondientes y añade amortiguación alrededor. Protege también las esquinas del estuche si tu cliente lo recibirá como regalo.
+
+¿Van dos botellas? Coloca un separador firme entre las piezas ya protegidas. Evita que el peso del frasco grande recaiga sobre el pequeño. Si incluyes una muestra, confirma que también esté autorizada y protégela por separado.
+
+## 3. Prepara la caja de transporte
+
+Elige una caja exterior resistente y en buen estado. Coloca protección en la base, centra los artículos y rellena los huecos laterales y superiores. Deja espacio para la amortiguación sin forzar la tapa. Si la caja se abomba al cerrarla, cambia de tamaño.
+
+Antes de sellar, comprueba que las piezas permanezcan en su lugar al mover suavemente la caja sobre la mesa. Si escuchas que chocan, vuelve a abrir y ajusta los separadores.
+
+## 4. Cierra, mide y documenta
+
+Toma una foto del acomodo para tu control interno, sin datos del destinatario. Sella las uniones con cinta para empaque. Pesa y mide la caja terminada. Después de generar la guía, colócala sobre una cara plana, sin cubrir los códigos ni las marcas requeridas por la paquetería.
+
+## Última revisión antes de la recolección
+
+- Confirmé el servicio para todas las piezas, incluidas las muestras.
+- Revisé los cierres y protegí cada frasco contra fugas y golpes.
+- Los frascos están separados y no se desplazan dentro de la caja.
+- El peso y las medidas coinciden con el paquete terminado.
+- La guía y las etiquetas requeridas están visibles.
+
+Si preparas pedidos parecidos todos los días, guarda una foto y las medidas de cada combinación habitual. Así tu equipo tendrá una referencia para el siguiente envío y podrá verificar con rapidez si cambió el empaque.
+
+[Revisar mi envío de perfumes](/envios-de-perfumes)
+
+Lecturas de referencia · [Cómo preparar un paquete según DHL México](https://www.dhl.com/discover/es-mx/small-business-advice/starting-a-business/how-to-pack-a-parcel) y [protección de frascos de perfume en la guía internacional de DHL](https://www.dhl.com/discover/es-mx/logistics-advice/import-export-advice/ship-perfume-internationally).`,
+    date: "2026-12-28",
+    readTime: "3 min",
+    category: "Perfumería",
+    image: "/images/freyja/paquete.webp",
+    featured: false,
+    tags: ["Perfumes", "Embalaje"],
+    author: { name: "Guías Digitales MX", role: "Equipo de envíos", avatar: "/images/freyja/saludo.webp" },
+  },
+  {
     id: "guias-digitales-v2-0",
+    seoTitle: "WhatsApp y crédito en Guías Digitales v2.0",
     title: "Guías Digitales v2.0: Notificaciones WhatsApp + Gestión de Créditos",
-    excerpt:
-      "La plataforma más robusta y completa ahora disponible. Notificaciones WhatsApp en tiempo real, gestión de créditos con TDC, facturación automática, incidencias y mucho más.",
+    excerpt: "Conoce las notificaciones por WhatsApp y la gestión de créditos de la versión 2.0 de Guías Digitales MX.",
     content: `# Guías Digitales v2.0: Una Revolución en Logística Digital
 
 Hoy anunciamos el lanzamiento de **Guías Digitales v2.0**, la plataforma de envíos más completa y robusta de México. Después de meses de desarrollo y feedback de nuestros clientes, traemos características innovadoras que transformarán la forma en que gestionas tus envíos.
@@ -204,6 +303,7 @@ R: Migración automática sin perder información. Tu historial completo se mant
   },
   {
     id: "notificaciones-whatsapp-envios",
+    seoTitle: "Notificaciones de envíos por WhatsApp",
     title: "Notificaciones WhatsApp para Envíos: La Característica Revolucionaria",
     excerpt:
       "Descubre cómo las notificaciones WhatsApp en tiempo real transforman la experiencia de tus clientes. Avisos automáticos en cada etapa del envío.",
@@ -318,6 +418,7 @@ Las notificaciones WhatsApp son la clave para convertir compradores ocasionales 
   },
   {
     id: "gestion-creditos-paqueteria-tdc",
+    seoTitle: "Cómo pagar envíos con tarjeta de crédito",
     title: "Gestión de Créditos en Paquetería: Paga con TDC - Único en México",
     excerpt:
       "Descubre cómo la gestión flexible de créditos y pagos con tarjeta de crédito de Guías Digitales v2.0 revoluciona la paquetería mexicana.",
@@ -506,6 +607,7 @@ Mientras otros siguen cobrando por adelantado sin ofrecer opciones, nosotros ent
   },
   {
     id: "integracion-shopify-wordpress-envios",
+    seoTitle: "Envíos desde Shopify y WordPress",
     title: "Integración Shopify y WordPress para Envíos: Guía Completa 2026",
     excerpt:
       "Descubre cómo integrar Guías Digitales con Shopify y WordPress/WooCommerce en minutos sin código. Automatiza tus envíos completamente.",
@@ -730,7 +832,7 @@ R: Puedes resincronizar cualquier orden anterior.
 - **Configuración**: Ajustes según tu tienda
 - **Training**: Video tutorial + webinar
 - **Monitoring**: Primeros 30 días monitoreamos
-- **Escalación**: Soporte 24/7 siempre disponible
+- Atención personalizada de lunes a viernes de 9:30 a. m. a 7:30 p. m., hora de Guadalajara.
 
 ## Conclusión
 
@@ -758,6 +860,7 @@ Nuestros plugins Shopify y WordPress están listos hoy. Otros sitios necesitan A
   },
   {
     id: "facturacion-automatica-envios",
+    seoTitle: "Facturación automática de envíos",
     title: "Facturación Automática de Envíos en 1 Click: Guía Completa",
     excerpt:
       "Aprende cómo la facturación automática de Guías Digitales v2.0 simplifica tus registros contables en un solo clic.",
@@ -1026,7 +1129,7 @@ Con Guías Digitales v2.0, ese proceso que antes tomaba horas ahora toma **1 cli
   {
     id: "nueva-plataforma-2024",
     title: "Tu primer envío en el Dashboard v3.0 con Freyja",
-    excerpt: "«¿Cuánto me cuesta el envío y cuándo llega?» Si acabas de recibir ese mensaje, acompáñame a cotizar un pedido, generar la guía y compartir el rastreo con tu cliente.",
+    excerpt: "Recorre el Dashboard v3.0 con Freyja. Cotiza, recarga por SPEI, factura y genera tu primera guía de envío.",
     updated: "2026-12-23",
     content: `1. Cotiza antes de cerrar la venta
 Imagina que vendiste dos playeras por Instagram. Tu cliente las necesita para el viernes. Empaca las dos juntas y abre el Cotizador. Si usas esa caja seguido, guarda sus medidas para el próximo pedido.
@@ -1063,6 +1166,7 @@ Al cierre de la semana, abre Métricas. Compara tus guías, recolecciones e inci
   },
   {
     id: "alianza-pamex-oficial",
+    seoTitle: "Envíos para perfumerías con PAMEX",
     title: "PAMEX y Guías Digitales MX · Envíos para perfumerías",
     excerpt: "Cómo consultar las tarifas de la alianza, cotizar tus envíos y revisar las opciones de seguro y recolección para tus pedidos.",
     content: `Si vendes perfumes, seguramente te han preguntado cuánto cuesta el envío antes de cerrar una venta. En Guías Digitales MX llevamos 12 años trabajando con perfumerías en México. Nuestra alianza con Perfume Adictos México (PAMEX) ofrece tarifas preferenciales a vendedores certificados.
@@ -1088,7 +1192,7 @@ Te atendemos de lunes a viernes de 9:30 a. m. a 7:30 p. m., hora de Guadalajara.
     updated: "2026-12-28",
     readTime: "2 min",
     category: "Alianzas",
-    image: "/images/clients/logo_pamex_nuevo.png",
+    image: "/images/clients/pamex-512.webp",
     featured: true,
     tags: ["PAMEX", "Alianzas", "Perfumes", "Tarifas Preferenciales"],
     author: {
