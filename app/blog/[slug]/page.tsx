@@ -19,14 +19,15 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     }
   }
 
+  const title = (post.seoTitle ?? post.title) + " - Blog GDMX"
   return {
-    title: `${post.title} - Blog GDMX`,
+    title,
     description: post.excerpt,
     alternates: { canonical: `/blog/${post.id}` },
     keywords: post.tags.join(", "),
     openGraph: {
       url: `/blog/${post.id}`,
-      title: `${post.title} - Blog GDMX`,
+      title,
       description: post.excerpt,
       images: [{ url: post.image }],
       type: "article",
@@ -37,7 +38,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     },
     twitter: {
       card: "summary_large_image",
-      title: `${post.title} - Blog GDMX`,
+      title,
       description: post.excerpt,
       images: [post.image],
     },

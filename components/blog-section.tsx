@@ -2,6 +2,7 @@
 
 import { captures, useAppearance } from "./dashboard-appearance"
 import Image from "next/image"
+import { TarjetaPerfumeria } from "@/components/portada-perfumeria"
 import Link from "next/link"
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
 import { Button } from "@/components/ui/button"
@@ -17,12 +18,12 @@ export default function BlogSection() {
     "integracion-shopify-wordpress-envios": captures.cotizaciones[theme],
     "nuevas-tarifas-2024": captures.cotizaciones[theme],
     "expansion-cobertura": "/mapa-de-mexico-logistica.png",
-    "alianza-pamex-oficial": "/images/clients/logo_pamex_nuevo.png",
+    "alianza-pamex-oficial": "/images/clients/pamex-512.webp",
     "integracion-shopify": captures.guias[theme],
   }
   const allPosts = getAllBlogPosts()
-    .filter(post => covers[post.id])
-    .map(post => ({...post, image: covers[post.id], excerpt: post.excerpt.replace(" v2.0","")}))
+    .filter(post => post.category === "Perfumería" || covers[post.id])
+    .map(post => ({...post, image: covers[post.id] ?? post.image, excerpt: post.excerpt.replace(" v2.0","")}))
   const featuredPosts = allPosts.filter((post) => post.featured)
   const regularPosts = allPosts.filter((post) => !post.featured).slice(0, 4)
 
@@ -71,7 +72,7 @@ export default function BlogSection() {
       <div className="container mx-auto px-4 relative z-10">
         {/* Header */}
         <div className="mx-auto mb-12 max-w-2xl text-center">
-          <div className="inline-flex items-center gap-2 rounded-full border-2 border-[#0F7A7E]/30 bg-[#0F7A7E]/10 px-4 py-2 text-sm font-medium text-[#0F7A7E] mb-4 animate-slide-in-badge">
+          <div className="inline-flex items-center gap-2 rounded-full border-2 border-[#0F7A7E]/30 bg-[#0F7A7E]/10 px-4 py-2 text-sm font-medium text-[#075d60] mb-4">
             <Newspaper className="h-4 w-4" />
             Novedades y actualizaciones
           </div>
@@ -89,7 +90,8 @@ export default function BlogSection() {
               Destacados
             </h3>
             <div className="grid gap-8 md:grid-cols-2">
-              {featuredPosts.map((post, index) => (
+              {featuredPosts.map((post, index) =>
+                post.category === "Perfumería" ? <TarjetaPerfumeria key={post.id} post={post} /> : (
                 <Card
                   key={post.id}
                   className="group border-2 border-[#0F7A7E]/20 bg-white/95 backdrop-blur-sm transition-all duration-300 hover:translate-y-[-4px] hover:border-[#0F7A7E]/50 hover:shadow-xl hover:shadow-[#0F7A7E]/20 animate-fade-in-up overflow-hidden"
@@ -110,7 +112,7 @@ export default function BlogSection() {
                         {post.category}
                       </span>
                     </div>
-                    <div className="absolute top-4 right-4 bg-gradient-to-r from-[#F7A23B] to-[#E89529] text-white text-xs font-bold px-3 py-1 rounded-full shadow-lg">
+                    <div className="absolute top-4 right-4 bg-gradient-to-r from-[#F7A23B] to-[#E89529] text-slate-950 text-xs font-bold px-3 py-1 rounded-full shadow-lg">
                       DESTACADO
                     </div>
                   </div>
@@ -121,7 +123,7 @@ export default function BlogSection() {
                     <div className="flex items-center gap-4 text-sm text-brand-ink/60">
                       <div className="flex items-center gap-1">
                         <Calendar className="h-4 w-4" />
-                        {formatDate(post.date)}
+                        {formatDate(post.date + "T12:00:00")}
                       </div>
                       <div className="flex items-center gap-1">
                         <Clock className="h-4 w-4" />
@@ -197,7 +199,7 @@ export default function BlogSection() {
                   <div className="flex items-center gap-3 text-xs text-brand-ink/60">
                     <div className="flex items-center gap-1">
                       <Calendar className="h-3 w-3" />
-                      {formatDate(post.date)}
+                      {formatDate(post.date + "T12:00:00")}
                     </div>
                     <div className="flex items-center gap-1">
                       <Clock className="h-3 w-3" />

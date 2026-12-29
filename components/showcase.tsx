@@ -4,7 +4,7 @@ import { Monitor, Smartphone, Tag, Printer, Clock, Code, Truck, MapPin, Shield, 
 
 export default function Showcase() {
   const features = [
-    { icon: Tag, title: "Hasta 60% de ahorro", desc: "En tarifas vs. precio de mostrador" },
+    { icon: Tag, title: "Compara tarifas", desc: "Según tu ruta y el tamaño del paquete" },
     { icon: Clock, title: "1 minuto", desc: "De cotizacion a guia impresa" },
     { icon: Printer, title: "Super facil", desc: "Imprime tu guia y listo" },
     { icon: Code, title: "API disponible", desc: "Conecta tu tienda online" },

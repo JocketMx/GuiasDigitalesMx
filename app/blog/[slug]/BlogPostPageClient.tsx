@@ -1,8 +1,10 @@
 "use client"
 
+import ArticuloPerfumeria from "@/components/articulo-perfumeria"
 import ArticuloDashboard from "@/components/articulo-dashboard"
 import { whatsappUrl } from "@/lib/contact"
 import Image from "next/image"
+import { TarjetaPerfumeria } from "@/components/portada-perfumeria"
 import { DashboardLink } from "@/components/dashboard-link"
 import Link from "next/link"
 import { Button } from "@/components/ui/button"
@@ -63,7 +65,8 @@ export default function BlogPostPageClient({ post, relatedPosts }: Props) {
   }
 
   const renderContent = (content: string) => {
-    return content.split("\n").map((paragraph, index) => {
+    const lines = content.split("\n")
+    return lines.map((paragraph, index) => {
       if (paragraph.startsWith("# ")) {
         return (
           <h2 key={index} className="text-2xl font-bold text-[#0F7A7E] mt-8 mb-4">
@@ -93,11 +96,12 @@ export default function BlogPostPageClient({ post, relatedPosts }: Props) {
         )
       }
       if (paragraph.startsWith("- ")) {
-        return (
-          <li key={index} className="ml-4 mb-1 list-disc">
-            {paragraph.replace("- ", "")}
-          </li>
-        )
+        if (lines[index - 1]?.startsWith("- ")) return null
+        const items = []
+        for (let i = index; lines[i]?.startsWith("- "); i++) {
+          items.push(<li key={i} className="mb-1">{lines[i].slice(2)}</li>)
+        }
+        return <ul key={index} className="ml-5 list-disc">{items}</ul>
       }
       if (paragraph.startsWith("| ")) {
         // Simple table rendering
@@ -153,12 +157,12 @@ export default function BlogPostPageClient({ post, relatedPosts }: Props) {
     })
   }
 
-  if (post.id === "nueva-plataforma-2024") return <>
+  if (post.category === "Perfumería" || post.id === "nueva-plataforma-2024") return <>
     <ArticleSchema title={post.title} description={post.excerpt} image={`https://guiasdigitales.mx${post.image}`}
       datePublished={post.date} dateModified={post.updated ?? post.date} author={post.author.name}
       url={`https://guiasdigitales.mx/blog/${post.id}`} />
     <BreadcrumbSchema items={breadcrumbItems} />
-    <ArticuloDashboard post={post} />
+    {post.category === "Perfumería" ? <ArticuloPerfumeria key={post.id} post={post} /> : <ArticuloDashboard post={post} />}
   </>
 
   return (
@@ -227,7 +231,7 @@ export default function BlogPostPageClient({ post, relatedPosts }: Props) {
               {post.category}
             </span>
             {post.featured && (
-              <span className="bg-gradient-to-r from-[#F7A23B] to-[#E89529] text-white text-xs font-bold px-3 py-1 rounded-full shadow-lg">
+              <span className="bg-gradient-to-r from-[#F7A23B] to-[#E89529] text-slate-950 text-xs font-bold px-3 py-1 rounded-full shadow-lg">
                 DESTACADO
               </span>
             )}
@@ -241,7 +245,7 @@ export default function BlogPostPageClient({ post, relatedPosts }: Props) {
           <div className="flex flex-wrap items-center gap-6 text-sm text-brand-ink/60 mb-6">
             <div className="flex items-center gap-2">
               <Calendar className="h-4 w-4" />
-              <time dateTime={post.updated ?? post.date}>{post.updated ? "Actualizado el " + formatDate(post.updated + "T12:00:00") : formatDate(post.date)}</time>
+              <time dateTime={post.updated ?? post.date}>{post.updated ? "Actualizado el " + formatDate(post.updated + "T12:00:00") : formatDate(post.date + "T12:00:00")}</time>
             </div>
             <div className="flex items-center gap-2">
               <Clock className="h-4 w-4" />
@@ -336,7 +340,8 @@ export default function BlogPostPageClient({ post, relatedPosts }: Props) {
           <div className="mb-12">
             <h2 className="text-2xl font-bold text-[#0F7A7E] mb-6">Artículos relacionados</h2>
             <div className="grid gap-6 md:grid-cols-3">
-              {relatedPosts.map((relatedPost) => (
+              {relatedPosts.map((relatedPost) =>
+                relatedPost.category === "Perfumería" ? <TarjetaPerfumeria key={relatedPost.id} post={relatedPost} /> : (
                 <Card
                   key={relatedPost.id}
                   className="group border-2 border-[#0F7A7E]/20 bg-white/95 backdrop-blur-sm transition-all duration-300 hover:translate-y-[-4px] hover:border-[#0F7A7E]/50 hover:shadow-xl hover:shadow-[#0F7A7E]/20 overflow-hidden h-full flex flex-col"

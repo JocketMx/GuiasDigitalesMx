@@ -57,7 +57,7 @@ export const envios = {
     ]
   },
   negocio: {
-    slug: "envios-baratos-para-emprendedores", nombre: "Envíos baratos", titulo: "Envíos baratos para emprendedores en México | Guías Digitales MX",
+    slug: "envios-baratos-para-emprendedores", nombre: "Envíos baratos", titulo: "Envíos para emprendedores en México | Guías Digitales MX",
     acento: "para emprendedores", tema: "Ventas en línea",
     descripcion: "¿Vendes por Instagram, WhatsApp o tu tienda en línea? Compara paqueterías y calcula cuánto cobrar por enviar cada pedido en México.",
     tip: "Antes de dar envío gratis, suma el costo de la guía y el empaque. Decide cuánto puedes absorber sin perder tu ganancia.",

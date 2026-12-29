@@ -39,7 +39,7 @@ export default function DocumentacionPage() {
         </div>
 
         {/* Badge */}
-        <div className="inline-flex items-center gap-2 rounded-full border border-[#F7A23B]/40 bg-[#F7A23B]/10 px-5 py-2 text-sm font-semibold text-[#F7A23B]">
+        <div className="inline-flex items-center gap-2 rounded-full border border-[#F7A23B]/40 bg-[#F7A23B]/10 px-5 py-2 text-sm font-semibold text-[#874600]">
           <Clock className="h-4 w-4" />
           Proximamente
         </div>
@@ -67,7 +67,7 @@ export default function DocumentacionPage() {
               className="p-4 rounded-xl border border-[#0F7A7E]/15 bg-white shadow-sm"
             >
               <p className="font-semibold text-[#0B0A16] text-sm">{item.title}</p>
-              <p className="text-xs text-[#0B0A16]/55 mt-1">{item.desc}</p>
+              <p className="text-xs text-[#0B0A16]/75 mt-1">{item.desc}</p>
             </div>
           ))}
         </div>
@@ -98,7 +98,7 @@ export default function DocumentacionPage() {
             <div className="w-full border-t border-[#0F7A7E]/15" />
           </div>
           <div className="relative flex justify-center">
-            <span className="bg-white px-4 text-sm text-[#0B0A16]/40">¿Necesitas ayuda?</span>
+            <span className="bg-white px-4 text-sm text-[#0B0A16]/75">¿Necesitas ayuda?</span>
           </div>
         </div>
 
@@ -117,7 +117,7 @@ export default function DocumentacionPage() {
           >
             <Button
               size="lg"
-              className="bg-[#25D366] hover:bg-[#25D366]/90 text-white px-8 py-6 text-lg rounded-xl shadow-lg shadow-[#25D366]/25 hover:shadow-xl transition-all duration-300 hover:scale-105 w-full sm:w-auto"
+              className="bg-[#25D366] hover:bg-[#25D366]/90 text-[#092d22] px-8 py-6 text-lg rounded-xl shadow-lg shadow-[#25D366]/25 hover:shadow-xl transition-all duration-300 hover:scale-105 w-full sm:w-auto"
             >
               <MessageCircle className="mr-2 h-5 w-5" />
               Contactar por WhatsApp

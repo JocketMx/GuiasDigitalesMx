@@ -23,6 +23,7 @@ export default function Navbar() {
     { href: "/#novedades", label: "Novedades" },
     { href: "/#beneficios", label: "Beneficios" },
     { href: "/#plataforma", label: "Plataforma" },
+    { href: "/envios-de-perfumes", label: "Perfumería" },
     { href: "/blog", label: "Blog" },
     { href: "/#testimonios", label: "Testimonios" },
     { href: "/#contacto", label: "Contacto" },
@@ -32,7 +33,7 @@ export default function Navbar() {
     <header className="sticky top-0 z-50 w-full bg-white border-b border-gray-100 shadow-sm">
       <div className="container mx-auto flex h-16 items-center justify-between px-4">
         <div className="flex items-center gap-1">
-          <Link href="/" className="flex items-center gap-2" aria-label="Inicio">
+          <Link href="/" className="flex items-center gap-2" aria-label="Guías Digitales MX · Inicio">
             <Image
               src="/images/logo_gdmx.png"
               alt="GDMX Logistics"
@@ -56,12 +57,12 @@ export default function Navbar() {
           <CookiePreferences />
         </div>
 
-        <nav className="hidden items-center gap-1 lg:flex">
+        <nav className="hidden items-center gap-1 min-[1160px]:flex">
           {links.map((l) => (
             <Link
               key={l.href}
               href={l.href}
-              className="text-sm font-medium px-2 xl:px-4 py-2 rounded-full text-[#0B0A16]/70 hover:text-[#0F7A7E] hover:bg-[#0F7A7E]/5 transition-all duration-300"
+              className="text-sm font-medium px-2 xl:px-3 py-2 rounded-full text-[#0B0A16]/70 hover:text-[#0F7A7E] hover:bg-[#0F7A7E]/5 transition-all duration-300"
             >
               {l.label}
             </Link>
@@ -99,7 +100,7 @@ export default function Navbar() {
           }
         `}</style>
 
-        <div className="lg:hidden flex items-center gap-2">
+        <div className="min-[1160px]:hidden flex items-center gap-2">
           <div id="freyja-mobile" />
           <Sheet>
             <SheetTrigger asChild>

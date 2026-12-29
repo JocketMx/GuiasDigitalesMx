@@ -170,7 +170,7 @@ export default function EntreperfumesPartnership() {
                 <DashboardLink href="https://dashboard.guiasdigitales.mx" target="_blank">
                   <Button
                     size="lg"
-                    className="bg-[#59C5B3] text-white hover:bg-[#4FB3A2] transition-all duration-300 hover:scale-105 shadow-lg w-full sm:w-auto"
+                    className="bg-[#59C5B3] text-[#08282b] hover:bg-[#4FB3A2] transition-all duration-300 hover:scale-105 shadow-lg w-full sm:w-auto"
                   >
                     Acceder como EP
                   </Button>
@@ -195,7 +195,7 @@ export default function EntreperfumesPartnership() {
                 >
                   <Button
                     size="lg"
-                    className="bg-[#25D366] text-white hover:bg-[#1EBE5D] transition-all duration-300 hover:scale-105 shadow-lg w-full sm:w-auto"
+                    className="bg-[#25D366] text-[#092d22] hover:bg-[#1EBE5D] transition-all duration-300 hover:scale-105 shadow-lg w-full sm:w-auto"
                   >
                     <MessageCircle className="mr-2 h-4 w-4" />
                     Tarifas Preferenciales

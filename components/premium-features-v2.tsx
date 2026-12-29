@@ -75,7 +75,7 @@ export default function PremiumFeaturesV2() {
             {/* WhatsApp card — spans 3 cols */}
             <div className="lg:col-span-3 relative group rounded-2xl border-2 border-[#25D366]/30 bg-gradient-to-br from-[#25D366]/10 to-[#25D366]/5 hover:border-[#25D366]/60 transition-all duration-300 hover:shadow-xl hover:shadow-[#25D366]/20">
               {/* Badge floats outside — no overflow-hidden on card */}
-              <div className="absolute -right-3 -top-3 inline-flex items-center gap-1 rounded-full bg-[#F7A23B] text-white px-3 py-1 text-xs font-bold shadow-md z-10">
+              <div className="absolute -right-3 -top-3 inline-flex items-center gap-1 rounded-full bg-[#F7A23B] text-[#0B0A16] px-3 py-1 text-xs font-bold shadow-md z-10">
                 <Zap className="h-3 w-3" />
                 Destacado
               </div>
@@ -122,7 +122,7 @@ export default function PremiumFeaturesV2() {
             {/* Credits card — spans 2 cols */}
             <div className="lg:col-span-2 relative group rounded-2xl border-2 border-[#0F7A7E]/20 bg-gradient-to-br from-[#F7A23B]/10 to-[#F7A23B]/5 hover:border-[#0F7A7E]/50 transition-all duration-300 hover:shadow-xl hover:shadow-[#0F7A7E]/20">
               {/* Badge floats outside */}
-              <div className="absolute -right-3 -top-3 inline-flex items-center gap-1 rounded-full bg-[#F7A23B] text-white px-3 py-1 text-xs font-bold shadow-md z-10">
+              <div className="absolute -right-3 -top-3 inline-flex items-center gap-1 rounded-full bg-[#F7A23B] text-[#0B0A16] px-3 py-1 text-xs font-bold shadow-md z-10">
                 <Zap className="h-3 w-3" />
                 Destacado
               </div>
@@ -142,7 +142,7 @@ export default function PremiumFeaturesV2() {
                   </div>
                   {/* Payment logos row */}
                   <div className="mt-3">
-                    <p className="text-xs font-semibold text-[#0B0A16]/50 uppercase tracking-wider mb-2">Métodos de pago aceptados</p>
+                    <p className="text-xs font-semibold text-[#0B0A16]/75 uppercase tracking-wider mb-2">Métodos de pago aceptados</p>
                     <div className="flex items-center gap-2 flex-wrap">
                       <div className="h-7 bg-white rounded-md border border-black/10 px-1.5 flex items-center">
                         <img src="https://cdn.jsdelivr.net/gh/glincker/thesvg@main/public/icons/visa/default.svg" alt="Visa" className="h-4 w-auto" />
@@ -182,7 +182,7 @@ export default function PremiumFeaturesV2() {
           <div className="rounded-2xl border border-[#0F7A7E]/15 bg-white px-8 py-7">
             <div className="flex flex-col md:flex-row md:items-center gap-6">
               <div className="flex-shrink-0">
-                <p className="text-xs font-semibold text-[#0B0A16]/50 uppercase tracking-wider mb-1">Pagos seguros con</p>
+                <p className="text-xs font-semibold text-[#0B0A16]/75 uppercase tracking-wider mb-1">Pagos seguros con</p>
                 <h3 className="text-lg font-bold text-[#0B0A16]">Múltiples métodos de pago</h3>
               </div>
               <div className="h-px w-full md:h-12 md:w-px bg-[#0B0A16]/10 flex-shrink-0" />
@@ -192,42 +192,42 @@ export default function PremiumFeaturesV2() {
                   <div className="h-10 bg-white rounded-lg border border-black/10 px-3 flex items-center shadow-sm">
                     <img src="https://cdn.jsdelivr.net/gh/glincker/thesvg@main/public/icons/visa/default.svg" alt="Visa" className="h-5 w-auto" />
                   </div>
-                  <span className="text-[10px] text-[#0B0A16]/50 font-medium">Visa</span>
+                  <span className="text-[10px] text-[#0B0A16]/75 font-medium">Visa</span>
                 </div>
                 {/* Mastercard */}
                 <div className="flex flex-col items-center gap-1.5">
                   <div className="h-10 bg-white rounded-lg border border-black/10 px-3 flex items-center shadow-sm">
                     <img src="https://cdn.jsdelivr.net/gh/glincker/thesvg@main/public/icons/mastercard/default.svg" alt="Mastercard" className="h-5 w-auto" />
                   </div>
-                  <span className="text-[10px] text-[#0B0A16]/50 font-medium">Mastercard</span>
+                  <span className="text-[10px] text-[#0B0A16]/75 font-medium">Mastercard</span>
                 </div>
                 {/* Amex */}
                 <div className="flex flex-col items-center gap-1.5">
                   <div className="h-10 bg-white rounded-lg border border-black/10 px-3 flex items-center shadow-sm">
                     <img src="https://cdn.jsdelivr.net/gh/glincker/thesvg@main/public/icons/american-express/default.svg" alt="American Express" className="h-5 w-auto" />
                   </div>
-                  <span className="text-[10px] text-[#0B0A16]/50 font-medium">Amex</span>
+                  <span className="text-[10px] text-[#0B0A16]/75 font-medium">Amex</span>
                 </div>
                 {/* Apple Pay */}
                 <div className="flex flex-col items-center gap-1.5">
                   <div className="h-10 bg-white rounded-lg border border-black/10 px-3 flex items-center shadow-sm">
                     <img src="https://cdn.jsdelivr.net/gh/glincker/thesvg@main/public/icons/apple-pay/default.svg" alt="Apple Pay" className="h-5 w-auto" />
                   </div>
-                  <span className="text-[10px] text-[#0B0A16]/50 font-medium">Apple Pay</span>
+                  <span className="text-[10px] text-[#0B0A16]/75 font-medium">Apple Pay</span>
                 </div>
                 {/* Google Pay */}
                 <div className="flex flex-col items-center gap-1.5">
                   <div className="h-10 bg-white rounded-lg border border-black/10 px-3 flex items-center shadow-sm">
                     <img src="https://cdn.jsdelivr.net/gh/glincker/thesvg@main/public/icons/google-pay/default.svg" alt="Google Pay" className="h-5 w-auto" />
                   </div>
-                  <span className="text-[10px] text-[#0B0A16]/50 font-medium">Google Pay</span>
+                  <span className="text-[10px] text-[#0B0A16]/75 font-medium">Google Pay</span>
                 </div>
                 {/* SPEI */}
                 <div className="flex flex-col items-center gap-1.5">
                   <div className="h-10 bg-white rounded-lg border border-black/10 px-3 flex items-center shadow-sm min-w-[56px] justify-center">
                     <span className="text-sm font-black text-[#0F7A7E] tracking-tight">SPEI</span>
                   </div>
-                  <span className="text-[10px] text-[#0B0A16]/50 font-medium">Transferencia</span>
+                  <span className="text-[10px] text-[#0B0A16]/75 font-medium">Transferencia</span>
                 </div>
               </div>
               <div className="flex items-center gap-2 flex-shrink-0 bg-[#0F7A7E]/5 rounded-xl px-4 py-3">
