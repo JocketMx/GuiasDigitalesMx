@@ -4,6 +4,7 @@ import ArticuloPerfumeria from "@/components/articulo-perfumeria"
 import ArticuloDashboard from "@/components/articulo-dashboard"
 import { whatsappUrl } from "@/lib/contact"
 import Image from "next/image"
+import { TarjetaPerfumeria } from "@/components/portada-perfumeria"
 import { DashboardLink } from "@/components/dashboard-link"
 import Link from "next/link"
 import { Button } from "@/components/ui/button"
@@ -339,7 +340,8 @@ export default function BlogPostPageClient({ post, relatedPosts }: Props) {
           <div className="mb-12">
             <h2 className="text-2xl font-bold text-[#0F7A7E] mb-6">Artículos relacionados</h2>
             <div className="grid gap-6 md:grid-cols-3">
-              {relatedPosts.map((relatedPost) => (
+              {relatedPosts.map((relatedPost) =>
+                relatedPost.category === "Perfumería" ? <TarjetaPerfumeria key={relatedPost.id} post={relatedPost} /> : (
                 <Card
                   key={relatedPost.id}
                   className="group border-2 border-[#0F7A7E]/20 bg-white/95 backdrop-blur-sm transition-all duration-300 hover:translate-y-[-4px] hover:border-[#0F7A7E]/50 hover:shadow-xl hover:shadow-[#0F7A7E]/20 overflow-hidden h-full flex flex-col"
@@ -350,7 +352,7 @@ export default function BlogPostPageClient({ post, relatedPosts }: Props) {
                       alt={relatedPost.title}
                       width={300}
                       height={128}
-                      className={relatedPost.category === "Perfumería" ? "h-full w-full bg-teal-50 object-contain p-3" : "h-full w-full object-cover transition-transform duration-300 group-hover:scale-105"}
+                      className="h-full w-full object-cover transition-transform duration-300 group-hover:scale-105"
                     />
                     <div className="absolute top-2 left-2">
                       <span

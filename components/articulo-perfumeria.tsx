@@ -1,3 +1,4 @@
+import { PortadaPerfumeria } from "./portada-perfumeria"
 import Link from "next/link"
 import type { BlogPost } from "@/lib/blog-data"
 import { DashboardLink } from "./dashboard-link"
@@ -22,12 +23,12 @@ export default function ArticuloPerfumeria({ post }: { post: BlogPost }) {
   return (
     <article className="mx-auto max-w-4xl px-5 py-8 text-[#162f39] sm:px-8">
       <Link className="font-semibold text-[#07686b] hover:underline" href="/blog">← Volver al blog</Link>
-      <header className="mt-6 flex flex-col-reverse items-center gap-5 rounded-3xl bg-[#084e50] p-6 text-white sm:flex-row sm:p-9">
-        <div className="flex-1">
+      <header className="mt-6 overflow-hidden rounded-3xl bg-[#084e50] text-white">
+        <PortadaPerfumeria post={post} principal />
+        <div className="p-6 sm:px-9 sm:py-7">
           <p className="text-sm font-semibold text-teal-100">Freyja te guía · Perfumería · {post.readTime}</p>
           <h1 className="mt-3 text-3xl font-bold tracking-tight sm:text-4xl">{post.title}</h1>
         </div>
-        <img src={post.image} alt="" width="240" height="240" className="h-32 w-full object-contain sm:h-auto sm:w-[38%]" />
       </header>
       <div className="mx-auto max-w-2xl space-y-5 py-7 text-lg leading-relaxed">
         {post.content.split("\n\n").map((block, i) => {

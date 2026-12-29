@@ -2,6 +2,7 @@
 
 import { captures, useAppearance } from "./dashboard-appearance"
 import Image from "next/image"
+import { TarjetaPerfumeria } from "@/components/portada-perfumeria"
 import Link from "next/link"
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
 import { Button } from "@/components/ui/button"
@@ -89,7 +90,8 @@ export default function BlogSection() {
               Destacados
             </h3>
             <div className="grid gap-8 md:grid-cols-2">
-              {featuredPosts.map((post, index) => (
+              {featuredPosts.map((post, index) =>
+                post.category === "Perfumería" ? <TarjetaPerfumeria key={post.id} post={post} /> : (
                 <Card
                   key={post.id}
                   className="group border-2 border-[#0F7A7E]/20 bg-white/95 backdrop-blur-sm transition-all duration-300 hover:translate-y-[-4px] hover:border-[#0F7A7E]/50 hover:shadow-xl hover:shadow-[#0F7A7E]/20 animate-fade-in-up overflow-hidden"
@@ -101,7 +103,7 @@ export default function BlogSection() {
                       alt={post.title}
                       width={400}
                       height={200}
-                      className={post.category === "Perfumería" ? "h-full w-full bg-teal-50 object-contain p-3" : "h-full w-full object-cover transition-transform duration-300 group-hover:scale-105"}
+                      className="h-full w-full object-cover transition-transform duration-300 group-hover:scale-105"
                     />
                     <div className="absolute top-4 left-4">
                       <span
@@ -180,7 +182,7 @@ export default function BlogSection() {
                     alt={post.title}
                     width={300}
                     height={128}
-                    className={post.category === "Perfumería" ? "h-full w-full bg-teal-50 object-contain p-3" : "h-full w-full object-cover transition-transform duration-300 group-hover:scale-105"}
+                    className="h-full w-full object-cover transition-transform duration-300 group-hover:scale-105"
                   />
                   <div className="absolute top-2 left-2">
                     <span

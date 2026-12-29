@@ -9,6 +9,7 @@ export type BlogPost = {
   updated?: string
   readTime: string
   category: string
+  imageAlt?: string
   image: string
   featured: boolean
   tags: string[]
@@ -62,7 +63,8 @@ Lectura de referencia · [DHL México explica por qué los perfumes pueden reque
     date: "2026-12-28",
     readTime: "3 min",
     category: "Perfumería",
-    image: "/images/freyja/recorrido.webp",
+    image: "/images/freyja/cotiza-perfumes.webp",
+    imageAlt: "Freyja presenta una caja sobre una báscula junto a dos perfumes y una cinta métrica.",
     featured: true,
     tags: ["Perfumes", "PAMEX", "Mayoreo"],
     author: { name: "Guías Digitales MX", role: "Equipo de envíos", avatar: "/images/freyja/saludo.webp" },
@@ -114,8 +116,9 @@ Lecturas de referencia · [Cómo preparar un paquete según DHL México](https:/
     date: "2026-12-28",
     readTime: "3 min",
     category: "Perfumería",
-    image: "/images/freyja/paquete.webp",
-    featured: false,
+    image: "/images/freyja/empaca-perfumes.webp",
+    imageAlt: "Freyja apoya la patita en el borde de una caja con dos perfumes en estuches separados y material protector.",
+    featured: true,
     tags: ["Perfumes", "Embalaje"],
     author: { name: "Guías Digitales MX", role: "Equipo de envíos", avatar: "/images/freyja/saludo.webp" },
   },
