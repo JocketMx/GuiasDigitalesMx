@@ -154,6 +154,7 @@ import Hero from "@/components/hero"
 import Benefits from "@/components/benefits"
 import Showcase from "@/components/showcase"
 import Testimonials from "@/components/testimonials"
+import { whatsappUrl } from "@/lib/contact"
 import WhatsAppButton from "@/components/whatsapp-button"
 
 export default function Page() {
@@ -182,7 +183,7 @@ export default function Page() {
                     Escríbenos
                   </Button>
                 </Link>
-                <Link href="https://wa.me/523326398319?text=Hola%20me%20interesa%20Gu%C3%ADas%20Digitales%20MX" target="_blank">
+                <Link href={`${whatsappUrl}?text=Hola%20me%20interesa%20Gu%C3%ADas%20Digitales%20MX`} target="_blank">
                   <Button size="lg" className="bg-[#25D366] text-white hover:bg-[#1EBE5D]">
                     WhatsApp
                   </Button>

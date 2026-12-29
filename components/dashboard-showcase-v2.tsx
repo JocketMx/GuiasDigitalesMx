@@ -34,6 +34,7 @@ export default function DashboardShowcaseV2() {
     <section id="recorrido" className="scroll-mt-16 bg-white py-6 md:py-14">
       <div className="container mx-auto px-4">
         <h2 className="text-center text-2xl md:text-4xl font-bold tracking-tight">Explora el Dashboard v3.0 con Freyja</h2>
+        <a href="/blog/nueva-plataforma-2024" className="block mt-3 text-center text-sm font-semibold text-[#0F7A7E] underline underline-offset-4">Cómo enviar tu primer pedido con Freyja</a>
         <p className="text-center text-slate-600 text-sm md:text-base mt-3 mb-4">Un panel más ágil con tres opciones de apariencia. Elige Claro, Oscuro o Sistema desde tu perfil.</p>
         <select aria-label="Elegir módulo" className="w-full rounded-xl border border-[#0F7A7E]/40 bg-white px-3 py-3 text-[#0F7A7E] font-semibold mb-4 md:hidden" value={index} onChange={e=>setIndex(Number(e.target.value))}>
           {modules.map(([id,name],i)=><option key={id} value={i}>{i+1}. {name}</option>)}

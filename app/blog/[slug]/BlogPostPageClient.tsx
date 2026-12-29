@@ -1,5 +1,7 @@
 "use client"
 
+import ArticuloDashboard from "@/components/articulo-dashboard"
+import { whatsappUrl } from "@/lib/contact"
 import Image from "next/image"
 import { DashboardLink } from "@/components/dashboard-link"
 import Link from "next/link"
@@ -123,19 +125,25 @@ export default function BlogPostPageClient({ post, relatedPosts }: Props) {
       if (paragraph.trim() === "") {
         return <br key={index} />
       }
-      if (paragraph.startsWith("[") && paragraph.includes("](")) {
-        // Simple link rendering
-        const linkMatch = paragraph.match(/\[([^\]]+)\]$$([^)]+)$$/)
-        if (linkMatch) {
-          const [, text, url] = linkMatch
-          return (
-            <p key={index} className="mb-4">
-              <Link href={url} className="text-[#0F7A7E] hover:underline font-medium">
-                {text}
-              </Link>
-            </p>
-          )
-        }
+      const contact = paragraph.match(/^\[([^\]]+)\]\((https:\/\/wa\.me\/[^)]+)\)$/)
+      if (contact && (contact[2] === whatsappUrl || contact[2].startsWith(whatsappUrl + "?"))) {
+        return (
+          <p key={index} className="mb-4">
+            <a href={contact[2]} target="_blank" rel="noopener noreferrer" className="text-[#0F7A7E] hover:underline font-medium">
+              {contact[1]}
+            </a>
+          </p>
+        )
+      }
+      const internal = paragraph.match(/^\[([^\]]+)\]\((\/envios-de-perfumes(?:#mayoreo)?)\)$/)
+      if (internal) {
+        return (
+          <p key={index} className="mb-4">
+            <Link href={internal[2]} className="font-semibold text-[#076d6c] underline underline-offset-4">
+              {internal[1]}
+            </Link>
+          </p>
+        )
       }
       return (
         <p key={index} className="mb-4">
@@ -145,6 +153,14 @@ export default function BlogPostPageClient({ post, relatedPosts }: Props) {
     })
   }
 
+  if (post.id === "nueva-plataforma-2024") return <>
+    <ArticleSchema title={post.title} description={post.excerpt} image={`https://guiasdigitales.mx${post.image}`}
+      datePublished={post.date} dateModified={post.updated ?? post.date} author={post.author.name}
+      url={`https://guiasdigitales.mx/blog/${post.id}`} />
+    <BreadcrumbSchema items={breadcrumbItems} />
+    <ArticuloDashboard post={post} />
+  </>
+
   return (
     <div className="relative w-full py-16 md:py-20 overflow-hidden bg-gradient-to-b from-white to-gray-50/50">
       <ArticleSchema
@@ -152,7 +168,7 @@ export default function BlogPostPageClient({ post, relatedPosts }: Props) {
         description={post.excerpt}
         image={`https://guiasdigitales.mx${post.image}`}
         datePublished={post.date}
-        dateModified={post.date}
+        dateModified={post.updated ?? post.date}
         author={post.author.name}
         url={`https://guiasdigitales.mx/blog/${post.id}`}
       />
@@ -225,7 +241,7 @@ export default function BlogPostPageClient({ post, relatedPosts }: Props) {
           <div className="flex flex-wrap items-center gap-6 text-sm text-brand-ink/60 mb-6">
             <div className="flex items-center gap-2">
               <Calendar className="h-4 w-4" />
-              <time dateTime={post.date}>{formatDate(post.date)}</time>
+              <time dateTime={post.updated ?? post.date}>{post.updated ? "Actualizado el " + formatDate(post.updated + "T12:00:00") : formatDate(post.date)}</time>
             </div>
             <div className="flex items-center gap-2">
               <Clock className="h-4 w-4" />

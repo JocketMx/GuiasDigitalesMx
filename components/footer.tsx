@@ -1,3 +1,5 @@
+import { envios } from "@/lib/envios"
+import { PrivacyLink } from "./privacy-notice"
 import Image from "next/image"
 import { DashboardLink } from "@/components/dashboard-link"
 import { Facebook, Instagram, Twitter } from 'lucide-react'
@@ -34,19 +36,20 @@ export default function Footer() {
           <span className="text-sm text-brand-ink/70">Guías Digitales MX · por GDMX Logistics</span>
         </div>
         <div className="text-sm text-brand-ink/70">© {new Date().getFullYear()} GDMX Logistics. Todos los derechos reservados.</div>
-        <div className="flex items-center gap-4">
+        <div className="flex flex-wrap items-center gap-4">
           <DashboardLink href="https://dashboard.guiasdigitales.mx" target="_blank" className="text-sm text-brand-ink/70 hover:text-brand-ink">
             Plataforma
           </DashboardLink>
           <a href="/#beneficios" className="text-sm text-brand-ink/70 hover:text-brand-ink">
             Beneficios
           </a>
-          <a href="/#plataforma" className="text-sm text-brand-ink/70 hover:text-brand-ink">
-            Plataforma
-          </a>
+          <PrivacyLink />
         </div>
       </div>
 
+      <nav aria-label="Cotizar envíos" className="container mx-auto flex flex-wrap gap-x-6 gap-y-3 px-4 pb-6 text-sm text-[#0b676b]">
+        {Object.values(envios).map(p=><a key={p.slug} href={"/"+p.slug} className="hover:underline">{p===envios.negocio?"Envíos para emprendedores":p.nombre}</a>)}
+      </nav>
       {/* Social profiles + Meta verification */}
       <div className="container mx-auto px-4 pb-10">
         <div className="rounded-xl border border-[#0F7A7E]/10 bg-[#0F7A7E]/5 px-5 py-4">

@@ -1,9 +1,11 @@
+import { supportPhone, whatsappUrl } from "@/lib/contact"
 export type BlogPost = {
   id: string
   title: string
   excerpt: string
   content: string
   date: string
+  updated?: string
   readTime: string
   category: string
   image: string
@@ -155,7 +157,7 @@ Tu cuenta se actualiza automáticamente. Simplemente accede al dashboard y explo
 ### Soporte
 - **Chat en línea**: Disponible en el dashboard
 - **Email**: hola@guiasdigitales.mx
-- **WhatsApp**: +52-xxxxx
+[WhatsApp · ${supportPhone}](${whatsappUrl})
 - **Webinars**: Todos los martes a las 10am
 
 ## Proximas Características
@@ -1023,127 +1025,36 @@ Con Guías Digitales v2.0, ese proceso que antes tomaba horas ahora toma **1 cli
   },
   {
     id: "nueva-plataforma-2024",
-    title: "Nueva Plataforma: dashboard.guiasdigitales.mx",
-    excerpt:
-      "Lanzamos nuestra nueva plataforma con interfaz renovada, mejor rendimiento y nuevas funcionalidades para optimizar tus envíos.",
-    content: `
-# Nueva Plataforma: dashboard.guiasdigitales.mx
+    title: "Tu primer envío en el Dashboard v3.0 con Freyja",
+    excerpt: "«¿Cuánto me cuesta el envío y cuándo llega?» Si acabas de recibir ese mensaje, acompáñame a cotizar un pedido, generar la guía y compartir el rastreo con tu cliente.",
+    updated: "2026-12-23",
+    content: `1. Cotiza antes de cerrar la venta
+Imagina que vendiste dos playeras por Instagram. Tu cliente las necesita para el viernes. Empaca las dos juntas y abre el Cotizador. Si usas esa caja seguido, guarda sus medidas para el próximo pedido.
+Captura el origen y el destino. Usa la opción Validar para revisar si aplica un cargo por zona extendida. Después, ingresa el peso y las medidas, y toca Cotizar.
+Compara el precio y la entrega estimada de las opciones disponibles. Si vas a despachar mañana, toma en cuenta ese día de preparación antes de responderle a tu cliente.
 
-Estamos emocionados de presentar nuestra nueva plataforma **dashboard.guiasdigitales.mx** con una interfaz completamente renovada, mejor rendimiento y nuevas funcionalidades diseñadas para optimizar tus envíos.
+2. Prepara tu saldo y tu factura
+En Mi billetera y movimientos, elige Generar CLABE. Esa CLABE es única para tu cuenta. Guárdala en tu app bancaria con STP como banco receptor para recargar por SPEI las 24 horas, todos los días.
+¿Quieres una factura por cada recarga SPEI con STP? Activa Facturación automática en Mi perfil antes de transferir. También puedes facturar por guía, por recarga o por pago de crédito, según tu operación.
+Antes de verificar tu identidad puedes hacer hasta 3 envíos al día y recargar hasta $20,000 MXN al mes. El límite mensual corresponde a las recargas de saldo.
+Si necesitas ampliar esos límites, entra a Mi perfil y selecciona Verificación de identidad. Completa la verificación segura desde tu celular. Los límites iniciales se retiran cuando se aprueba tu verificación.
 
-## Principales mejoras
+3. Genera la guía de las dos playeras
+Cuando tu cliente confirme la compra, revisa con él la dirección completa por privado. Confirma el servicio y el importe, genera la guía y descarga la etiqueta. Pégala en una cara plana de la caja, sin doblar el código de barras.
+Si el servicio admite recolección, entra a Recolecciones y selecciona Programar Recolección. Ten a la mano el horario y el número de paquetes.
 
-### Interfaz renovada
-- **Diseño moderno y limpio** que facilita la navegación
-- **Dashboard intuitivo** con métricas en tiempo real
-- **Responsive design** optimizado para móviles y tablets
-- **Modo oscuro** disponible para mayor comodidad
+4. Responde «¿dónde va mi pedido?»
+Comparte el número de rastreo con tu cliente. En Historial de guías, busca ese número y abre el detalle para consultar el último movimiento que reportó la paquetería.
+¿Algo salió mal? Abre las acciones de la guía y elige Generar Incidencia. Guarda el folio. En Incidencias puedes revisar el estado, el asesor asignado y la actividad del reporte.
 
-### Mejor rendimiento
-- **Carga 3x más rápida** que la versión anterior
-- **Optimización de imágenes** automática
-- **Cache inteligente** para una experiencia fluida
-- **Sincronización en tiempo real** con paqueterías
-
-### Nuevas funcionalidades
-
-#### Dashboard mejorado
-- Métricas de envíos en tiempo real
-- Gráficos interactivos de rendimiento
-- Alertas personalizables
-- Historial detallado de transacciones
-
-#### Reportes avanzados
-- Exportación a Excel y PDF
-- Análisis de costos por período
-- Comparativas entre paqueterías
-- Reportes de eficiencia de rutas
-
-#### Sistema de notificaciones
-- Alertas push en tiempo real
-- Notificaciones por email y SMS
-- Estados de envío actualizados
-- Recordatorios de recolección
-
-#### Automatización inteligente
-- Selección automática de paquetería
-- Plantillas de envío personalizables
-- Integración con APIs de e-commerce
-- Procesamiento por lotes
-
-## Mejoras técnicas
-
-### Seguridad reforzada
-- **Autenticación de dos factores** (2FA)
-- **Encriptación end-to-end** de datos sensibles
-- **Auditoría completa** de acciones
-- **Backup automático** cada 6 horas
-
-### Integraciones ampliadas
-- **Shopify, WooCommerce, Magento** nativamente
-- **APIs REST y GraphQL** para desarrolladores
-- **Webhooks** para sincronización automática
-- **SDK** para integraciones personalizadas
-
-## Experiencia móvil
-
-La nueva plataforma está completamente optimizada para dispositivos móviles:
-
-- **App web progresiva** (PWA) que funciona offline
-- **Gestos táctiles** intuitivos
-- **Cámara integrada** para escanear códigos
-- **Geolocalización** para direcciones automáticas
-
-## Capacitación y soporte
-
-Para aprovechar al máximo las nuevas funcionalidades:
-
-- **Webinars gratuitos** todos los martes
-- **Documentación actualizada** con videos tutoriales
-- **Soporte prioritario** para clientes existentes
-- **Migración asistida** sin costo adicional
-
-## Próximas funcionalidades
-
-Ya estamos trabajando en:
-
-- **Inteligencia artificial** para predicción de costos
-- **Blockchain** para trazabilidad completa
-- **Realidad aumentada** para empaque optimizado
-- **Chatbot avanzado** con procesamiento de lenguaje natural
-
-## Cómo migrar
-
-La migración es **completamente automática**:
-
-1. **Tus datos** se transfieren automáticamente
-2. **Configuraciones** se mantienen intactas
-3. **Integraciones** continúan funcionando
-4. **URLs** redirigen automáticamente
-
-## Beneficios inmediatos
-
-Desde el primer día notarás:
-
-- **50% menos tiempo** en crear guías
-- **Mejor visibilidad** de costos y ahorros
-- **Reportes más detallados** para tomar decisiones
-- **Sincronización perfecta** con tus sistemas
-
----
-
-**¿Listo para experimentar la nueva plataforma?**
-
-[Acceder a dashboard.guiasdigitales.mx](https://dashboard.guiasdigitales.mx)
-
-*¿Tienes preguntas sobre la migración? Nuestro equipo está disponible 24/7 para ayudarte.*
-    `,
+5. Revisa cómo te fue
+Al cierre de la semana, abre Métricas. Compara tus guías, recolecciones e incidencias con los siete días anteriores. Si la próxima vez te vuelven a pedir dos playeras, ya tendrás las medidas guardadas para cotizar más rápido.`,
     date: "2024-12-29",
-    readTime: "5 min",
+    readTime: "3 min",
     category: "Lanzamiento",
-    image: "/images/login-hero.png",
+    image: "/images/dashboard/guias-oscuro.webp",
     featured: true,
-    tags: ["Plataforma", "Actualización", "UI/UX", "Tecnología"],
+    tags: ["Dashboard v3.0", "Freyja", "SPEI", "Facturación"],
     author: {
       name: "Equipo GDMX",
       role: "Desarrollo de Producto",
@@ -1152,149 +1063,30 @@ Desde el primer día notarás:
   },
   {
     id: "alianza-pamex-oficial",
-    title: "Alianza Oficial con PAMEX",
-    excerpt:
-      "Nos convertimos en el proveedor logístico oficial de Perfume Adictos México, ofreciendo tarifas preferenciales a vendedores certificados.",
-    content: `
-# Alianza Oficial con PAMEX
-
-Anunciamos con orgullo nuestra **alianza estratégica oficial** con PAMEX (Perfume Adictos México), la comunidad de perfumes más grande de México. Esta alianza representa un hito importante en nuestro compromiso de brindar soluciones logísticas especializadas.
-
-## Sobre PAMEX
-
-**Perfume Adictos México** es la comunidad líder en el mercado de fragancias mexicano:
-
-- **+15,000 miembros activos** en toda la República
-- **+500 vendedores certificados** con operaciones diarias
-- **+50,000 transacciones mensuales** en perfumes y fragancias
-- **Presencia nacional** en más de 200 ciudades
-
-## Beneficios exclusivos para vendedores PAMEX
-
-### Tarifas preferenciales
-- **Hasta 60% de descuento** vs. tarifas públicas
-- **Sin mínimos de volumen** para acceder a descuentos
-- **Tarifas fijas** por 12 meses garantizados
-- **Descuentos adicionales** por volumen mensual
-
-### Soporte prioritario
-- **Línea directa** exclusiva para vendedores PAMEX
-- **Tiempo de respuesta: 15 minutos** promedio
-- **Soporte 24/7** los 365 días del año
-- **Especialistas en fragancias** capacitados específicamente
-
-### Manejo especializado
-- **Protocolos específicos** para líquidos y fragancias
-- **Embalaje especializado** incluido sin costo
-- **Seguro automático** para productos de alto valor
-- **Trazabilidad completa** con alertas en tiempo real
-
-### Herramientas exclusivas
-- **Dashboard personalizado** con métricas de PAMEX
-- **Plantillas pre-configuradas** para productos de perfumería
-- **Integración directa** con catálogos de PAMEX
-- **Reportes especializados** para el mercado de fragancias
-
-## Impacto de la alianza
-
-### Para vendedores PAMEX
-- **Reducción promedio del 55%** en costos de envío
-- **Aumento del 40%** en satisfacción del cliente
-- **Disminución del 80%** en incidencias de envío
-- **Incremento del 25%** en ventas por mejores tiempos de entrega
-
-### Para GDMX Logistics
-- **+2,000 nuevos usuarios** en los primeros 30 días
-- **+15,000 envíos mensuales** adicionales
-- **Especialización líder** en el mercado de fragancias
-- **Expansión geográfica** a nuevas rutas
-
-## Capacitación especializada
-
-Desarrollamos un programa de capacitación específico:
-
-### Para vendedores PAMEX
-- **Webinars semanales** sobre logística de fragancias
-- **Certificación GDMX-PAMEX** en mejores prácticas
-- **Materiales educativos** exclusivos
-- **Sesiones 1-on-1** para casos especiales
-
-### Para nuestro equipo
-- **Capacitación en productos** de perfumería
-- **Protocolos de manejo** específicos
-- **Conocimiento del mercado** PAMEX
-- **Atención especializada** en fragancias
-
-## Innovaciones conjuntas
-
-### Próximos lanzamientos
-- **App móvil PAMEX-GDMX** para vendedores
-- **Calculadora de costos** integrada en plataformas PAMEX
-- **Sistema de recompensas** por volumen de envíos
-- **Marketplace logístico** exclusivo
-
-### Tecnología compartida
-- **APIs integradas** para sincronización automática
-- **Base de datos compartida** de productos
-- **Sistema de calificaciones** bidireccional
-- **Analytics avanzados** del mercado de fragancias
-
-## Casos de éxito
-
-### Vendedor certificado - Ciudad de México
-*"Desde la alianza GDMX-PAMEX, mis costos de envío bajaron 65% y mis clientes reciben sus pedidos 2 días antes. Es increíble."*
-- **Ahorro mensual**: $15,000 MXN
-- **Mejora en tiempos**: 40% más rápido
-- **Satisfacción del cliente**: 98%
-
-### Distribuidor mayorista - Guadalajara
-*"El soporte especializado es excepcional. Entienden perfectamente las necesidades del mercado de perfumes."*
-- **Volumen mensual**: 500+ envíos
-- **Incidencias**: Reducidas en 90%
-- **Crecimiento**: +35% en ventas
-
-## Expansión nacional
-
-La alianza nos permite expandir a:
-
-### Nuevas rutas especializadas
-- **Rutas express** entre principales ciudades
-- **Cobertura rural** mejorada
-- **Horarios extendidos** para recolección
-- **Centros de distribución** especializados
-
-### Cobertura geográfica
-- **32 estados** con servicio especializado
-- **+500 municipios** con entrega directa
-- **Islas y zonas remotas** con servicio especial
-- **Frontera norte** con tiempos optimizados
-
-## Cómo unirse
-
-### Para vendedores PAMEX existentes
-1. **Verificación automática** de estatus certificado
-2. **Activación inmediata** de beneficios
-3. **Migración gratuita** de datos existentes
-4. **Capacitación personalizada** incluida
-
-### Para nuevos vendedores
-1. **Certificación PAMEX** requerida
-2. **Proceso de verificación** (24-48 horas)
-3. **Onboarding especializado** incluido
-4. **Soporte dedicado** durante primeros 30 días
-
----
-
-**¿Eres vendedor certificado PAMEX?**
-
-[Activar beneficios ahora](https://dashboard.guiasdigitales.mx/pamex)
-
-[Contactar soporte PAMEX](https://wa.me/523326398319?text=Hola%2C%20soy%20vendedor%20certificado%20PAMEX)
-
-*Esta alianza marca el inicio de una nueva era en la logística especializada de fragancias en México.*
-    `,
+    title: "PAMEX y Guías Digitales MX · Envíos para perfumerías",
+    excerpt: "Cómo consultar las tarifas de la alianza, cotizar tus envíos y revisar las opciones de seguro y recolección para tus pedidos.",
+    content: `Si vendes perfumes, seguramente te han preguntado cuánto cuesta el envío antes de cerrar una venta. En Guías Digitales MX llevamos 12 años trabajando con perfumerías en México. Nuestra alianza con Perfume Adictos México (PAMEX) ofrece tarifas preferenciales a vendedores certificados.
+## ¿Cómo consulto los beneficios de PAMEX?
+Menciona que eres vendedor certificado al solicitar asesoría. Te indicaremos cómo acreditar tu membresía y qué condiciones aplican a tu cuenta. También puedes cotizar tus envíos aunque no pertenezcas a PAMEX.
+## Prepara tu cotización
+- Ten a la mano los códigos postales de origen y destino.
+- Pesa y mide la caja cerrada, incluyendo el material de protección.
+- Identifica cuántos frascos vas a enviar, los mililitros por pieza y si se trata de una botella original, una muestra o un producto reenvasado.
+Compara las opciones disponibles en el cotizador. Antes de generar tu guía, confirma que el servicio acepte tu presentación y ruta.
+[Consultar opciones de envío para perfumes](/envios-de-perfumes)
+## ¿Puedo asegurar mi pedido?
+En envíos elegibles puedes contratar protección contra robo y extravío. Revisa las condiciones de cobertura y los requisitos de embalaje antes de generar la guía.
+## ¿Pueden recoger los paquetes en mi negocio?
+Puedes solicitar recolección según la disponibilidad del servicio en tu código postal. Ten listo el número de paquetes para revisar las opciones.
+## ¿Cada vez envías más pedidos?
+En la sección «Tarifas de mayoreo» puedes solicitar una propuesta según tu volumen mensual. Basta con un aproximado para iniciar la consulta. Si conoces el peso habitual y las rutas más frecuentes, inclúyelos para ayudarnos a revisar tu caso.
+[Revisar mi tarifa de mayoreo](/envios-de-perfumes#mayoreo)
+## Atención personalizada
+Te atendemos de lunes a viernes de 9:30 a. m. a 7:30 p. m., hora de Guadalajara.
+[Consultar por WhatsApp · ${supportPhone}](${whatsappUrl}?text=Hola%2C%20quiero%20consultar%20los%20beneficios%20de%20PAMEX.)`,
     date: "2024-12-15",
-    readTime: "7 min",
+    updated: "2026-12-28",
+    readTime: "2 min",
     category: "Alianzas",
     image: "/images/clients/logo_pamex_nuevo.png",
     featured: true,
@@ -1412,61 +1204,27 @@ Continuamos expandiendo nuestra red logística para llegar a más rincones de M�
   },
   {
     id: "app-movil-beta",
-    title: "App Móvil en Beta",
-    excerpt: "Próximamente: aplicación móvil para crear guías desde tu smartphone. Regístrate para acceso anticipado.",
-    content: `
-# App Móvil en Beta
-
-Estamos desarrollando nuestra **aplicación móvil nativa** para iOS y Android que permitirá crear guías, rastrear envíos y gestionar tu cuenta desde cualquier lugar.
-
-## Características principales
-
-### Creación de guías
-- **Escáner de códigos** integrado
-- **Autocompletado** de direcciones
-- **Plantillas** personalizables
-- **Cálculo automático** de costos
-
-### Seguimiento en tiempo real
-- **Notificaciones push** de estados
-- **Mapa interactivo** de rutas
-- **Historial completo** de envíos
-- **Alertas personalizables**
-
-### Gestión de cuenta
-- **Dashboard móvil** optimizado
-- **Reportes descargables**
-- **Configuración de preferencias**
-- **Soporte integrado**
-
-## Programa Beta
-
-### Requisitos para participar
-- **Cuenta activa** en GDMX
-- **Mínimo 10 envíos** mensuales
-- **Feedback constructivo** requerido
-- **Disponibilidad** para pruebas
-
-### Beneficios Beta
-- **Acceso anticipado** gratuito
-- **Funciones exclusivas** por 6 meses
-- **Soporte directo** con desarrolladores
-- **Influencia** en funcionalidades finales
-
----
-
-[Registrarse para Beta](https://dashboard.guiasdigitales.mx/app-beta)
-    `,
+    title: "Cómo consultar un envío desde el celular",
+    excerpt: "¿Tu cliente te pide el rastreo y estás fuera de la oficina? Consulta el último movimiento de su paquete desde el navegador de tu celular.",
+    content: `## Abre el panel en tu navegador
+Entra a Guías Digitales MX desde tu celular e inicia sesión. No necesitas instalar una aplicación. Por ahora, el acceso es por la web.
+## Encuentra la guía
+Abre Historial de guías y busca el número de seguimiento. En el detalle del envío revisa la fecha, la hora y el último movimiento informado por la paquetería.
+## Comparte el rastreo por privado
+Envía a tu cliente el número de seguimiento. Evita publicar capturas de la guía con datos personales o direcciones.
+## ¿Necesitas ayuda con ese envío?
+Si hay un problema, abre las acciones de la guía y elige Generar Incidencia. En Incidencias podrás seguir el reporte por folio.`,
     date: "2024-11-20",
-    readTime: "3 min",
-    category: "Desarrollo",
-    image: "/app-movil-logistica.png",
+    updated: "2026-12-23",
+    readTime: "1 min",
+    category: "Plataforma",
+    image: "/images/dashboard/guias-claro.webp",
     featured: false,
-    tags: ["App Móvil", "Beta", "Innovación"],
+    tags: ["Rastreo", "Celular", "Envíos"],
     author: {
-      name: "María Fernanda López",
-      role: "Product Manager Mobile",
-      avatar: "/mexican-woman-director.png",
+      name: "Equipo GDMX",
+      role: "Atención al cliente",
+      avatar: "/images/freyja/saludo.webp",
     },
   },
   {
@@ -1538,7 +1296,7 @@ export function getBlogPost(slug: string): BlogPost | undefined {
 
 // Función para obtener todos los posts
 export function getAllBlogPosts(): BlogPost[] {
-  return blogPosts.sort((a, b) => new Date(b.date).getTime() - new Date(a.date).getTime())
+  return [...blogPosts].sort((a, b) => Date.parse(b.updated ?? b.date) - Date.parse(a.updated ?? a.date))
 }
 
 // Función para obtener posts relacionados

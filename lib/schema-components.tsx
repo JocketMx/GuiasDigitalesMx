@@ -1,3 +1,4 @@
+import { supportE164, whatsappUrl } from "@/lib/contact"
 import type { FC } from 'react'
 
 // JSON-LD Schema Components
@@ -18,7 +19,7 @@ export const OrganizationSchema: FC = () => {
     sameAs: [
       'https://www.facebook.com/GuiasDigitalesMx',
       'https://www.instagram.com/guiasdigitalesmx/',
-      'https://wa.me/523326398319',
+      whatsappUrl,
     ],
     address: {
       '@type': 'PostalAddress',
@@ -29,7 +30,7 @@ export const OrganizationSchema: FC = () => {
     contactPoint: {
       '@type': 'ContactPoint',
       contactType: 'Customer Service',
-      telephone: '+52-332-639-8319',
+      telephone: supportE164,
       email: 'support@guiasdigitales.mx',
       availableLanguage: 'es-MX',
       hoursAvailable: 'Mo-Su 00:00-23:59',
@@ -64,7 +65,7 @@ export const LocalBusinessSchema: FC = () => {
     image: 'https://guiasdigitales.mx/images/logo_guias.png',
     description: 'Genera guías de envío prepagadas baratas con DHL, FedEx, UPS, Estafeta y más. Ahorra hasta 60%. Cotizador 24/7 para negocios mexicanos.',
     url: 'https://guiasdigitales.mx',
-    telephone: '+52-332-639-8319',
+    telephone: supportE164,
     address: {
       '@type': 'PostalAddress',
       addressLocality: 'Guadalajara',
