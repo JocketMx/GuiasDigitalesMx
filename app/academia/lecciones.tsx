@@ -1,6 +1,7 @@
 "use client"
 import { useState, useEffect, useRef } from "react"
 import { ArrowRight, ArrowUpRight, CircleCheck, GraduationCap, Package, Play, Ruler, RotateCcw } from "lucide-react"
+import { Profe } from "./profe"
 import Link from "next/link"
 import { DashboardLink } from "@/components/dashboard-link"
 
@@ -85,7 +86,7 @@ export default function Lecciones(){
           <h1 className="text-[28px] sm:text-5xl font-bold leading-tight tracking-tight mt-2">Prepara tu envío <span className="text-[#0F7A7E]">con Freyja</span></h1>
           <p className="text-slate-600 mt-2 hidden sm:block">Elige una lección, mira el video y practica con tu paquete.</p>
         </div>
-        <img src="/academia/profe.webp" width="384" height="384" className="w-[29%] max-w-[145px]" alt="Freyja Profe con sus lentes y regla"/>
+        <Profe lesson={index}/>
       </div>
       <div ref={tabs} role="group" aria-label="Lecciones" className="mt-5 mb-4 flex gap-2 scroll-mt-20">
         {topics.map(({name,icon:Icon},i)=><button key={name} onClick={()=>choose(i)} aria-pressed={index===i}
