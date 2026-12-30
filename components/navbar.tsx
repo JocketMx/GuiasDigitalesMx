@@ -24,6 +24,7 @@ export default function Navbar() {
     { href: "/#beneficios", label: "Beneficios" },
     { href: "/#plataforma", label: "Plataforma" },
     { href: "/envios-de-perfumes", label: "Perfumería" },
+    { href: "/academia", label: "Academia" },
     { href: "/blog", label: "Blog" },
     { href: "/#testimonios", label: "Testimonios" },
     { href: "/#contacto", label: "Contacto" },
@@ -62,7 +63,7 @@ export default function Navbar() {
             <Link
               key={l.href}
               href={l.href}
-              className="text-sm font-medium px-2 xl:px-3 py-2 rounded-full text-[#0B0A16]/70 hover:text-[#0F7A7E] hover:bg-[#0F7A7E]/5 transition-all duration-300"
+              className="text-sm font-medium px-1.5 xl:px-2 py-2 rounded-full text-[#0B0A16]/70 hover:text-[#0F7A7E] hover:bg-[#0F7A7E]/5 transition-all duration-300"
             >
               {l.label}
             </Link>

@@ -43,6 +43,7 @@ export default function Footer() {
           <a href="/#beneficios" className="text-sm text-brand-ink/70 hover:text-brand-ink">
             Beneficios
           </a>
+          <a href="/academia" className="text-sm text-brand-ink/70 hover:text-brand-ink">Academia</a>
           <PrivacyLink />
         </div>
       </div>
