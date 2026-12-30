@@ -9,7 +9,7 @@ export default function AcademiaBanner() {
       <div className="flex-1">
         <p className="flex items-center justify-center md:justify-start gap-2 text-sm font-bold text-[#0F7476]"><GraduationCap size={21}/> Academia GDMX</p>
         <h2 id="academia-title" className="mt-2 text-3xl font-bold tracking-tight text-[#0B0A16] sm:text-4xl">Aprende a enviar con Freyja</h2>
-        <p className="mx-auto md:mx-0 mt-3 max-w-lg text-slate-600">¿Cómo proteges varios frascos? ¿Por qué importa el tamaño de la caja? Mira los videos y practica con tu pedido.</p>
+        <p className="mx-auto md:mx-0 mt-3 max-w-lg text-slate-600">Aprende a proteger tus perfumes, medir la caja y pesar el paquete listo para enviar. Practica con Freyja antes de cotizar.</p>
       </div>
       <Link prefetch={false} href="/academia" className="mt-5 md:mt-0 inline-flex items-center gap-3 rounded-xl bg-[#0F7A7E] hover:bg-[#095e62] px-5 py-3 font-semibold text-white">Entrar a la Academia <ArrowRight size={18}/></Link>
     </div>

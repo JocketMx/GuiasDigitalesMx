@@ -73,7 +73,7 @@ assert(perfumeGuide.includes('href="/academia#medidas"'))
 const academy = get('academia.html')
 assert(academy.includes('preload="none"'))
 assert(!academy.includes('autoplay=""'))
-for (const name of ['medidas.mp4', 'perfumes.mp4', 'perfumes.webp', 'medidas.webp',
+for (const name of ['peso.mp4', 'peso.webp', 'medidas.mp4', 'perfumes.mp4', 'perfumes.webp', 'medidas.webp',
   'profe.webp', 'cuerpo.webp', 'cara.webp', 'lentes.webp', 'ojos.webp', 'panuelo.webp', 'regla.webp']) {
   const path = '/academia/' + name
   assert.equal(request(path).uri, path)

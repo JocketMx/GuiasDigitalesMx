@@ -1,6 +1,6 @@
 "use client"
 import { useState, useEffect, useRef } from "react"
-import { ArrowRight, ArrowUpRight, CircleCheck, GraduationCap, Package, Play, Ruler, RotateCcw } from "lucide-react"
+import { ArrowRight, ArrowUpRight, CircleCheck, GraduationCap, Package, Play, Ruler, RotateCcw, Weight } from "lucide-react"
 import { Profe } from "./profe"
 import Link from "next/link"
 import { DashboardLink } from "@/components/dashboard-link"
@@ -14,6 +14,7 @@ const steps = [
 const topics = [
   {id: "perfumes", name: "Empacar perfumes", icon: Package, title: "¿Varios perfumes en una sola caja?"},
   {id: "medidas", name: "Medir mi caja", icon: Ruler, title: "Mismo peso, ¿mismo costo?"},
+  {id: "peso", name: "Pesar mi paquete", icon: Weight, title: "¿Qué peso pongo en la guía?"},
 ]
 const cta = "inline-flex justify-center items-center gap-2 rounded-xl bg-[#0F7A7E] hover:bg-[#085e62] px-5 py-3 text-white font-semibold text-sm"
 const subtle = "text-sm font-semibold text-[#096567] inline-flex items-center gap-2 hover:underline"
@@ -59,6 +60,26 @@ function Medidas(){
   </>
 }
 
+function Peso({measure}:{measure:()=>void}) {
+  const [answer, setAnswer] = useState("")
+  const correct = answer === "1.1 kg"
+  return <>
+    <p className="text-slate-600 mt-2">La sudadera pesa 800 g. La caja y el relleno suman 300 g. ¿Cuánto pesa el paquete listo para enviar?</p>
+    <div className="grid grid-cols-3 gap-2 my-4" role="group" aria-label="Elige el peso del paquete">
+      {["800 g","1.1 kg","300 g"].map(value=><button key={value} aria-pressed={answer===value} onClick={()=>setAnswer(value)}
+        className="rounded-xl border border-[#b3d8d4] py-3 font-semibold hover:bg-[#eff9f7] aria-pressed:bg-[#0F7A7E] aria-pressed:text-white">{value}</button>)}
+    </div>
+    <div className="rounded-xl bg-[#eff9f7] p-4 text-[#075f62]" role="status">
+      <p className="font-bold">{correct ? "¡Eso! 800 g + 300 g = 1,100 g" : answer==="800 g" ? "Te falta el empaque" : answer ? "Te falta la sudadera" : "Tip de Freyja"}</p>
+      <p className="mt-1 text-sm">{correct ? "El peso real es 1.1 kg. Mide también la caja por fuera para cotizar." : answer==="800 g" ? "Ya tienes el peso de la prenda. Súmale la caja y el relleno." : answer ? "Esos 300 g son del empaque. Suma también los 800 g de la prenda." : "Pon la caja cerrada en la báscula con todo lo que vas a enviar."}</p>
+    </div>
+    <div className="mt-5 flex flex-wrap items-center gap-4">
+      <button className={cta} onClick={measure}>Revisar medidas <ArrowRight size={17}/></button>
+      {answer && <button className={subtle} onClick={()=>setAnswer("")}><RotateCcw size={15}/> Reintentar</button>}
+    </div>
+  </>
+}
+
 export default function Lecciones(){
   const [index,select] = useState(0)
   const [done,check] = useState<boolean[]>(steps.map(()=>false))
@@ -66,7 +87,7 @@ export default function Lecciones(){
   const topic = topics[index]
   const tabs = useRef<HTMLDivElement>(null)
   useEffect(()=>{
-    const sync = ()=>select(location.hash==="#medidas"?1:0)
+    const sync = ()=>select(Math.max(0,topics.findIndex(t=>t.id===location.hash.slice(1))))
     sync()
     window.addEventListener("hashchange",sync)
     return ()=>window.removeEventListener("hashchange",sync)
@@ -88,16 +109,16 @@ export default function Lecciones(){
         </div>
         <Profe lesson={index}/>
       </div>
-      <div ref={tabs} role="group" aria-label="Lecciones" className="mt-5 mb-4 flex gap-2 scroll-mt-20">
+      <div ref={tabs} role="group" aria-label="Lecciones" className="mt-5 mb-4 grid grid-cols-3 sm:flex gap-2 scroll-mt-20">
         {topics.map(({name,icon:Icon},i)=><button key={name} onClick={()=>choose(i)} aria-pressed={index===i}
-          className="inline-flex items-center justify-center gap-2 rounded-full border border-[#b3d8d4] px-3 py-3 sm:px-5 text-[13px] sm:text-base font-semibold bg-white aria-pressed:bg-[#0F7A7E] aria-pressed:text-white aria-pressed:border-[#0F7A7E]"><Icon size={17} className="hidden min-[370px]:block"/>{name}</button>)}
+          className="inline-flex items-center justify-center gap-2 rounded-2xl sm:rounded-full border border-[#b3d8d4] px-1 py-3 sm:px-5 text-[13px] sm:text-base font-semibold bg-white aria-pressed:bg-[#0F7A7E] aria-pressed:text-white aria-pressed:border-[#0F7A7E]"><Icon size={17} className="hidden sm:block"/>{name}</button>)}
       </div>
       <section aria-label={topic.name} className="rounded-3xl bg-white p-4 sm:p-7 md:p-9 shadow-[0_15px_60px_rgba(6,95,97,0.09)] border border-[#dbedeb] grid items-center gap-6 md:gap-9 md:grid-cols-[33%_1fr]">
         <Player key={topic.id} topic={topic}/>
         <div>
-          <p className="text-xs font-bold tracking-widest text-[#0F7476]">FREYJA RESUELVE　/　{index ? "MEDIDAS" : "EMPAQUE"}</p>
+          <p className="text-xs font-bold tracking-widest text-[#0F7476]">FREYJA RESUELVE　/　{["EMPAQUE","MEDIDAS","PESO REAL"][index]}</p>
           <h2 className="font-bold text-2xl lg:text-3xl tracking-tight mt-2">{topic.title}</h2>
-          {index===1?<Medidas/>:<>
+          {index===2?<Peso measure={()=>choose(1)}/>:index===1?<Medidas/>:<>
             <p className="text-slate-600 mt-2">Antes de cerrar la caja, marca lo que ya revisaste.</p>
             <div className="my-4 divide-y divide-slate-100">
               {steps.map((step,i)=><label className="flex items-start gap-3 py-3 cursor-pointer text-[15px]" key={step}>
