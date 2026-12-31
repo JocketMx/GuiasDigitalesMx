@@ -55,23 +55,23 @@ function Medidas(){
         <p>{volume===24000?"Tu caja ocupa 8 veces el espacio de la chica.":"Volumen = largo × ancho × alto."}</p>
       </div>}
     </div>
-    <p className="my-4 text-sm text-slate-600">Cada servicio calcula el peso volumétrico con sus propias reglas. Para conocer la tarifa, cotiza con las medidas, el peso real y ambos códigos postales.</p>
+    <p className="my-4 text-sm text-slate-600">Cada servicio calcula el peso volumétrico con sus propias reglas. Para conocer la tarifa, cotiza con las medidas y ambos códigos postales. Captura el peso en kilos enteros, con un mínimo de 1 kg. Si hay fracción, redondea hacia arriba.</p>
     <DashboardLink href="https://dashboard.guiasdigitales.mx/sign-up" target="_blank" rel="noopener noreferrer" className={cta}>Crear cuenta para cotizar <ArrowUpRight size={17}/></DashboardLink>
   </>
 }
 
 function Peso({measure}:{measure:()=>void}) {
   const [answer, setAnswer] = useState("")
-  const correct = answer === "1.1 kg"
+  const correct = answer === "2 kg"
   return <>
-    <p className="text-slate-600 mt-2">La sudadera pesa 800 g. La caja y el relleno suman 300 g. ¿Cuánto pesa el paquete listo para enviar?</p>
+    <p className="text-slate-600 mt-2">La sudadera pesa 800 g. La caja y el relleno suman 300 g. ¿Qué peso capturas en Guías Digitales MX?</p>
     <div className="grid grid-cols-3 gap-2 my-4" role="group" aria-label="Elige el peso del paquete">
-      {["800 g","1.1 kg","300 g"].map(value=><button key={value} aria-pressed={answer===value} onClick={()=>setAnswer(value)}
+      {["1 kg","1.1 kg","2 kg"].map(value=><button key={value} aria-pressed={answer===value} onClick={()=>setAnswer(value)}
         className="rounded-xl border border-[#b3d8d4] py-3 font-semibold hover:bg-[#eff9f7] aria-pressed:bg-[#0F7A7E] aria-pressed:text-white">{value}</button>)}
     </div>
     <div className="rounded-xl bg-[#eff9f7] p-4 text-[#075f62]" role="status">
-      <p className="font-bold">{correct ? "¡Eso! 800 g + 300 g = 1,100 g" : answer==="800 g" ? "Te falta el empaque" : answer ? "Te falta la sudadera" : "Tip de Freyja"}</p>
-      <p className="mt-1 text-sm">{correct ? "El peso real es 1.1 kg. Mide también la caja por fuera para cotizar." : answer==="800 g" ? "Ya tienes el peso de la prenda. Súmale la caja y el relleno." : answer ? "Esos 300 g son del empaque. Suma también los 800 g de la prenda." : "Pon la caja cerrada en la báscula con todo lo que vas a enviar."}</p>
+      <p className="font-bold">{correct ? "¡Eso! Captura 2 kg" : answer==="1 kg" ? "Faltan 100 gramos" : answer ? "Ese es el peso real" : "Tip de Freyja"}</p>
+      <p className="mt-1 text-sm">{answer ? "800 g + 300 g = 1.1 kg. En la plataforma captura 2 kg. Si pesa 2 kg exactos, también captura 2 kg." : "Pesa la caja cerrada. Captura kilos enteros, mínimo 1 kg. Si hay fracción, redondea hacia arriba."}</p>
     </div>
     <div className="mt-5 flex flex-wrap items-center gap-4">
       <button className={cta} onClick={measure}>Revisar medidas <ArrowRight size={17}/></button>
