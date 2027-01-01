@@ -61,6 +61,9 @@ export default function ArticuloPerfumeria({ post }: { post: BlogPost }) {
           )
           return <p className={block.startsWith("Lectura") ? "text-sm text-slate-600" : ""} key={i}>{inline(block)}</p>
         })}
+        <Link className="block rounded-xl bg-[#edf9f6] p-4 text-base font-semibold text-[#07686b]" href={packing ? "/academia#perfumes" : "/academia#medidas"}>
+          {packing ? "Revisar mi empaque con Freyja" : "Practicar con las medidas de mi caja"} →
+        </Link>
         <Link className="block border-t pt-5 font-semibold text-[#07686b]" href={packing ? "/blog/como-enviar-perfumes-en-mexico" : "/blog/como-empacar-perfumes"}>
           {packing ? "Cómo cotizar el envío de tus perfumes" : "Cómo empacar perfumes de vidrio"} →
         </Link>

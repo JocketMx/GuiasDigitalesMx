@@ -16,7 +16,7 @@ assert(robots.includes('Sitemap: ' + origin + '/sitemap.xml'))
 assert(!/Disallow:\s*\/(?:_next.*)?$/mi.test(robots))
 const urls = Array.from(get('sitemap.xml').matchAll(/<loc>(.*?)<\/loc>/g), m => m[1])
 assert.equal(new Set(urls).size,urls.length)
-for(const path of ['/','/blog','/blog/alianza-pamex-oficial','/blog/como-enviar-perfumes-en-mexico','/blog/como-empacar-perfumes','/guias-dhl-baratas','/guias-fedex-baratas','/guias-estafeta-baratas','/envios-baratos-para-emprendedores','/documentacion','/envios-de-perfumes'])
+for(const path of ['/','/academia','/blog','/blog/alianza-pamex-oficial','/blog/como-enviar-perfumes-en-mexico','/blog/como-empacar-perfumes','/guias-dhl-baratas','/guias-fedex-baratas','/guias-estafeta-baratas','/envios-baratos-para-emprendedores','/documentacion','/envios-de-perfumes'])
   assert(urls.includes(origin+path))
 const errors = new Set()
 for(const url of urls) {
@@ -62,3 +62,21 @@ assert.equal((packingGuide.match(/type="checkbox"/g) ?? []).length, 5)
 assert(perfumeGuide.includes('href="/envios-de-perfumes#mayoreo"'))
 assert(packingGuide.includes('href="/blog/como-enviar-perfumes-en-mexico"'))
 assert(perfumeGuide.includes('href="/blog/como-empacar-perfumes"'))
+
+// The educational page shares its name with a directory of static assets.
+assert.equal(request('/academia', {}, 'guiasdigitales.mx', 'HEAD').uri, '/academia.html')
+assert.equal(request('/academia/', {}).headers.location.value, origin + '/academia')
+assert.equal(request('/academia', {}, 'dashboard.guiasdigitales.mx').uri, '/academia')
+assert.equal(request('/academia/otra-leccion').uri, '/academia/otra-leccion')
+assert(packingGuide.includes('href="/academia#perfumes"'))
+assert(perfumeGuide.includes('href="/academia#medidas"'))
+const academy = get('academia.html')
+assert(academy.includes('preload="none"'))
+assert(!academy.includes('autoplay=""'))
+for (const name of ['peso.mp4', 'peso.webp', 'medidas.mp4', 'perfumes.mp4', 'perfumes.webp', 'medidas.webp',
+  'profe.webp', 'cuerpo.webp', 'cara.webp', 'lentes.webp', 'ojos.webp', 'panuelo.webp', 'regla.webp',
+  ...['base','abajo','feliz','frente','pata','tecla','caja'].map(part => 'calculadora-' + part + '.webp')]) {
+  const path = '/academia/' + name
+  assert.equal(request(path).uri, path)
+  assert(existsSync(join(root, path)), path)
+}

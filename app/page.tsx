@@ -18,6 +18,7 @@ import PartnersSection from "@/components/partners-section"
 import MetricsSection from "@/components/metrics-section"
 import PamexPartnership from "@/components/pamex-partnership"
 import EntreperfumesPartnership from "@/components/entreperfumes-partnership"
+import AcademiaBanner from "@/components/academia-banner"
 import BlogSection from "@/components/blog-section"
 import FAQSection, { faqItems } from "@/components/faq-section"
 import { FAQSchema } from "@/lib/schema-components"
@@ -45,6 +46,7 @@ export default function Page() {
         <MetricsSection />
         <ClientsSection />
         <PartnersSection />
+        <AcademiaBanner />
         <BlogSection />
         <FAQSection />
         <Testimonials />

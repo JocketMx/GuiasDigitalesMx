@@ -1,6 +1,7 @@
 "use client"
 
 import { useEffect, useRef, useState } from "react"
+import FreyjaCalculadora from "./freyja-calculadora"
 import { MessageCircle, ChevronDown, Boxes } from "lucide-react"
 import { whatsappUrl } from "@/lib/contact"
 
@@ -47,6 +48,7 @@ export default function Wholesale({ perfumes = false }: { perfumes?: boolean }) 
           event.preventDefault()
           window.open(whatsappUrl + "?text=" + encodeURIComponent(message), "_blank", "noopener,noreferrer")
         }}>
+        <FreyjaCalculadora count={count} />
         <label className="block font-semibold">¿Cuántos paquetes envías al mes?
           <input className={field} required type="number" min="1" step="1" inputMode="numeric"
             placeholder="Un aproximado está bien" value={count} onChange={e => setCount(e.target.value)} />
@@ -57,9 +59,10 @@ export default function Wholesale({ perfumes = false }: { perfumes?: boolean }) 
             <label className="min-w-0 font-semibold">Producto
               <input className={field} maxLength={60} placeholder="Ej. Ropa" value={product} onChange={e => setProduct(e.target.value)} />
             </label>
-            <label className="min-w-0 font-semibold">Peso por caja (kg)
-              <input className={field} type="number" min="0.001" step="any" inputMode="decimal" placeholder="Ej. 1.5"
+            <label className="min-w-0 font-semibold">Peso real por caja (kg)
+              <input className={field} type="number" min="0.001" step="any" inputMode="decimal" placeholder="Ej. 2"
                 value={weight} onChange={e => setWeight(e.target.value)} />
+              {Number(weight) > 0 && !Number.isInteger(Number(weight)) && <span className="block mt-1 text-xs font-normal text-teal-800">Al crear tu guía captura {Math.ceil(Number(weight))} kg.</span>}
             </label>
           </div>
           <label className="block font-semibold">Origen y destinos frecuentes
