@@ -1,7 +1,8 @@
 "use client"
 import { useState, useEffect, useRef } from "react"
-import { ArrowRight, ArrowUpRight, CircleCheck, GraduationCap, Package, Play, Ruler, RotateCcw, Weight } from "lucide-react"
+import { ArrowRight, ArrowUpRight, CircleCheck, GraduationCap, Link2, Package, Play, Ruler, RotateCcw, Weight } from "lucide-react"
 import { Profe } from "./profe"
+import { Ligas } from "./ligas"
 import Link from "next/link"
 import { DashboardLink } from "@/components/dashboard-link"
 
@@ -15,6 +16,7 @@ const topics = [
   {id: "perfumes", name: "Empacar perfumes", icon: Package, title: "¿Varios perfumes en una sola caja?"},
   {id: "medidas", name: "Medir mi caja", icon: Ruler, title: "Mismo peso, ¿mismo costo?"},
   {id: "peso", name: "Pesar mi paquete", icon: Weight, title: "¿Qué peso pongo en la guía?"},
+  {id: "ligas", name: "Ligas de guías", icon: Link2, title: "¿Una liga por pedido o la misma para varios?"},
 ]
 const cta = "inline-flex justify-center items-center gap-2 rounded-xl bg-[#0F7A7E] hover:bg-[#085e62] px-5 py-3 text-white font-semibold text-sm"
 const subtle = "text-sm font-semibold text-[#096567] inline-flex items-center gap-2 hover:underline"
@@ -109,16 +111,16 @@ export default function Lecciones(){
         </div>
         <Profe lesson={index}/>
       </div>
-      <div ref={tabs} role="group" aria-label="Lecciones" className="mt-5 mb-4 grid grid-cols-3 sm:flex gap-2 scroll-mt-20">
+      <div ref={tabs} role="group" aria-label="Lecciones" className="mt-5 mb-4 grid grid-cols-2 md:grid-cols-4 gap-2 scroll-mt-20">
         {topics.map(({name,icon:Icon},i)=><button key={name} onClick={()=>choose(i)} aria-pressed={index===i}
-          className="inline-flex items-center justify-center gap-2 rounded-2xl sm:rounded-full border border-[#b3d8d4] px-1 py-3 sm:px-5 text-[13px] sm:text-base font-semibold bg-white aria-pressed:bg-[#0F7A7E] aria-pressed:text-white aria-pressed:border-[#0F7A7E]"><Icon size={17} className="hidden sm:block"/>{name}</button>)}
+          className="inline-flex items-center justify-center gap-2 rounded-2xl sm:rounded-full border border-[#b3d8d4] px-1 py-3 text-sm lg:text-base font-semibold bg-white aria-pressed:bg-[#0F7A7E] aria-pressed:text-white aria-pressed:border-[#0F7A7E]"><Icon size={17} className="hidden sm:block"/>{name}</button>)}
       </div>
       <section aria-label={topic.name} className="rounded-3xl bg-white p-4 sm:p-7 md:p-9 shadow-[0_15px_60px_rgba(6,95,97,0.09)] border border-[#dbedeb] grid items-center gap-6 md:gap-9 md:grid-cols-[33%_1fr]">
         <Player key={topic.id} topic={topic}/>
         <div>
-          <p className="text-xs font-bold tracking-widest text-[#0F7476]">FREYJA RESUELVE　/　{["EMPAQUE","MEDIDAS","PESO REAL"][index]}</p>
+          <p className="text-xs font-bold tracking-widest text-[#0F7476]">FREYJA RESUELVE　/　{["EMPAQUE","MEDIDAS","PESO REAL","LIGAS DE GUÍAS"][index]}</p>
           <h2 className="font-bold text-2xl lg:text-3xl tracking-tight mt-2">{topic.title}</h2>
-          {index===2?<Peso measure={()=>choose(1)}/>:index===1?<Medidas/>:<>
+          {topic.id==="ligas"?<Ligas/>:index===2?<Peso measure={()=>choose(1)}/>:index===1?<Medidas/>:<>
             <p className="text-slate-600 mt-2">Antes de cerrar la caja, marca lo que ya revisaste.</p>
             <div className="my-4 divide-y divide-slate-100">
               {steps.map((step,i)=><label className="flex items-start gap-3 py-3 cursor-pointer text-[15px]" key={step}>
